@@ -1,0 +1,42 @@
+\subsection{Nguồn gốc và Bản chất Toán học}
+
+\begin{frame}{1.1. Nguồn gốc và Bản chất Toán học}
+    \begin{block}{Lịch sử hình thành}
+        \begin{itemize}
+            \item Khởi xướng bởi \textbf{Charles Spearman (1904)} trong các nghiên cứu định lượng tâm lý học: kiểm định giả thuyết điểm số các bài kiểm tra trí tuệ bị chi phối bởi một \textit{nhân tố trí thông minh tổng quát duy nhất} (general intelligence factor) cộng với sai số đặc thù riêng.
+            \item Mở rộng cho trường hợp \textbf{nhiều nhân tố} bởi \textbf{Karl Pearson} và \textbf{L. L. Thurstone}.
+        \end{itemize}
+    \end{block}
+
+    \begin{block}{Bản chất toán học}
+        \begin{itemize}
+            \item Mô tả mối quan hệ \textbf{hiệp phương sai} giữa $p$ biến ngẫu nhiên quan sát được thông qua $m$ đại lượng ngẫu nhiên ẩn, không quan sát được gọi là các \textbf{nhân tố (factors)}.
+            \item Các biến có tương quan nội tại cao được gom vào cùng một nhóm và xem là biểu hiện bề mặt của một cấu trúc tiềm ẩn duy nhất.
+            \item Cô đọng không gian dữ liệu từ $p$ chiều ban đầu xuống $m$ nhân tố ẩn ($m < p$).
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\subsection{So sánh Phân tích Nhân tố (FA) và Phân tích Thành phần chính (PCA)}
+
+\begin{frame}{1.2. So sánh Phân tích Nhân tố (FA) và PCA}
+    \vspace{-0.2cm}
+    \begin{table}
+        \centering
+        \tiny
+        \renewcommand{\arraystretch}{1.35}
+        \begin{tabularx}{\textwidth}{|>{\bfseries\raggedright\arraybackslash}p{2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+            \hline
+            Tiêu chí & \textbf{Phân tích Thành phần chính (PCA)} & \textbf{Phân tích Nhân tố (FA)} \\
+            \hline
+            Hướng biểu diễn đại số & Các thành phần chính $Y_i$ là tổ hợp tuyến tính trực tiếp của biến quan sát $X$: $Y = \mathbf{A}'X$. & Biến quan sát $X$ được biểu diễn thành tổ hợp tuyến tính của nhân tố ẩn $F$ và sai số $\e$: $X - \mu = \mathbf{L}F + \e$. \\
+            \hline
+            Mục tiêu tối ưu hóa & Tối đa hóa \textbf{tổng phương sai} giải thích được trên đường chéo chính của ma trận hiệp phương sai $\mathbf{\Sigma}$. & Giải thích cấu trúc \textbf{hiệp phương sai / tương quan} giữa các biến (các phần tử ngoài đường chéo chính của $\mathbf{\Sigma}$). \\
+            \hline
+            Xử lý phương sai & Không tách biệt phương sai chung và sai số; toàn bộ phương sai được đưa vào phép biến đổi trực giao. & Phân tách rõ phương sai từng biến $X_i$ thành phần chung ($h_i^2$) và phần đặc thù riêng biệt ($\psi_i$). \\
+            \hline
+            Bản chất mô hình & Phép biến đổi tọa độ hình học thuần túy, không có giả định mô hình thống kê hay kiểm định độ phù hợp. & Là một \textbf{mô hình thống kê tường minh}, cho phép kiểm định giả thuyết về số nhân tố $m$ phù hợp với dữ liệu. \\
+            \hline
+        \end{tabularx}
+    \end{table}
+\end{frame}

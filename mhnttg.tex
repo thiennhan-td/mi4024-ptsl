@@ -1,0 +1,126 @@
+\subsection{Phương trình mô hình đại số}
+
+\begin{frame}{Phương trình mô hình đại số}
+    Xét vectơ ngẫu nhiên quan sát $X = [X_1, X_2, \dots, X_p]'$ có vectơ kỳ vọng $\mu = [\mu_1, \mu_2, \dots, \mu_p]'$ và ma trận hiệp phương sai $\mathbf{\Sigma}$ ($p \times p$).
+
+    \begin{block}{Hệ phương trình mô hình nhân tố}
+        Với $m$ nhân tố chung $F_1, \dots, F_m$ và $p$ sai số đặc thù $\e_1, \dots, \e_p$:
+        \begin{align*}
+            X_1 - \mu_1 &= \ell_{11}F_1 + \ell_{12}F_2 + \dots + \ell_{1m}F_m + \e_1 \\
+            X_2 - \mu_2 &= \ell_{21}F_1 + \ell_{22}F_2 + \dots + \ell_{2m}F_m + \e_2 \\
+            &\;\;\vdots \\
+            X_p - \mu_p &= \ell_{p1}F_1 + \ell_{p2}F_2 + \dots + \ell_{pm}F_m + \e_p
+        \end{align*}
+    \end{block}
+
+    \begin{block}{Dạng phương trình ma trận thu gọn}
+        $$ \underset{(p \times 1)}{X - \mu} = \underset{(p \times m)}{\mathbf{L}} \underset{(m \times 1)}{F} + \underset{(p \times 1)}{\e} $$
+    \end{block}
+\end{frame}
+
+\begin{frame}{Ý nghĩa các thành phần trong mô hình}
+    Trong phương trình ma trận $X - \mu = \mathbf{L}F + \e$:
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item \textbf{$X - \mu$}: Vectơ độ lệch của biến quan sát so với trung bình tổng thể.
+        \vspace{0.2cm}
+        \item \textbf{$\mathbf{L} = [\ell_{ij}]_{(p \times m)}$}: \textbf{Ma trận hệ số tải} (matrix of factor loadings), với phần tử $\ell_{ij}$ là hệ số tải của biến thứ $i$ trên nhân tố thứ $j$, phản ánh trọng số hay mức độ phụ thuộc của $X_i$ vào nhân tố chung $F_j$.
+        \vspace{0.2cm}
+        \item \textbf{$F = [F_1, F_2, \dots, F_m]'$}: Vectơ các nhân tố chung (common factors).
+        \vspace{0.2cm}
+        \item \textbf{$\e = [\e_1, \e_2, \dots, \e_p]'$}: Vectơ các nhân tố đặc thù (specific factors), với $\e_i$ chỉ tác động duy nhất lên biến phản hồi $X_i$ tương ứng.
+    \end{itemize}
+\end{frame}
+
+\subsection{Các giả định thống kê của mô hình trực giao}
+
+\begin{frame}{Các giả định thống kê của mô hình trực giao}
+    Do tổng số biến ẩn ($m + p$) vượt quá số biến quan sát ($p$), mô hình nhân tố trực giao cần áp đặt hệ giả định momen bậc 1 và bậc 2 sau:
+
+    \begin{enumerate}
+        \item \textbf{Đối với vectơ nhân tố chung $F$:} Kỳ vọng bằng $0$, phương sai chuẩn hóa bằng đơn vị và không tương quan với nhau (trực giao):
+        $$ E(F) = \underset{(m \times 1)}{\mathbf{0}}, \qquad \text{Cov}(F) = E[FF'] = \underset{(m \times m)}{\mathbf{I}} $$
+
+        \item \textbf{Đối với vectơ sai số đặc thù $\e$:} Kỳ vọng bằng $0$ và không tương quan chéo (ma trận hiệp phương sai đường chéo):
+        $$ E(\e) = \underset{(p \times 1)}{\mathbf{0}}, \qquad \text{Cov}(\e) = E[\e\e'] = \underset{(p \times p)}{\mathbf{\Psi}} = \begin{bmatrix} \psi_1 & 0 & \dots & 0 \\ 0 & \psi_2 & \dots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \dots & \psi_p \end{bmatrix} $$
+        trong đó $\mathbf{\Psi} = \text{diag}(\psi_1, \dots, \psi_p)$ và $\psi_i = \text{Var}(\e_i)$ là \textit{phương sai đặc thù} của biến thứ $i$.
+
+        \item \textbf{Độc lập giữa $F$ và $\e$:}
+        $$ \text{Cov}(\e, F) = E[\e F'] = \underset{(p \times m)}{\mathbf{0}} $$
+    \end{enumerate}
+\end{frame}
+
+\subsection{Phân tách ma trận hiệp phương sai và tính cộng đồng}
+
+\begin{frame}{Cấu trúc hiệp phương sai của biến quan sát $X$}
+    \begin{block}{Chứng minh công thức phân tách $\mathbf{\Sigma}$}
+        Từ $X - \mu = \mathbf{L}F + \e$, khai triển tích ngoài $(X - \mu)(X - \mu)'$:
+        \begin{align*}
+            (X - \mu)(X - \mu)' &= (\mathbf{L}F + \e)(\mathbf{L}F + \e)' = (\mathbf{L}F + \e)\Lr{(\mathbf{L}F)' + \e'} \\
+            &= \mathbf{L}F(\mathbf{L}F)' + \e(\mathbf{L}F)' + \mathbf{L}F\e' + \e\e' \\
+            &= \mathbf{L}(FF')\mathbf{L}' + \e F'\mathbf{L}' + \mathbf{L}(F\e') + \e\e'
+        \end{align*}
+        Lấy kỳ vọng hai vế và áp dụng các giả định thống kê của mô hình:
+        \begin{align*}
+            \mathbf{\Sigma} = \text{Cov}(X) &= \mathbf{L}E(FF')\mathbf{L}' + E(\e F')\mathbf{L}' + \mathbf{L}E(F\e') + E(\e\e') \\
+            &= \mathbf{L}\mathbf{I}\mathbf{L}' + \mathbf{0}\mathbf{L}' + \mathbf{L}\mathbf{0}' + \mathbf{\Psi}
+        \end{align*}
+    \end{block}
+
+    \begin{alertblock}{Công thức phân tách chuẩn}
+        $$ \underset{(p \times p)}{\mathbf{\Sigma}} = \underset{(p \times m)}{\mathbf{L}}\underset{(m \times p)}{\mathbf{L}'} + \underset{(p \times p)}{\mathbf{\Psi}} $$
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Hiệp phương sai giữa biến quan sát và nhân tố chung}
+    \begin{block}{Mối liên hệ giữa $X$ và $F$}
+        Hiệp phương sai giữa vectơ biến quan sát $X$ và vectơ nhân tố chung $F$ được xác định bởi:
+        \begin{align*}
+            \text{Cov}(X, F) &= E\Lr{(X - \mu)F'} = E\Lr{(\mathbf{L}F + \e)F'} \\
+            &= \mathbf{L}E(FF') + E(\e F') = \mathbf{L}\mathbf{I} + \mathbf{0} = \mathbf{L}
+        \end{align*}
+        $$ \implies \text{Cov}(X_i, F_j) = \ell_{ij} $$
+    \end{block}
+
+    \begin{exampleblock}{Nhận xét}
+        Trong mô hình nhân tố trực giao:
+        \begin{itemize}
+            \item Hệ số tải $\ell_{ij}$ chính là \textbf{hiệp phương sai} giữa biến $X_i$ và nhân tố $F_j$.
+            \item Nếu biến $X_i$ đã được chuẩn hóa về phương sai đơn vị ($\sigma_{ii} = 1$), $\ell_{ij}$ chính là \textbf{hệ số tương quan} giữa $X_i$ và $F_j$.
+        \end{itemize}
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Tính cộng đồng ($h_i^2$) và Phương sai đặc thù ($\psi_i$)}
+    \begin{block}{Phân tích từng phần tử của ma trận $\mathbf{\Sigma} = \mathbf{L}\mathbf{L}' + \mathbf{\Psi}$}
+        \begin{itemize}
+            \item \textbf{Phần tử trên đường chéo chính (Phương sai của $X_i$):}
+            $$ \sigma_{ii} = \text{Var}(X_i) = \left(\ell_{i1}^2 + \ell_{i2}^2 + \dots + \ell_{im}^2\right) + \psi_i $$
+            \item \textbf{Phần tử ngoài đường chéo chính (Hiệp phương sai giữa $X_i$ và $X_k$, $i \neq k$):}
+            $$ \sigma_{ik} = \text{Cov}(X_i, X_k) = \ell_{i1}\ell_{k1} + \ell_{i2}\ell_{k2} + \dots + \ell_{im}\ell_{km} $$
+        \end{itemize}
+    \end{block}
+
+    \begin{definition}[Tính cộng đồng và Phương sai đặc thù]
+        Tổng phương sai của biến $X_i$ được tách thành hai thành phần trực giao ($i = 1, 2, \dots, p$):
+        $$ \underbrace{\sigma_{ii}}_{\text{Var}(X_i)} = \underbrace{h_i^2}_{\text{Tính cộng đồng (Communality)}} + \underbrace{\psi_i}_{\text{Phương sai đặc thù (Specific variance)}} $$
+        trong đó $h_i^2 = \ell_{i1}^2 + \ell_{i2}^2 + \dots + \ell_{im}^2 = \sum_{j=1}^m \ell_{ij}^2$ là \textbf{tính cộng đồng thứ $i$}.
+    \end{definition}
+\end{frame}
+
+\begin{frame}{Ý nghĩa thống kê trong phân tích dữ liệu}
+    \begin{block}{1. Đánh giá mức độ giữ lại thông tin ($h_i^2$)}
+        \begin{itemize}
+            \item Đại lượng $h_i^2$ đo lường lượng phương sai của biến $X_i$ được giải thích bởi $m$ nhân tố chung.
+            \item Nếu các biến đã được chuẩn hóa ($\sigma_{ii} = 1$), $h_i^2 \in [0, 1]$ đóng vai trò tương tự hệ số xác định $R^2$ khi hồi quy $X_i$ theo các nhân tố $F_1, \dots, F_m$.
+            \item Giá trị $h_i^2 \to 1$ (tương ứng $\psi_i \to 0$) chứng tỏ biến $X_i$ được biểu diễn rất tốt bởi không gian nhân tố chung.
+        \end{itemize}
+    \end{block}
+
+    \begin{block}{2. Giải thích nguồn gốc tương quan chéo ($\sigma_{ik}$)}
+        \begin{itemize}
+            \item Các phần tử ngoài đường chéo $\sigma_{ik} = \sum_{j=1}^m \ell_{ij}\ell_{kj}$ chỉ phụ thuộc vào tích các hệ số tải mà không chứa $\psi_i$ (do $\mathbf{\Psi}$ là ma trận đường chéo).
+            \item Điều này khẳng định bản chất của mô hình: \textbf{mọi sự tương quan chéo giữa hai biến bất kỳ $X_i$ và $X_k$ đều hoàn toàn bắt nguồn từ các nhân tố chung $F$ mà chúng chia sẻ}.
+        \end{itemize}
+    \end{block}
+\end{frame}

@@ -1,0 +1,218 @@
+
+% Chèn sau phần ước lượng MLE và trước mục xoay nhân tố.
+\subsection{Kiểm định mẫu lớn cho số nhân tố chung}
+
+\begin{frame}{Kiểm định mẫu lớn cho số nhân tố chung}
+\small
+\textbf{Mục tiêu.} Đánh giá liệu \(m\) nhân tố chung có giải thích
+được cấu trúc hiệp phương sai của \(p\) biến quan sát hay không.
+\medskip
+
+Cho \(X_1,\ldots,X_n\) độc lập, cùng phân phối \(N_p(\mu,\Sigma)\).
+Với \(m<p\) cho trước, xét
+\begin{block}{Giả thuyết kiểm định \hfill (9-33)}
+\begin{itemize}
+\item \(H_0\): \(\Sigma=LL^{\mathsf T}+\Psi\), với \(L\) có kích thước
+\(p\times m\) và \(\Psi\) chéo, chứa các phương sai riêng.
+\item \(H_1\): \(\Sigma\) xác định dương và nằm ngoài lớp mô hình trên.
+\end{itemize}
+\end{block}
+Ký hiệu \(S\) là ma trận hiệp phương sai mẫu dùng mẫu số \(n-1\).
+\[
+ S_n=\frac1n\sum_{i=1}^n(x_i-\bar x)(x_i-\bar x)^{\mathsf T}
+     =\frac{n-1}{n}S.
+\]
+\end{frame}
+
+\begin{frame}{Hai giá trị cực đại của hàm hợp lý}
+\small
+Thay \(\hat\mu=\bar x\) và đặt \(C=(2\pi)^{-np/2}\).
+\[
+ \mathcal L(\bar x,\Sigma)=C|\Sigma|^{-n/2}
+ \exp\!\left[-\frac n2\operatorname{tr}(\Sigma^{-1}S_n)\right].
+\]
+\textbf{Mô hình tổng quát.} Với \(\hat\Sigma_1=S_n\),
+\[
+ \mathcal L_1=C|S_n|^{-n/2}e^{-np/2}.
+ \tag{9-34}
+\]
+\textbf{Mô hình \(m\) nhân tố.} Với
+\(\hat\Sigma_0=\hat L\hat L^{\mathsf T}+\hat\Psi\),
+\[
+ \mathcal L_0=C|\hat\Sigma_0|^{-n/2}
+ \exp\!\left[-\frac n2\operatorname{tr}(\hat\Sigma_0^{-1}S_n)\right].
+ \tag{9-35}
+\]
+\end{frame}
+
+\begin{frame}{Xây dựng thống kê tỷ số hợp lý}
+\small
+Đặt \(\Lambda=\mathcal L_0/\mathcal L_1\) và
+\(t=\operatorname{tr}(\widehat\Sigma_0^{-1}S_n)\).
+\[
+ \Lambda=\frac{|\widehat\Sigma_0|^{-n/2}e^{-nt/2}}
+ {|S_n|^{-n/2}e^{-np/2}}.
+\]
+\begin{align*}
+ -2\ln\Lambda
+ &= -2\ln\left[
+ \left(\frac{|\widehat\Sigma_0|}{|S_n|}\right)^{-n/2}
+ e^{-n(t-p)/2}\right]\\
+ &= n\ln\frac{|\widehat\Sigma_0|}{|S_n|}+n(t-p).
+ \tag{9-36}
+\end{align*}
+Giá trị \(\Lambda\) càng nhỏ thì bằng chứng chống lại \(H_0\) càng mạnh.
+\end{frame}
+
+\begin{frame}{Xác định bậc tự do của kiểm định}
+\small
+\begin{center}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Thành phần} & \textbf{Số tham số}\\ \hline
+Ma trận đối xứng tổng quát & \(p(p+1)/2\)\\ \hline
+Tải và phương sai riêng & \(pm+p\)\\ \hline
+Bậc tự do quay cần trừ & \(m(m-1)/2\)\\ \hline
+\end{tabular}
+\end{center}
+\begin{align*}
+ \nu&=\frac{p(p+1)}2-\left[pm+p-\frac{m(m-1)}2\right]\\
+ &=\frac{(p-m)^2-p-m}{2}.
+ \tag{9-37}
+\end{align*}
+Phép xoay trực giao giữ nguyên \(LL^{\mathsf T}\), nên cần trừ
+\(m(m-1)/2\) bậc tự do quay. Hai mô hình cùng ước lượng \(\mu\).
+\end{frame}
+
+\begin{frame}{Rút gọn thống kê kiểm định}
+\small
+Theo Kết quả 9A.1, tại nghiệm hợp lý cực đại,
+\[
+ \operatorname{tr}(\widehat\Sigma_0^{-1}S_n)=p.
+\]
+Thay vào (9-36):
+\begin{align*}
+ -2\ln\Lambda
+ &= n\ln\frac{|\widehat\Sigma_0|}{|S_n|}+n(p-p)\\
+ &= n\ln\frac{|\widehat L\widehat L^{\mathsf T}+\widehat\Psi|}{|S_n|}.
+ \tag{9-38}
+\end{align*}
+\begin{block}{Ý nghĩa}
+Kiểm định so sánh hai phương sai tổng quát. Khi tỷ số định thức
+bằng \(1\), thống kê kiểm định bằng \(0\).
+\end{block}
+\end{frame}
+
+\begin{frame}{Hiệu chỉnh Bartlett và quy tắc quyết định}
+\small
+Dưới \(H_0\), khi \(n\) và \(n-p\) đủ lớn, \(\nu>0\) và nghiệm
+thỏa các điều kiện chính quy, \(T_B\) xấp xỉ phân phối \(\chi^2_\nu\).
+\[
+ T_B=\left(n-1-\frac{2p+4m+5}{6}\right)
+ \ln\frac{|\widehat L\widehat L^{\mathsf T}+\widehat\Psi|}{|S_n|}.
+ \tag{9-39}
+\]
+\begin{block}{Quy tắc bác bỏ giả thuyết}
+Bác bỏ \(H_0\) nếu \(T_B>\chi^2_{\nu,1-\alpha}\),
+với \(\chi^2_{\nu,1-\alpha}\) là phân vị mức \(1-\alpha\).
+\end{block}
+Tương đương, bác bỏ \(H_0\) khi \(p\text{-value}<\alpha\).
+\end{frame}
+
+\begin{frame}{Điều kiện áp dụng và giới hạn số nhân tố}
+\small
+Mẫu độc lập từ tổng thể chuẩn đa biến, \(n\) và \(n-p\) đủ lớn,
+\(S_n\) xác định dương và nghiệm thỏa điều kiện chính quy.
+\begin{align*}
+ \nu>0 &\iff (p-m)^2-p-m>0\\
+       &\iff m^2-(2p+1)m+p^2-p>0.
+\end{align*}
+Với \(0\leq m<p\), lấy khoảng nằm bên trái nghiệm nhỏ:
+\[
+ \boxed{m<\frac{2p+1-\sqrt{8p+1}}2}.
+ \tag{9-40}
+\]
+\textbf{Ví dụ.} Với \(p=5\), giới hạn là
+\((11-\sqrt{41})/2\simeq2.30\).
+Vậy \(m=2\) là số nhân tố lớn nhất còn cho bậc tự do dương.
+\end{frame}
+
+\begin{frame}{Nhận xét khi chọn số nhân tố}
+\small
+\begin{itemize}
+ \item \textbf{Cỡ mẫu.} Với cùng một tỷ số định thức lớn hơn \(1\),
+ \(T_B\) tăng theo \(n\) khi \(p,m\) cố định. Mẫu lớn có thể phát hiện cả sai lệch nhỏ.
+ \item \textbf{Phần dư.} Xét các phần tử ngoài đường chéo của
+ \(S_n-\widehat\Sigma_0\) để tìm các cặp biến còn sai lệch lớn.
+ \item \textbf{Khả năng diễn giải.} Khi tăng \(m\), xem nhân tố mới
+ có giúp giải thích thêm mối liên hệ giữa các biến hay không.
+\end{itemize}
+\begin{block}{Khi chưa bác bỏ giả thuyết}
+Dữ liệu tương thích với mô hình ở mức ý nghĩa đã chọn.
+Số nhân tố tối ưu vẫn cần được đánh giá theo mục tiêu phân tích.
+\end{block}
+\end{frame}
+
+\begin{frame}{Ví dụ 9.7 -- Kiểm định hai nhân tố chung}
+\small
+Dữ liệu cổ phiếu gồm \(n=103\) quan sát trên \(p=5\) biến.
+Kiểm định mô hình \(m=2\) nhân tố ở mức \(\alpha=0.05\).
+\[
+ A=\operatorname{diag}\big((S_n)_{11}^{-1/2},\ldots,(S_n)_{pp}^{-1/2}\big),
+ \quad R=AS_nA.
+\]
+Đặt \(\widehat L_z=A\widehat L\), \(\widehat\Psi_z=A\widehat\Psi A\).
+\begin{align*}
+ \widehat R&=A\widehat\Sigma_0 A
+ =\widehat L_z\widehat L_z^{\mathsf T}+\widehat\Psi_z,\\
+ \frac{|\widehat R|}{|R|}
+ &=\frac{|A|^2|\widehat\Sigma_0|}{|A|^2|S_n|}
+ =\frac{|\widehat\Sigma_0|}{|S_n|}.
+ \tag{9-41}
+\end{align*}
+Theo các định thức sách báo cáo,
+\(\displaystyle\frac{|\widehat R|}{|R|}=\frac{0.17898}{0.17519}\simeq1.0216\).
+\end{frame}
+
+\begin{frame}{Ví dụ 9.7 -- Tính toán và kết luận}
+\small
+\begin{align*}
+ \nu &= \frac{(5-2)^2-5-2}{2}=1,\\
+ T_B &\simeq \left(103-1-\frac{2(5)+4(2)+5}{6}\right)\ln(1.0216)\\
+     &\simeq 98.1667\times 0.02137\simeq 2.10.
+\end{align*}
+\begin{block}{Kết luận}
+\(2.10<\chi^2_{1,0.95}\simeq3.84\) và
+\(P(\chi^2_1\geq2.10)\simeq0.15>0.05\).
+
+Chưa đủ bằng chứng bác bỏ mô hình hai nhân tố ở mức \(5\%\).
+\end{block}
+{\footnotesize Phương sai riêng của Shell sát 0 ở Ví dụ 9.5.
+Cần thận trọng với xấp xỉ chi bình phương khi nghiệm ở biên.}
+\end{frame}
+
+\begin{frame}{Mở rộng -- Vì sao số hạng chứa vết triệt tiêu?}
+\small
+Đặt \(t=\operatorname{tr}(\widehat\Sigma_0^{-1}S_n)\).
+Với \(c>0\), ma trận \(c\widehat\Sigma_0\) vẫn có cấu trúc nhân tố:
+\[
+ c\widehat\Sigma_0=(\sqrt c\,\widehat L)(\sqrt c\,\widehat L)^{\mathsf T}
+                    +c\widehat\Psi .
+\]
+Từ (9-35), đặt \(h(c)=-\frac{2}{n}\ln\mathcal L(\bar x,c\widehat\Sigma_0)\).
+Vì \(|c\widehat\Sigma_0|=c^p|\widehat\Sigma_0|\), ta có
+\begin{align*}
+ h(c)&=C_0+p\ln c+t/c,\\
+ h'(c)&=p/c-t/c^2,\\
+ h'(1)&=0\quad\Longrightarrow\quad
+ t=\operatorname{tr}(\widehat\Sigma_0^{-1}S_n)=p.
+\end{align*}
+Hàm \(h\) đạt cực tiểu tại \(c=1\) vì \(\widehat\Sigma_0\) là nghiệm tối ưu.
+
+\medskip
+{\scriptsize Johnson \& Wichern, Chương 9, tr. 501--504 và Kết quả 9A.1.
+Phép chứng minh theo \(c\) là phần bổ sung.}
+\end{frame}
+
+\ifdefined\MLEStandalone
+  \expandafter\MLEEnd\fi

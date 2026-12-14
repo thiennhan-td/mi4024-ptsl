@@ -1,0 +1,555 @@
+\section{Xoay nhân tố}
+
+% --- SLIDE 1 ---
+\begin{frame}{Giới thiệu về xoay nhân tố}
+    \begin{block}{Vấn đề của ma trận hệ số tải ban đầu \(\hat{L}\)}
+        \begin{itemize}
+            \item Các phần tử \(\hat{l}_{ij}\) của \(\hat{L}\) là các \textbf{hệ số tải} (hay \textbf{tải trọng nhân tố}), đo mức độ liên hệ giữa biến \(X_i\) và nhân tố \(F_j\).
+            \item Khi mới ước lượng (bằng PCA hoặc MLE), các biến thường có tải trọng lớn trên nhiều nhân tố (hoặc dồn vào \(F_1\)), khiến việc đặt tên và giải thích ý nghĩa nhân tố trở nên khó khăn.
+        \end{itemize}
+    \end{block}
+
+    \begin{block}{Giải pháp: Phép xoay nhân tố trực giao}
+        \begin{itemize}
+            \item Do ma trận hệ số tải \(\hat{L}\) \textbf{không duy nhất}, ta biến đổi \(\hat{L}\) thành \(\hat{L}^* = \hat{L}T\) nhằm đạt cấu trúc đơn giản, dễ diễn giải hơn mà vẫn giữ nguyên mức độ phù hợp của mô hình.
+            \item Vì mô hình giả thiết \(\operatorname{Cov}(F) = I\), phần này chỉ xét \textbf{phép xoay trực giao} (không xét xoay xiên).
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% --- SLIDE 1.5 (ĐÃ CẬP NHẬT MA TRẬN R VÀ L) ---
+\begin{frame}{Ví dụ mở đầu: Vấn đề của ma trận tải chưa xoay}
+    Dữ liệu điểm thi \(p = 6\) môn học của \(n = 220\) nam sinh viên: (1) Tiếng Gaelic, (2) Tiếng Anh, (3) Lịch sử, (4) Số học, (5) Đại số, (6) Hình học.
+
+    \medskip
+    \begin{columns}[c]
+        \begin{column}{0.51\textwidth}
+            \centering
+            \textbf{Ma trận tương quan mẫu \(\mathbf{R}\)}
+            \scriptsize
+            \setlength{\arraycolsep}{2.8pt}
+            \[
+                \mathbf{R} = \begin{bmatrix}
+                    1.0  & .439 & .410 & .288 & .329 & .248 \\
+                    .439 & 1.0  & .351 & .354 & .320 & .329 \\
+                    .410 & .351 & 1.0  & .164 & .190 & .181 \\
+                    .288 & .354 & .164 & 1.0  & .595 & .470 \\
+                    .329 & .320 & .190 & .595 & 1.0  & .464 \\
+                    .248 & .329 & .181 & .470 & .464 & 1.0
+                \end{bmatrix}
+            \]
+        \end{column}
+
+        \begin{column}{0.47\textwidth}
+                \centering
+                \textbf{Ma trận tải ước lượng MLE}
+                \scriptsize
+                \setlength{\arraycolsep}{2.8pt}
+                \[
+                    \hat{\mathbf{L}} = \left[
+                    \begin{array}{lrr}
+                         & F_1 & F_2 \\
+                        \text{Tiếng Gaelic} & .553 & .429 \\
+                        \text{Tiếng Anh}    & .568 & .288 \\
+                        \text{Lịch sử}      & .392 & .450 \\
+                        \text{Số học}       & .740 & -.273 \\
+                        \text{Đại số}       & .724 & -.211 \\
+                        \text{Hình học}     & .595 & -.132
+                    \end{array}
+                    \right]
+                \]
+        \end{column}
+    \end{columns}
+    \par\smallskip
+\begin{block}{Nhận xét từ ma trận \(\hat{\mathbf{L}}\)}
+    \begin{itemize}
+        \item \(F_1\) nhận hệ số tải dương và lớn từ hầu hết các biến (\textit{nhân tố chung tổng quát}), đặc biệt nhóm ngôn ngữ tải chéo lên cả hai nhân tố.
+        \item \(F_2\) có một nửa tải dương, một nửa tải âm (\textit{nhân tố lưỡng cực}) \(\Rightarrow\) khó đặt tên và giải thích ý nghĩa.
+    \end{itemize}
+\end{block}
+\end{frame}
+
+% --- SLIDE 2 ---
+\begin{frame}{Mục tiêu: Cấu trúc đơn giản (Simple Structure)}
+    Phép xoay nhân tố hướng tới việc đưa ma trận tải \(\hat{L}^*\) về \textbf{cấu trúc đơn giản}:
+    \begin{itemize}
+        \item Mỗi biến quan sát chỉ có hệ số tải lớn trên \textbf{một nhân tố duy nhất}.
+        \item Hệ số tải của biến đó trên các nhân tố còn lại gần bằng \(0\).
+        \item Mỗi nhân tố đại diện rõ nét cho một nhóm biến có cùng bản chất.
+    \end{itemize}
+
+    \medskip
+    \[
+        \hat{L} = \begin{pmatrix}
+            + & + \\
+            + & + \\
+            + & - \\
+            + & -
+        \end{pmatrix}
+        \qquad \xrightarrow{\quad\text{Xoay trục}\quad} \qquad
+        \hat{L}^* = \begin{pmatrix}
+            \bullet & \approx 0 \\
+            \bullet & \approx 0 \\
+            \approx 0 & \bullet \\
+            \approx 0 & \bullet
+        \end{pmatrix}
+    \]
+\end{frame}
+
+% --- SLIDE 3 ---
+\begin{frame}{Cơ sở toán học và tính bất biến}
+    \begin{block}{Phép biến đổi trực giao}
+        Với ma trận tải \(\hat{L}\) (\(p \times m\)) và ma trận trực giao \(T\) (\(m \times m\), \(T^{\mathsf{T}}T = TT^{\mathsf{T}} = I\)):
+        \[
+            \hat{L}^* = \hat{L}T, \qquad F^* = T^{\mathsf{T}}F \quad \bigl(E(F^*) = 0,\; \operatorname{Cov}(F^*) = I\bigr)
+        \]
+    \end{block}
+
+    \medskip
+    Do \(\hat{L}^*(\hat{L}^*)^{\mathsf{T}} + \hat{\Psi} = \hat{L}TT^{\mathsf{T}}\hat{L}^{\mathsf{T}} + \hat{\Psi} = \hat{L}\hat{L}^{\mathsf{T}} + \hat{\Psi}\), phép xoay trực giao bảo toàn:
+    \begin{itemize}
+        \item \textbf{Ma trận phần dư:} \(S_n - \hat{L}^*(\hat{L}^*)^{\mathsf{T}} - \hat{\Psi} = S_n - \hat{L}\hat{L}^{\mathsf{T}} - \hat{\Psi}\) không đổi.
+        \item \textbf{Phương sai từng biến:} Cộng phương sai \(\hat{h}_i^{*2} = \hat{h}_i^2\) và phương sai riêng \(\hat{\psi}_i^* = \hat{\psi}_i\) giữ nguyên.
+        \item \textbf{Tổng phương sai giải thích} không đổi, chỉ phân bổ lại tỷ trọng giữa các nhân tố.
+    \end{itemize}
+\end{frame}
+
+% --- SLIDE 4 ---
+\begin{frame}{Xoay trực giao khi \(m = 2\)}
+    \begin{columns}[c]
+        \begin{column}{0.56\textwidth}
+            \begin{itemize}
+                \item Biểu diễn \(p\) biến quan sát thành \(p\) điểm \((\hat{l}_{i1}, \hat{l}_{i2})\) trên mặt phẳng \((F_1, F_2)\).
+                \item Xoay hệ trục vuông góc đi một góc \(\phi\) sao cho hai trục mới \((F_1^*, F_2^*)\) đi gần tâm các cụm điểm.
+            \end{itemize}
+
+            \medskip
+            \begin{block}{Ma trận xoay trực giao \(\hat{L}^* = \hat{L}T\)}
+                \small
+                \begin{itemize}
+                    \item Cùng chiều kim đồng hồ góc \(\phi\):
+                    \[
+                        T = \begin{pmatrix} \cos\phi & \sin\phi \\ -\sin\phi & \cos\phi \end{pmatrix}
+                    \]
+                    \item Ngược chiều kim đồng hồ góc \(\phi\):
+                    \[
+                        T = \begin{pmatrix} \cos\phi & -\sin\phi \\ \sin\phi & \cos\phi \end{pmatrix}
+                    \]
+                \end{itemize}
+            \end{block}
+        \end{column}
+
+        \begin{column}{0.42\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=1.6]
+                % Hệ trục ban đầu F1, F2
+                \draw[->, thick] (-0.2, 0) -- (1.85, 0) node[right] {\small \(F_1\)};
+                \draw[->, thick] (0, -0.65) -- (0, 1.55) node[above] {\small \(F_2\)};
+                \node[below left] at (0,0) {\scriptsize \(O\)};
+
+                % Hệ trục sau xoay thuận chiều kim đồng hồ góc phi = 22 độ
+                \draw[->, thick, dashed, color=structure.fg] (-0.18, 0.07) -- (1.75, -0.71) node[right] {\small \(F_1^*\)};
+                \draw[->, thick, dashed, color=structure.fg] (-0.15, -0.37) -- (0.58, 1.44) node[above] {\small \(F_2^*\)};
+
+                % Cung góc phi
+                \draw[->, thin] (0.75, 0) arc (0:-22:0.75);
+                \node at (0.92, -0.17) {\scriptsize \(\phi\)};
+
+                % Cụm điểm 1
+                \fill[black] (0.35, 0.95) circle (1.1pt);
+                \fill[black] (0.48, 0.85) circle (1.1pt);
+                \fill[black] (0.42, 0.72) circle (1.1pt);
+
+                % Cụm điểm 2
+                \fill[black] (1.15, -0.35) circle (1.1pt);
+                \fill[black] (1.30, -0.48) circle (1.1pt);
+                \fill[black] (1.02, -0.25) circle (1.1pt);
+            \end{tikzpicture}
+
+            \vspace{0.1cm}
+            {\scriptsize\textit{Xoay thuận chiều kim đồng hồ góc \(\phi\)}}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- SLIDE 5 ---
+% --- SLIDE 5 (ĐÃ BỎ PHẦN LẶP VỚI VÍ DỤ MỞ ĐẦU) ---
+\begin{frame}{Ví dụ 1 (\(m = 2\)): Xoay trực giao bằng đồ thị}
+    \begin{columns}[c]
+        \begin{column}{0.48\textwidth}
+            Xét lại ma trận tải \(\hat{L}\) của ví dụ điểm thi \(6\) môn học:
+            \begin{itemize}
+                \item Biểu diễn \(6\) cặp tải trọng \((\hat{l}_{i1}, \hat{l}_{i2})\) lên mặt phẳng \((F_1, F_2)\).
+                \item \textbf{Phép xoay:} Xoay hệ trục thuận chiều kim đồng hồ góc \(\phi \approx 20^\circ\) đi qua điểm \textit{Số học} (4).
+                \item \textbf{Kết quả:} Cả \(6\) điểm nằm gọn trong góc phần tư thứ nhất của \((F_1^*, F_2^*)\) và tách thành \(2\) cụm rõ rệt.
+            \end{itemize}
+
+            \medskip
+            {\scriptsize\textit{Các biến: (1) Tiếng Gaelic, (2) Tiếng Anh, (3) Lịch sử, (4) Số học, (5) Đại số, (6) Hình học.}}
+        \end{column}
+
+        \begin{column}{0.50\textwidth}
+            \centering
+            \begin{tikzpicture}[
+                scale=3.3,
+                dot/.style={circle, fill=black, inner sep=0pt, minimum size=2.4pt}
+            ]
+                % Hệ trục ban đầu F1, F2
+                \draw[->, thick] (-0.12, 0) -- (1.12, 0) node[right] {\small \(F_1\)};
+                \draw[->, thick] (0, -0.55) -- (0, 0.65) node[above] {\small \(F_2\)};
+                \node[below left] at (-0.01, -0.02) {\scriptsize \(0\)};
+
+                % Các vạch chia
+                \draw (0.5, -0.02) -- (0.5, 0.02) node[above] {\scriptsize \(0.5\)};
+                \draw (1.0, -0.02) -- (1.0, 0.02) node[above] {\scriptsize \(1\)};
+                \draw (-0.02, 0.5) -- (0.02, 0.5) node[left=2pt] {\scriptsize \(0.5\)};
+                \draw (-0.02, -0.5) -- (0.02, -0.5) node[left=2pt] {\scriptsize \(-0.5\)};
+
+                % Hệ trục sau xoay thuận chiều kim đồng hồ góc ~20.25 độ (đi qua điểm 4)
+                \draw[->, thick, dashed, color=structure.fg] (-0.08, 0.0295) -- (1.05, -0.3874) node[right] {\small \(F_1^*\)};
+                \draw[->, thick, dashed, color=structure.fg] (-0.07, -0.190) -- (0.23, 0.623) node[above] {\small \(F_2^*\)};
+
+                % Cung góc phi
+                \draw[->, thin] (0.32, 0) arc (0:-20.25:0.32);
+                \node at (0.37, -0.065) {\scriptsize \(\phi\)};
+
+                % 6 điểm môn học
+                \node[dot, label={[label distance=0.5pt]right:\scriptsize 1}] at (0.553, 0.429) {};
+                \node[dot, label={[label distance=0.5pt]right:\scriptsize 2}] at (0.568, 0.288) {};
+                \node[dot, label={[label distance=0.5pt]left:\scriptsize 3}] at (0.392, 0.450) {};
+                \node[dot, label={[label distance=0.5pt]below:\scriptsize 4}] at (0.740, -0.273) {};
+                \node[dot, label={[label distance=0.5pt]above right:\scriptsize 5}] at (0.724, -0.211) {};
+                \node[dot, label={[label distance=0.5pt]above:\scriptsize 6}] at (0.595, -0.132) {};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+% --- SLIDE 6 ---
+\begin{frame}{Ví dụ 1 (tiếp): Kết quả và diễn giải nhân tố}
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{l cc cc c}
+        \hline
+        \multirow{2}{*}{\textbf{Biến (Môn học)}} & \multicolumn{2}{c}{\textbf{Trước xoay (\(\hat{L}\))}} & \multicolumn{2}{c}{\textbf{Sau xoay (\(\hat{L}^*\))}} & \textbf{Cộng phương sai} \\
+        \cline{2-5}
+         & \(F_1\) & \(F_2\) & \(F_1^*\) & \(F_2^*\) & \(\hat{h}_i^2\) \\
+        \hline
+        1. Tiếng Gaelic & \(0.553\) & \(0.429\) & \(0.369\) & \(\mathbf{0.594}\) & \(0.490\) \\
+        2. Tiếng Anh    & \(0.568\) & \(0.288\) & \(0.433\) & \(\mathbf{0.467}\) & \(0.406\) \\
+        3. Lịch sử      & \(0.392\) & \(0.450\) & \(0.211\) & \(\mathbf{0.558}\) & \(0.356\) \\
+        4. Số học       & \(0.740\) & \(-0.273\) & \(\mathbf{0.789}\) & \(0.001\) & \(0.623\) \\
+        5. Đại số       & \(0.724\) & \(-0.211\) & \(\mathbf{0.752}\) & \(0.054\) & \(0.569\) \\
+        6. Hình học     & \(0.595\) & \(-0.132\) & \(\mathbf{0.604}\) & \(0.083\) & \(0.372\) \\
+        \hline
+    \end{tabular}
+
+    \medskip
+    \raggedright
+    \begin{block}{Định danh nhân tố sau khi xoay}
+        \begin{itemize}
+            \item \textbf{\(F_1^*\) -- Năng lực toán học:} Tải mạnh ở \textit{Số học, Đại số, Hình học}; tải ở mức thấp đến trung bình ở nhóm ngôn ngữ
+            \item \textbf{\(F_2^*\) -- Năng lực ngôn ngữ:} Tải cao ở \textit{Tiếng Gaelic, Lịch sử, Tiếng Anh}; gần bằng \(0\) ở nhóm toán học.
+            \item Các giá trị cộng phương sai \(\hat{h}_i^2\) \textbf{giữ nguyên hoàn toàn} sau phép xoay.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% --- SLIDE 7: BIẾN ĐỔI TOÁN HỌC CỦA TIÊU CHUẨN QUARTIMAX ---
+\begin{frame}{Xoay trực giao khi \(m > 2\): Tiêu chuẩn Quartimax}
+    Khi \(m > 2\), không thể xoay trực quan bằng đồ thị. Ta xây dựng hàm mục tiêu giải tích từ tính bất biến của cộng phương sai \(\hat{h}_i^2 = \sum_{j=1}^{m} (\hat{l}_{ij}^*)^2 = \text{const}\).
+
+    \medskip
+    \begin{block}{Khai triển bình phương cộng phương sai}
+        Bình phương hai vế của \(\hat{h}_i^2\) rồi lấy tổng trên toàn bộ \(p\) biến quan sát:
+        \[
+            \sum_{i=1}^{p} \hat{h}_i^4
+            = \sum_{i=1}^{p} \left( \sum_{j=1}^{m} (\hat{l}_{ij}^*)^2 \right)^2
+            = \underbrace{\sum_{i=1}^{p} \sum_{j=1}^{m} (\hat{l}_{ij}^*)^4}_{Q}
+            + \; 2 \underbrace{\sum_{i=1}^{p} \sum_{1 \le j < k \le m} (\hat{l}_{ij}^*)^2 (\hat{l}_{ik}^*)^2}_{\text{Tổng các tích chéo}}
+            = \text{const}
+        \]
+    \end{block}
+
+    \medskip
+    \begin{itemize}
+        \item \textbf{Yêu cầu cấu trúc đơn giản:} Mỗi biến \(i\) chỉ tải mạnh trên \(1\) nhân tố và gần \(0\) ở các nhân tố còn lại \(\Rightarrow\) mọi tích chéo \((\hat{l}_{ij}^*)^2 (\hat{l}_{ik}^*)^2\) phải \textbf{càng nhỏ càng tốt}.
+        \item Do vế trái là hằng số, \textbf{tối thiểu hóa tổng tích chéo} tương đương tìm ma trận trực giao \(T\) \textbf{tối đa hóa}:
+        \[
+            Q = \sum_{i=1}^{p} \sum_{j=1}^{m} (\hat{l}_{ij}^*)^4
+        \]
+    \end{itemize}
+\end{frame}
+
+% --- SLIDE 8: HẠN CHẾ CỦA QUARTIMAX & TIỀN ĐỀ SANG VARIMAX ---
+\begin{frame}{Hạn chế của Quartimax và tiền đề cho Varimax}
+    \begin{columns}[c]
+        \begin{column}{0.66\textwidth}
+            \begin{block}{Lỗ hổng của tiêu chuẩn Quartimax}
+                \begin{itemize}
+                    \item \(Q\) chỉ xét riêng từng hàng (từng biến), \textbf{không ràng buộc} các biến phải phân bổ sang các nhân tố khác nhau.
+                    \item Nếu \textbf{mọi biến} đều dồn tải trọng vào cột đầu tiên \(F_1^*\) và bằng \(0\) ở các cột sau: toàn bộ tích chéo bằng \(0\), khiến \(Q\) đạt cực đại tuyệt đối \(\sum \hat{h}_i^4\).
+                    \item \textbf{Hệ quả:} Dễ tạo ra một \textit{nhân tố chung tổng quát} ở \(F_1^*\), chưa giải quyết triệt để vấn đề ban đầu.
+                \end{itemize}
+            \end{block}
+        \end{column}
+
+        \begin{column}{0.32\textwidth}
+            \centering
+            {\small\textit{Trường hợp \(Q\) lớn nhất nhưng không tách nhóm:}}
+            \[
+                \hat{L}^* = \begin{pmatrix}
+                    \bullet & 0 & 0 \\
+                    \bullet & 0 & 0 \\
+                    \bullet & 0 & 0 \\
+                    \bullet & 0 & 0
+                \end{pmatrix}
+            \]
+        \end{column}
+    \end{columns}
+
+    \medskip
+    \begin{block}{Tiền đề chuyển sang Varimax}
+        Đơn giản hóa \textbf{theo hàng} (Quartimax) là chưa đủ. Cần chuyển sang tối ưu \textbf{theo cột} (Varimax): ép mỗi nhân tố vừa có các hệ số tải rất lớn, vừa có các hệ số tải gần \(0\).
+    \end{block}
+\end{frame}
+
+% --- SLIDE 9: XÂY DỰNG HÀM MỤC TIÊU VARIMAX ---
+\begin{frame}{Tiêu chuẩn Varimax (Kaiser, 1958)}
+    Để mỗi nhân tố \(F_j^*\) có sự phân hóa rõ rệt (một số tải trọng rất lớn, phần còn lại gần \(0\)), Varimax tối đa hóa tổng \textbf{phương sai của bình phương hệ số tải trên từng cột}.
+
+    \medskip
+    \begin{block}{Hàm mục tiêu Varimax (dạng chuẩn hóa)}
+        Đặt hệ số tải chuẩn hóa \(\tilde{l}_{ij}^* = \hat{l}_{ij}^* / \hat{h}_i\) và trung bình cột \(\bar{d}_j = \frac{1}{p}\sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2\):
+        \[
+            V = \sum_{j=1}^{m} \left[ \frac{1}{p} \sum_{i=1}^{p} \bigl( (\tilde{l}_{ij}^*)^2 - \bar{d}_j \bigr)^2 \right]
+            = \frac{1}{p} \sum_{j=1}^{m} \left[ \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^4 - \frac{1}{p} \left( \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2 \right)^2 \right]
+        \]
+    \end{block}
+
+    \medskip
+    \begin{itemize}
+        \item \textbf{Khác biệt mấu chốt với Quartimax:} Tổng bình phương theo cột \(C_j = \sum_{i=1}^p (\tilde{l}_{ij}^*)^2\) \textbf{thay đổi} khi xoay (chỉ có \(\sum_{j=1}^m C_j = p\) không đổi), nên số hạng thứ hai không bị triệt tiêu.
+        \item \textbf{Cơ chế phạt nhân tố chung tổng quát:} Nếu mọi biến cùng dồn vào cột \(F_1^*\) (\((\tilde{l}_{i1}^*)^2 = 1\;\forall i\)), phương sai cột bằng \(0 \Rightarrow V = 0\) (cực tiểu) — trái ngược hoàn toàn với Quartimax.
+    \end{itemize}
+\end{frame}
+
+% --- SLIDE 10: CHUẨN HÓA KAISER VÀ THUẬT TOÁN TÍNH TOÁN ---
+\begin{frame}{Chuẩn hóa Kaiser và quy trình tính toán Varimax}
+    \begin{block}{Vai trò của chuẩn hóa Kaiser (\(\tilde{l}_{ij}^* = \hat{l}_{ij}^* / \hat{h}_i\))}
+        \begin{itemize}
+            \item Nếu dùng trực tiếp \(\hat{l}_{ij}^*\) (\textit{Raw Varimax}), các biến có cộng phương sai \(\hat{h}_i^2\) lớn sẽ mang trọng số lũy thừa bậc \(4\) áp đảo và chi phối góc xoay.
+            \item Chia mỗi hàng cho \(\hat{h}_i\) đưa mọi vectơ biến về cùng độ dài đơn vị (\(\sum_{j=1}^m (\tilde{l}_{ij}^*)^2 = 1\)), giúp \textbf{mọi biến có vai trò bình đẳng} khi xoay.
+            \item Sau khi tìm được ma trận xoay tối ưu \(T\), nhân trả lại \(\hat{h}_i\) để thu được hệ số tải cuối cùng: \(\hat{l}_{ij}^* = \hat{h}_i \tilde{l}_{ij}^*\).
+        \end{itemize}
+    \end{block}
+
+    \medskip
+    \begin{block}{Thuật toán tối ưu trong thực hành}
+        \begin{enumerate}
+            \item Khởi tạo từ ma trận tải chuẩn hóa \(\tilde{L}\).
+            \item Lần lượt chọn từng cặp trục \((F_r, F_s)\) trong \(\binom{m}{2}\) cặp, tìm góc xoay phẳng \(\phi\) tối đa hóa \(V\) trên cặp đó.
+            \item Lặp lại toàn bộ các cặp cho đến khi độ tăng \(\Delta V\) nhỏ hơn ngưỡng hội tụ \(\varepsilon\).
+        \end{enumerate}
+    \end{block}
+\end{frame}
+
+% --- SLIDE 11: SO SÁNH QUARTIMAX VÀ VARIMAX ---
+% --- SLIDE 11 (ĐÃ SỬA LỖI TRÀN LỀ) ---
+\begin{frame}{So sánh tiêu chuẩn Quartimax và Varimax}
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{p{0.18\textwidth} p{0.34\textwidth} p{0.41\textwidth}}
+        \hline
+        \textbf{Tiêu chí} & \textbf{Quartimax} & \textbf{Varimax (Kaiser)} \\
+        \hline
+        \raggedright\textbf{Hướng tối ưu} &
+        \raggedright Theo \textbf{hàng} (đơn giản hóa từng biến quan sát) &
+        \raggedright\arraybackslash Theo \textbf{cột} (đơn giản hóa từng nhân tố chung) \\
+
+        \raggedright\textbf{Hàm mục tiêu} &
+        \raggedright \(Q = \sum_{i}\sum_{j} (\hat{l}_{ij}^*)^4\) &
+        \raggedright\arraybackslash \(\begin{aligned}[t]
+            V = \tfrac{1}{p}\textstyle\sum_{j}\Bigl[&\textstyle\sum_{i}(\tilde{l}_{ij}^*)^4 \\
+            &- \tfrac{1}{p}\bigl(\textstyle\sum_{i}(\tilde{l}_{ij}^*)^2\bigr)^2\Bigr]
+        \end{aligned}\) \\
+
+        \raggedright\textbf{Phân bổ phương sai} &
+        \raggedright Dễ dồn vào một nhân tố chung tổng quát (\(F_1^*\)) &
+        \raggedright\arraybackslash Phân bổ cân bằng, tách bạch rõ các nhóm biến \\
+
+        \raggedright\textbf{Ứng dụng thực tế} &
+        \raggedright Phù hợp khi kỳ vọng tồn tại một nhân tố tổng quát &
+        \raggedright\arraybackslash \textbf{Phổ biến nhất} trong phân tích nhân tố khám phá (EFA) \\
+        \hline
+    \end{tabular}
+
+    \medskip
+    \raggedright
+    \begin{block}{Nhận xét}
+        \footnotesize
+        Về mặt đại số, cả Quartimax và Varimax đều thuộc họ phép xoay trực giao \textbf{Orthomax}, chỉ khác nhau ở hệ số trọng số gắn với số hạng thứ hai:
+        \[
+            \max_{T} \sum_{j=1}^{m} \left[ \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^4 - \frac{\gamma}{p} \left( \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2 \right)^2 \right]
+        \]
+        \centering\textit{với \(\gamma = 0\): Quartimax; \quad \(\gamma = 1\): Varimax.}
+    \end{block}
+\end{frame}
+
+% --- SLIDE 12: VÍ DỤ 2 - TRƯỚC KHI XOAY ---
+\begin{frame}{Ví dụ 2 (\(m = 4\)): Mười môn phối hợp Olympic}
+    Dữ liệu thi đấu \(p = 10\) môn của \(n = 280\) lượt xuất phát; trích xuất \(m = 4\) nhân tố bằng PCA từ ma trận tương quan mẫu \(R\) (\(10 \times 10\)):
+
+    \medskip
+    \begin{columns}[c]
+        \begin{column}{0.64\textwidth}
+            \centering
+            \scriptsize
+            \setlength{\tabcolsep}{3.2pt}
+            \renewcommand{\arraystretch}{1.12}
+            \begin{tabular}{l rrrr c}
+                \hline
+                \textbf{Nội dung} & \(F_1\) & \(F_2\) & \(F_3\) & \(F_4\) & \(\tilde{\psi}_i\) \\
+                \hline
+                Chạy 100m     & \(0.696\) & \(0.022\)  & \(-0.468\) & \(-0.416\) & \(0.12\) \\
+                Nhảy xa       & \(0.793\) & \(0.075\)  & \(-0.255\) & \(-0.115\) & \(0.29\) \\
+                Đẩy tạ        & \(0.771\) & \(-0.434\) & \(0.197\)  & \(-0.112\) & \(0.17\) \\
+                Nhảy cao      & \(0.711\) & \(0.181\)  & \(0.005\)  & \(0.367\)  & \(0.33\) \\
+                Chạy 400m     & \(0.605\) & \(0.549\)  & \(-0.045\) & \(-0.397\) & \(0.17\) \\
+                110m vượt rào & \(0.513\) & \(-0.083\) & \(-0.372\) & \(0.561\)  & \(0.28\) \\
+                Ném đĩa       & \(0.690\) & \(-0.456\) & \(0.289\)  & \(-0.078\) & \(0.23\) \\
+                Nhảy sào      & \(0.761\) & \(0.162\)  & \(0.018\)  & \(0.304\)  & \(0.30\) \\
+                Ném lao       & \(0.518\) & \(-0.252\) & \(0.519\)  & \(-0.074\) & \(0.39\) \\
+                Chạy 1500m    & \(0.220\) & \(0.746\)  & \(0.493\)  & \(0.085\)  & \(0.15\) \\
+                \hline
+                \textbf{Tích lũy PS} & \(0.42\) & \(0.56\) & \(0.67\) & \(0.76\) & \\
+                \hline
+            \end{tabular}
+        \end{column}
+
+        \begin{column}{0.34\textwidth}
+            \begin{block}{Trước khi xoay}
+                \footnotesize
+                \begin{itemize}
+                    \item \(F_1\) gom tới \(42\%\) phương sai, tải dương lớn trên \(9/10\) môn (nhân tố chung tổng quát).
+                    \item \(F_2, F_3, F_4\) mang nhiều tải trọng trái dấu, đan xen \(\Rightarrow\) rất khó đặt tên.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- SLIDE 13: VÍ DỤ 2 - SAU KHI XOAY VARIMAX ---
+\begin{frame}{Ví dụ 2 (tiếp): Ma trận tải sau khi xoay Varimax}
+    Áp dụng phép xoay trực giao \textbf{Varimax} lên ma trận hệ số tải ban đầu thu được cấu trúc đơn giản rõ nét:
+
+    \medskip
+    \begin{columns}[c]
+        \begin{column}{0.64\textwidth}
+            \centering
+            \scriptsize
+            \setlength{\tabcolsep}{3.2pt}
+            \renewcommand{\arraystretch}{1.12}
+            \begin{tabular}{l rrrr c}
+                \hline
+                \textbf{Nội dung} & \(F_1^*\) & \(F_2^*\) & \(F_3^*\) & \(F_4^*\) & \(\tilde{\psi}_i\) \\
+                \hline
+                Chạy 100m     & \(0.182\) & \(\mathbf{0.885}\) & \(0.205\) & \(-0.139\) & \(0.12\) \\
+                Nhảy xa       & \(0.291\) & \(\mathbf{0.664}\) & \(0.429\) & \(0.055\)  & \(0.29\) \\
+                Đẩy tạ        & \(\mathbf{0.819}\) & \(0.302\) & \(0.252\) & \(-0.097\) & \(0.17\) \\
+                Nhảy cao      & \(0.267\) & \(0.221\) & \(\mathbf{0.683}\) & \(0.293\)  & \(0.33\) \\
+                Chạy 400m     & \(0.086\) & \(\mathbf{0.747}\) & \(0.068\) & \(\mathbf{0.507}\) & \(0.17\) \\
+                110m vượt rào & \(0.048\) & \(0.108\) & \(\mathbf{0.826}\) & \(-0.161\) & \(0.28\) \\
+                Ném đĩa       & \(\mathbf{0.832}\) & \(0.185\) & \(0.204\) & \(-0.076\) & \(0.23\) \\
+                Nhảy sào      & \(0.324\) & \(0.278\) & \(\mathbf{0.656}\) & \(0.293\)  & \(0.30\) \\
+                Ném lao       & \(\mathbf{0.754}\) & \(0.024\) & \(0.054\) & \(0.188\)  & \(0.39\) \\
+                Chạy 1500m    & \(-0.002\) & \(0.019\) & \(0.075\) & \(\mathbf{0.921}\) & \(0.15\) \\
+                \hline
+                \textbf{Tích lũy PS} & \(0.22\) & \(0.43\) & \(0.62\) & \(0.76\) & \\
+                \hline
+            \end{tabular}
+        \end{column}
+
+        \begin{column}{0.34\textwidth}
+            \begin{block}{Kiểm chứng tính bất biến}
+                \footnotesize
+                \begin{itemize}
+                    \item Tổng phương sai giải thích giữ nguyên \(76\%\).
+                    \item Phương sai riêng \(\tilde{\psi}_i = 1 - \tilde{h}_i^2\) của cả \(10\) môn không đổi.
+                    \item Tỷ trọng phân bổ cân bằng lại: \(22\%,\; 21\%,\; 19\%,\; 14\%\).
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- SLIDE 14: VÍ DỤ 2 - ĐỊNH DANH NHÂN TỐ VÀ TỔNG KẾT ---
+\begin{frame}{Ví dụ 2 (tiếp): Định danh nhân tố và tổng kết}
+    \begin{block}{Ý nghĩa \(4\) nhân tố tiềm ẩn sau khi xoay Varimax}
+        \small
+        \begin{itemize}
+            \item \textbf{\(F_1^*\) -- Sức mạnh cơ bắp:} \textit{Ném đĩa} (\(0.832\)), \textit{Đẩy tạ} (\(0.819\)), \textit{Ném lao} (\(0.754\)) — sức mạnh bộc phát thượng thân.
+            \item \textbf{\(F_2^*\) -- Tốc độ và sức bật:} \textit{Chạy 100m} (\(0.885\)), \textit{Chạy 400m} (\(0.747\)), \textit{Nhảy xa} (\(0.664\)).
+            \item \textbf{\(F_3^*\) -- Kỹ thuật và sự khéo léo:} \textit{110m vượt rào} (\(0.826\)), \textit{Nhảy cao} (\(0.683\)), \textit{Nhảy sào} (\(0.656\)).
+            \item \textbf{\(F_4^*\) -- Sức bền:} \textit{Chạy 1500m} (\(0.921\)).
+        \end{itemize}
+    \end{block}
+
+    \smallskip
+    {\footnotesize\textit{Nhận xét thêm:} \textbf{Chạy 400m} tải đáng kể trên cả \(F_2^*\) (\(0.747\)) và \(F_4^*\) (\(0.507\)), phản ánh đúng thực tế cự ly này đòi hỏi kết hợp tốc độ nước rút và sức bền yếm khí.}
+
+\end{frame}
+
+% --- SLIDE 15: TỔNG KẾT (1/2) - LÝ THUYẾT & LỰA CHỌN PHƯƠNG PHÁP ---
+\begin{frame}{Tổng kết phần Xoay nhân tố}
+    \begin{block}{Bản chất toán học và tính bất biến}
+        Phép xoay trực giao \(\hat{L}^* = \hat{L}T\) (\(T^{\mathsf{T}}T = TT^{\mathsf{T}} = I\)) tận dụng tính không duy nhất của ma trận tải để đưa \(\hat{L}\) về \textbf{cấu trúc đơn giản}, đồng thời \textbf{bảo toàn tuyệt đối}:
+        \begin{itemize}
+            \item Ma trận phần dư \(S_n - \hat{L}\hat{L}^{\mathsf{T}} - \hat{\Psi}\) (mức độ khớp mô hình không đổi).
+            \item Cộng phương sai \(\hat{h}_i^2\), phương sai riêng \(\hat{\psi}_i\) và tổng phương sai giải thích.
+        \end{itemize}
+    \end{block}
+
+    \medskip
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{p{0.18\textwidth} p{0.26\textwidth} p{0.48\textwidth}}
+        \hline
+        \textbf{Trường hợp} & \textbf{Phương pháp} & \textbf{Đặc điểm chính} \\
+        \hline
+        \raggedright \(m = 2\) &
+        \raggedright Xoay hình học &
+        \raggedright\arraybackslash Xoay trục góc \(\phi\) trực quan trên mặt phẳng \((F_1, F_2)\). \\
+
+        \raggedright \(m > 2\) &
+        \raggedright Quartimax &
+        \raggedright\arraybackslash Tối ưu theo \textbf{hàng} (\(\max Q\)); dễ giữ nhân tố chung tổng quát. \\
+
+        \raggedright \(m > 2\) &
+        \raggedright \textbf{Varimax (Kaiser)} &
+        \raggedright\arraybackslash Chuẩn hóa theo \(\hat{h}_i\), tối ưu theo \textbf{cột} (\(\max V\)); phổ biến nhất. \\
+        \hline
+    \end{tabular}
+\end{frame}
+
+% --- SLIDE 16: TỔNG KẾT - VAI TRÒ & LƯU Ý THỰC HÀNH ---
+\begin{frame}{Tổng kết phần Xoay nhân tố}
+    \begin{block}{Vai trò trong quy trình phân tích nhân tố}
+        \begin{itemize}
+            \item \textbf{Trích xuất nhân tố (PCA, MLE):} Giúp \textbf{thu gọn chiều dữ liệu}, xác định số nhân tố chung \(m\) cần giữ lại.
+            \item \textbf{Xoay nhân tố:} Giúp \textbf{làm rõ bản chất và định danh nhân tố}, phân bổ lại tỷ trọng phương sai để tách bạch các nhóm biến.
+        \end{itemize}
+    \end{block}
+
+    \medskip
+    \begin{block}{Lưu ý khi áp dụng thực tế}
+        \begin{itemize}
+            \item \textbf{Tương đương về mặt toán học:} Xoay nhân tố không làm mô hình khớp dữ liệu tốt hơn, mà chỉ giúp kết quả dễ diễn giải hơn.
+            \item \textbf{Phạm vi của xoay trực giao:} Phù hợp khi giả thiết các nhân tố độc lập (\(\operatorname{Cov}(F^*) = I\)). Khi các nhân tố tiềm ẩn có tương quan thực tế, cần mở rộng sang \textbf{phép xoay xiên} (\textit{oblique rotation}).
+        \end{itemize}
+    \end{block}
+\end{frame}

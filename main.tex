@@ -1,0 +1,169 @@
+%Removing overlays from a beamer presentation is easily done within the preamble,
+%by adding the handout option
+%\documentclass[handout,xcolor=pdftex,dvipsnames,table,notheorems]{beamer} 
+%\usepackage{pgfpages}
+%\pgfpagesuselayout{4 on 1}[a4paper,border shrink=5mm,landscape]
+
+\documentclass[notheorems,hyperref={bookmarks=true}]{beamer}
+\usepackage[framesassubsections]{beamerprosper}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\hypersetup{pdfpagemode=FullScreen}
+\usepackage[utf8]{vietnam}
+%\usepackage[tcvn]{vietnam}
+\usepackage[english]{babel}
+\usepackage{ulem} %for underlying+
+\usepackage{pifont} %for creating dingautolist
+\usepackage[mathscr]{eucal}
+\usepackage{amsmath, amsthm, amssymb,amsxtra,latexsym,amscd,graphics,graphpap}
+\usepackage{indentfirst}
+\usepackage{rotating}
+\usepackage{graphicx}
+\usepackage{amsbsy}
+\usepackage{epsfig}
+\usepackage{natbib}
+%\usepackage{pst-plot}
+%\usepackage{msc}
+%\usepackage{musixtex}
+\usepackage{pdfpages}
+\usepackage{multicol}
+\usepackage{hyperref}
+\usepackage{subfigure}
+\usepackage{multimedia}
+\usepackage{boxedminipage}
+\usepackage{tikz}
+\usepackage{nicefrac}
+\usepackage{diagbox}
+\usepackage{multirow}
+\usepackage{ragged2e}
+\setbeamertemplate{theorems}[numbered] % Đánh số định lý.
+%\usetheme{Warsaw}
+%\usetheme{Berlin}
+%\usetheme{Madrid} 
+%\usetheme{boadilla} 
+%\usetheme{CambridgeUS} 
+%\usetheme{Goettingen}
+%\usetheme{Boadilla} % puts title, section, etc on top
+%\usetheme{PaloAlto} % top and left bar.  left bar has outline
+%\usetheme{Berkeley} % similar to Palo Alto
+%\usetheme{Hannover}  % left bar with outline
+%\usetheme{AnnArbor}
+%\usetheme{Pittsburgh}
+%\usetheme{Antibes}
+%\usetheme{JuanLesPins}
+%\usetheme{Montpellier}
+%\usetheme{Szeged}
+\usetheme{Copenhagen}
+\usecolortheme{rose} 
+\setbeamertemplate{headline}{}
+\usefonttheme[onlylarge]{structurebold}
+\usefonttheme{professionalfonts}
+%\useoutertheme{smoothbars}
+
+\setbeamercolor{title}{fg=red!80!black,bg=blue!20!white}
+\setbeamertemplate{section in head/foot shaded}[default][20]
+\setbeamertemplate{subsection in head/foot shaded}[default][20]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamerfont{small}{size=\small}
+\setbeamerfont{footnote}{size=\footnotesize}
+\setbeamerfont{script}{size=\scriptsize}
+\setbeamerfont{tiny}{size=\tiny}
+
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\Mat}{\textsc{MatLab }}
+\providecommand{\lr}[1]{\left( #1 \right)} 
+\providecommand{\Lr}[1]{\left[ #1 \right]}
+\providecommand{\LR}[1]{\left\{ #1 \right\}} 
+\providecommand{\abs}[1]{\left\vert #1 \right\vert} 
+\providecommand{\norm}[1]{\left\Vert #1 \right\Vert} 
+\providecommand{\ov}[1]{\overline {#1}} 
+\providecommand{\e}{\varepsilon} 
+\DeclareMathSymbol{\INT}{\mathop}{largesymbols}{"5A} 
+\renewcommand{\int}{\INT} 
+\renewcommand{\iint}{\mathop{\int\!\!\!\!\!\int}}
+\renewcommand{\iiint}{\mathop{\int\!\!\!\!\!\int\!\!\!\!\!\int}}
+\DeclareMathOperator{\sinc}{sinc}
+
+\theoremstyle{plain}
+%\theorembodyfont{\slshape}
+\newtheorem{definition}{Định nghĩa}[section]
+\newtheorem{proposition}{Mệnh đề}[section]
+\newtheorem{theorem}{Định lý}[section]
+\newtheorem{lemma}{Bổ đề}[section]
+\newtheorem{corollary}{Hệ quả}[section]
+\newtheorem{conjecture}{Dự đoán}[section]
+\newtheorem{remark}{Chú ý}[section]
+\newtheorem{example}{Ví dụ}
+\newtheorem{problem}{Bài toán}[section]
+\newtheorem{exercise}{Bài tập}
+
+\renewcommand{\thedefinition}{\arabic{section}.\arabic{definition}}
+\renewcommand{\thelemma}{\arabic{section}.\arabic{lemma}}
+\renewcommand{\thetable}{\Roman{table}}
+\renewcommand{\thetheorem}{\arabic{section}.\arabic{theorem}}
+\renewcommand{\thecorollary}{\arabic{section}.\arabic{corollary}}
+\renewcommand{\theequation}{\arabic{section}.\arabic{equation}} 
+\renewcommand{\thefootnote}{(\arabic{footnote})}
+\renewcommand{\theexample}{\arabic{example}}
+\renewcommand{\theproblem}{\arabic{section}.\arabic{problem}}
+\renewcommand{\theexercise}{\arabic{exercise}}
+\mode<presentation>
+\setbeamertemplate{navigation symbols}{} 
+%\logo{\includegraphics[height=1cm]{logo.pdf}}
+%\logo{%
+%    \includegraphics[width=1cm,height=1cm,keepaspectratio]{logo.pdf}~%
+%    \includegraphics[width=1cm,height=1cm,keepaspectratio]{logo.pdf}~%    
+%}
+\pgfdeclareimage[height=1cm]{fami-logo}{Logo-khoa-chup}
+%\pgfdeclareimage[height=1.5cm]{hust-logo}{logo}
+\logo{\pgfuseimage{fami-logo}}
+%\setbeamertemplate{footline}{\raisebox{-2.2ex}{\pgfuseimage{hust-logo}}}
+
+\title[{\makebox[.45\paperwidth]{Phân tích số liệu}}]{Chương 9: Phân tích nhân tố và suy luận thống kê cho các ma trận hiệp phương sai có cấu trúc} 
+\author[Nhóm 3]{Nhóm 3} 
+\institution[SAMI-HUST]{Khoa Toán Tin, ĐHBK Hà Nội}
+\date{\today}
+
+\renewcommand{\sfdefault}{cmss}
+\renewcommand{\rmdefault}{cmr}
+\renewcommand{\ttdefault}{cmtt}
+
+\begin{document}
+\begin{footnotesize}
+\begin{frame}
+	\frametitle{}
+	\maketitle
+%	\begin{block}
+%	\titlepage
+%	\end{block}
+\end{frame}
+
+\AtBeginSection[] % Do nothing for \section*
+{
+	\begin{frame}<beamer>
+		\frametitle{Nội dung}
+		\tableofcontents[currentsection, currentsubsection]
+	\end{frame}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Giới thiệu}
+\input{gt.tex}
+\section{Mô hình nhân tố trực giao}
+\input{mhnttg.tex}
+\section{Các phương pháp ước lượng}
+\input{PCA.tex}
+\input{MLE.tex}
+\input{Kiem_dinh_mau_lon.tex}
+\input{Rotation.tex}
+\section{Điểm nhân tố}
+\input{Regression_Method.tex}
+\section{Dữ liệu thực tế}
+
+%=====================================
+\input{section_9_3_maximum_likelihood.tex}
+%=====================================
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{footnotesize}
+\end{document}

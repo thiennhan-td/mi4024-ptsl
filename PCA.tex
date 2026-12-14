@@ -1,0 +1,775 @@
+\subsection{Phương pháp PCA}
+
+\begin{frame}
+\frametitle{Cơ sở lý thuyết}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+Giả sử ma trận hiệp phương sai $\underset{(p\times p)}{\Sigma}$ có các cặp giá trị riêng và vector riêng là:
+\[
+(\lambda_1,\mathbf{e}_1),\ (\lambda_2,\mathbf{e}_2),\ \cdots,\ (\lambda_p,\mathbf{e}_p)
+\]
+
+Trong đó $\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_p\geq 0$ và hệ vector riêng $\mathbf{e}_1,\mathbf{e}_2,\cdots,\mathbf{e}_p$ trực chuẩn. Khi đó, ta có:
+\[
+\begin{aligned}
+\Sigma
+&=\lambda_1\mathbf{e}_1\mathbf{e}_1^{\mathsf T}
++\lambda_2\mathbf{e}_2\mathbf{e}_2^{\mathsf T}
++\cdots
++\lambda_p\mathbf{e}_p\mathbf{e}_p^{\mathsf T}\\
+&=\left[\sqrt{\lambda_1}\mathbf{e}_1\quad
+\sqrt{\lambda_2}\mathbf{e}_2\quad\cdots\quad
+\sqrt{\lambda_p}\mathbf{e}_p\right]
+\left[\sqrt{\lambda_1}\mathbf{e}_1\quad
+\sqrt{\lambda_2}\mathbf{e}_2\quad\cdots\quad
+\sqrt{\lambda_p}\mathbf{e}_p\right]^{\mathsf T}
+\end{aligned}
+\]
+
+hoặc cũng có thể viết lại dưới dạng:
+\[
+\Sigma=\mathbf{L}\mathbf{L}^{\mathsf T},\quad
+\text{trong đó }\mathbf{L}=\left[\sqrt{\lambda_1}\mathbf{e}_1\quad
+\sqrt{\lambda_2}\mathbf{e}_2\quad\cdots\quad
+\sqrt{\lambda_p}\mathbf{e}_p\right]
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Cơ sở lý thuyết}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+Điều này phù hợp với cấu trúc hiệp phương sai quy định cho mô hình phân tích nhân tố có $m=p$ nhân tố và phương sai cụ thể $\psi_i=0$ với mọi $i$. Ma trận tải có cột thứ $j$ được biểu diễn bởi $\sqrt{\lambda_j}\mathbf{e}_j$. Ta có:
+\[
+\underset{(p\times p)}{\Sigma}
+=\underset{(p\times p)}{\mathbf{L}}
+\underset{(p\times p)}{\mathbf{L}^{\mathsf T}}
++\underset{(p\times p)}{\mathbf{\Psi}}
+\]
+
+Khi $\mathbf{\Psi}=\mathbf{0}$, ta có:
+\[
+\mathbf{\Psi}=\mathbf{0}
+\quad\Rightarrow\quad
+\mathbf{\Sigma}=\mathbf{L}\mathbf{L}^{\mathsf T}
+\]
+
+\[
+\Rightarrow\quad \text{Đây là mô hình }p\text{ nhân tố cho }
+\underset{(p\times 1)}{\mathbf{X}}.
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Cơ sở lý thuyết}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\begin{itemize}
+\item Mặc dù biểu diễn của $\boldsymbol{\Sigma}$ trong công thức trên là chính xác, nhưng nó không hữu ích trong thực tế, bởi nó sử dụng số lượng nhân tố chung bằng với số biến. Việc sử dụng càng nhiều nhân tố chung càng có nhiều biến số, trong khi đó không cho phép bất kỳ sự thay đổi nào trong các nhân tố riêng $\boldsymbol{\varepsilon}$.
+
+\item Người ta cố gắng đưa về các mô hình có thể giải thích cấu trúc hiệp phương sai bằng chỉ vài biến nhân tố chung ($m<p$).
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Cơ sở lý thuyết}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+Xét trường hợp $p-m$ giá trị riêng cuối cùng của $\Sigma$ là không đáng kể, tức là $\lambda_{m+1},\ldots,\lambda_p$ gần 0. Chúng ta có thể bỏ qua sự đóng góp của các giá trị riêng $\lambda_{m+1}\mathbf{e}_{m+1}\mathbf{e}_{m+1}^{\mathsf T},\ldots,\lambda_p\mathbf{e}_p\mathbf{e}_p^{\mathsf T}$ này cho $\Sigma$. Khi đó:
+\[
+\begin{aligned}
+\Sigma
+&\approx \lambda_1\mathbf{e}_1\mathbf{e}_1^{\mathsf T}
++\cdots
++\lambda_m\mathbf{e}_m\mathbf{e}_m^{\mathsf T}\\
+&=\left[\sqrt{\lambda_1}\mathbf{e}_1\quad
+\sqrt{\lambda_2}\mathbf{e}_2\quad\cdots\quad
+\sqrt{\lambda_m}\mathbf{e}_m\right]
+\left[\sqrt{\lambda_1}\mathbf{e}_1\quad
+\sqrt{\lambda_2}\mathbf{e}_2\quad\cdots\quad
+\sqrt{\lambda_m}\mathbf{e}_m\right]^{\mathsf T}\\
+&=\underset{(p\times m)}{\mathbf{L}}\quad
+\underset{(m\times p)}{\mathbf{L}^{\mathsf T}}
+\end{aligned}
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Cơ sở lý thuyết}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\begin{itemize}
+\item Phương sai của các nhân tố cụ thể có thể được coi là các phần tử trên đường chéo của ma trận $\Sigma-\mathbf{L}\mathbf{L}^{\mathsf T}$.
+
+\item Tức là ta có:
+\[
+\psi_i:=\sigma_{ii}-\sum_{j=1}^{m}l_{ij}^{2},\quad i=1,2,\ldots,p
+\]
+
+\item Suy ra ma trận $\mathbf{\Psi}$:
+\[
+\mathbf{\Psi}=\begin{bmatrix}
+\psi_1 & 0 & \cdots & 0\\
+0 & \psi_2 & \cdots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+0 & 0 & \cdots & \psi_p
+\end{bmatrix}
+\]
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Cơ sở lý thuyết (tiếp)}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\begin{itemize}
+\item Cho phép tồn tại các nhân tố riêng, ta có xấp xỉ:
+\[
+\resizebox{\linewidth}{!}{$\displaystyle
+\begin{aligned}
+\Sigma &\approx \mathbf{L}\mathbf{L}^{\mathsf T}+\mathbf{\Psi}\\
+&=\left[\sqrt{\lambda_1}\mathbf{e}_1\quad
+\sqrt{\lambda_2}\mathbf{e}_2\quad\cdots\quad
+\sqrt{\lambda_m}\mathbf{e}_m\right]
+\begin{bmatrix}
+\sqrt{\lambda_1}\mathbf{e}_1^{\mathsf T}\\
+\sqrt{\lambda_2}\mathbf{e}_2^{\mathsf T}\\
+\vdots\\
+\sqrt{\lambda_m}\mathbf{e}_m^{\mathsf T}
+\end{bmatrix}
++\begin{bmatrix}
+\psi_1 & 0 & \cdots & 0\\
+0 & \psi_2 & \cdots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+0 & 0 & \cdots & \psi_p
+\end{bmatrix}
+\end{aligned}$}
+\]
+
+trong đó
+\[
+\psi_i:=\sigma_{ii}-\sum_{j=1}^{m}l_{ij}^{2},\quad
+i=1,2,\ldots,p
+\]
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Thuật toán}
+
+\vspace{0.1cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+Sử dụng các khái niệm cụ thể trên để ước lượng $\mathbf{L}$ và ma trận $\mathbf{\Psi}$ tương ứng từ dữ liệu. Áp dụng quy trình trên cho một tập dữ liệu nhất định gồm: $\mathbf{x}_1,\mathbf{x}_2,\ldots,\mathbf{x}_n$ cỡ $(p\times 1)$.
+
+\noindent\textbf{(i) Tính vector trung bình mẫu quan sát.}
+\[
+\overline{\mathbf{x}}=\frac{1}{n}\sum_{j=1}^{n}\mathbf{x}_j
+\]
+
+\noindent\textbf{(ii) Tính các vector độ lệch.}
+\[
+\mathbf{x}_j-\overline{\mathbf{x}}=
+\begin{bmatrix}
+x_{j1}-\overline{x}_1\\
+x_{j2}-\overline{x}_2\\
+\vdots\\
+x_{jp}-\overline{x}_p
+\end{bmatrix},\quad (j=1,2,\ldots,n)
+\]
+
+Các quan sát này có cùng ma trận hiệp phương sai mẫu $\mathbf{S}$ như các quan sát ban đầu. Sử dụng các vector độ lệch này để tính ma trận hiệp phương sai mẫu $\underset{(p\times p)}{\mathbf{S}}$.
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Thuật toán (tiếp)}
+
+\vspace{0.1cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\noindent\textbf{(iii) Biểu diễn ma trận tải nhân tố.}
+
+Phân tích nhân tố theo thành phần chính của ma trận hiệp phương sai mẫu $\mathbf{S}$ được biểu diễn thông qua các cặp trị riêng và vector riêng $(\hat{\lambda}_1,\hat{\mathbf{e}}_1),\ (\hat{\lambda}_2,\hat{\mathbf{e}}_2),\ \ldots,\ (\hat{\lambda}_p,\hat{\mathbf{e}}_p)$ với
+\[
+\hat{\lambda}_1\geq\hat{\lambda}_2\geq\cdots\geq\hat{\lambda}_p
+\]
+
+Với $m<p$ là số nhân tố chung. Khi đó ma trận tải nhân tố được cho dưới dạng:
+\[
+\widetilde{\mathbf{L}}=\left[\sqrt{\hat{\lambda}_1}\hat{\mathbf{e}}_1\quad
+\sqrt{\hat{\lambda}_2}\hat{\mathbf{e}}_2\quad\cdots\quad
+\sqrt{\hat{\lambda}_m}\hat{\mathbf{e}}_m\right]
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Thuật toán (tiếp)}
+
+\vspace{0.1cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\noindent\textbf{(iv) Tìm ước lượng của phương sai riêng.}
+
+Ước lượng các phương sai cụ thể $\tilde{\psi}_i$ được cho bởi các phần tử trên đường chéo của ma trận $\mathbf{S}-\widetilde{\mathbf{L}}\widetilde{\mathbf{L}}^{\mathsf T}$, cụ thể là:
+\[
+\widetilde{\mathbf{\Psi}}=
+\begin{bmatrix}
+\tilde{\psi}_1 & 0 & \cdots & 0\\
+0 & \tilde{\psi}_2 & \cdots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+0 & 0 & \cdots & \tilde{\psi}_p
+\end{bmatrix},\quad
+\text{với }\tilde{\psi}_i=s_{ii}-\sum_{j=1}^{m}\tilde{l}_{ij}^{2}
+\]
+
+Đặt $\tilde{h}_i^2=\sum_{j=1}^{m}\tilde{l}_{ij}^{2}$ là ước lượng của cộng phương sai. Suy ra
+\[
+\tilde{\psi}_i=s_{ii}-\tilde{h}_i^2
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Thuật toán (tiếp)}
+
+\vspace{0.1cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\fontsize{10.5}{12.5}\selectfont
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+Phân tích nhân tố theo thành phần chính của ma trận tương quan mẫu $\mathbf{R}$ được thực hiện tương tự, bằng cách thay $\mathbf{S}$ vào thành $\mathbf{R}$. Khi đó bước (ii) sẽ thành:
+
+\noindent\textbf{(ii) Chuẩn hoá vector độ lệch.}
+
+Trong trường hợp các đơn vị của các biến không đồng nhất, thường là mong muốn thực hiện với các biến chuẩn hóa:
+\[
+\mathbf{z}_j=\begin{bmatrix}
+\dfrac{x_{j1}-\overline{x}_1}{\sqrt{s_{11}}}\\
+\dfrac{x_{j2}-\overline{x}_2}{\sqrt{s_{22}}}\\
+\vdots\\
+\dfrac{x_{jp}-\overline{x}_p}{\sqrt{s_{pp}}}
+\end{bmatrix},\quad j=1,\ldots,n
+\]
+
+Khi đó, ma trận hiệp phương sai mẫu của các $\mathbf{z}_j$ chính là ma trận tương quan mẫu $\mathbf{R}$ của các quan sát $\mathbf{X}_1,\mathbf{X}_2,\ldots,\mathbf{X}_n$. Việc chuẩn hóa này giúp tránh các vấn đề của việc có một biến có phương sai quá lớn quá mức làm ảnh hưởng đến việc xác định các ma trận tải nhân tố.
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Lưu ý 1}
+
+\vspace{0.1cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+Đối với phương pháp thành phần chính, ước lượng của tải trọng cho một nhân tố nhất định không thay đổi khi số lượng nhân tố tăng lên.
+
+\noindent\textbf{Ví dụ:}
+\begin{itemize}
+\item Với $m=1$:
+\[
+\widetilde{\mathbf{L}}=\left[\sqrt{\hat{\lambda}_1}\hat{\mathbf{e}}_1\right]
+\]
+
+\item Với $m=2$:
+\[
+\widetilde{\mathbf{L}}=\left[\sqrt{\hat{\lambda}_1}\hat{\mathbf{e}}_1\quad
+\sqrt{\hat{\lambda}_2}\hat{\mathbf{e}}_2\right]
+\]
+\end{itemize}
+
+\noindent\textbf{Tổng quát:} Với $m=k$:
+\[
+\widetilde{\mathbf{L}}=\left[\sqrt{\hat{\lambda}_1}\hat{\mathbf{e}}_1\quad
+\cdots\quad
+\sqrt{\hat{\lambda}_k}\hat{\mathbf{e}}_k\right]
+\]
+
+Điều này có nghĩa là thành phần cũ không bị ảnh hưởng khi ta thêm thành phần mới vào mô hình.
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Lưu ý về độ gần đúng của ước lượng}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\vspace{0.5cm}
+Ta có xấp xỉ:
+\[
+\mathbf{S}\approx\widetilde{\mathbf{L}}\widetilde{\mathbf{L}}^{\mathsf T}+\widetilde{\mathbf{\Psi}}
+\]
+
+Gọi ma trận phần dư là $\Delta$:
+\[
+\Delta\equiv\mathbf{S}-\left(\widetilde{\mathbf{L}}\widetilde{\mathbf{L}}^{\mathsf T}+\widetilde{\mathbf{\Psi}}\right)=(\Delta_{ij})
+\]
+
+Nếu các thành phần tử đường chéo của ma trận $\Delta$ bằng 0 và các phần tử khác cũng nhỏ, có thể xem mô hình nhân tố với $m$ nhân tố là phù hợp.
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Lưu ý về độ gần đúng của ước lượng}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\begin{block}{Kết quả:}
+Tổng bình phương các phần tử sai số bị chặn bởi tổng bình phương các trị riêng bị bỏ qua
+\[
+\sum_{i=1}^{p}\sum_{j=1}^{p}\Delta_{ij}^{2}
+=\operatorname{tr}(\Delta^{2})
+\leq\sum_{i=m+1}^{p}\hat{\lambda}_{i}^{2}
+\]
+\end{block}
+
+Do đó, một giá trị nhỏ cho tổng bình phương của các giá trị riêng bị bỏ qua có thể hiểu rằng tổng bình phương sai số xấp xỉ cũng nhỏ.
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Chứng minh}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+Các phần tử trên đường chéo của ma trận $\Delta$ là 0 (do cách chọn $\widetilde{\mathbf{\Psi}}$ đã triệt tiêu sai số đường chéo).
+
+Tổng bình phương các phần tử của $\left(\mathbf{S}-\widetilde{\mathbf{L}}\widetilde{\mathbf{L}}^{\mathsf T}-\widetilde{\mathbf{\Psi}}\right)$ nhỏ hơn hoặc bằng tổng bình phương các phần tử của $\left(\mathbf{S}-\widetilde{\mathbf{L}}\widetilde{\mathbf{L}}^{\mathsf T}\right)$.
+
+Suy ra:
+\[
+\operatorname{tr}(\Delta^{2})
+=\sum_{i=1}^{p}(\Delta^{2})_{ii}
+=\sum_{i=1}^{p}\sum_{j=1}^{p}\Delta_{ij}^{2}
+\quad\text{(do ma trận $\Delta$ là ma trận đối xứng)}
+\]
+
+nhỏ hơn hoặc bằng tổng bình phương các phần tử của ma trận $\left(\mathbf{S}-\widetilde{\mathbf{L}}\widetilde{\mathbf{L}}^{\mathsf T}\right)$.
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Chứng minh (tiếp)}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+Ta có phân tích phổ của ma trận hiệp phương sai mẫu $\mathbf{S}$:
+\[
+\resizebox{\linewidth}{!}{$\displaystyle
+\begin{aligned}
+\mathbf{S}
+&=\left[\sqrt{\hat{\lambda}_1}\hat{\mathbf{e}}_1\quad\cdots\quad
+\sqrt{\hat{\lambda}_p}\hat{\mathbf{e}}_p\right]
+\left[\sqrt{\hat{\lambda}_1}\hat{\mathbf{e}}_1\quad\cdots\quad
+\sqrt{\hat{\lambda}_p}\hat{\mathbf{e}}_p\right]^{\mathsf T}\\
+&=\underbrace{\left(
+\hat{\lambda}_1\hat{\mathbf{e}}_1\hat{\mathbf{e}}_1^{\mathsf T}
++\cdots+
+\hat{\lambda}_m\hat{\mathbf{e}}_m\hat{\mathbf{e}}_m^{\mathsf T}
+\right)}_{\widetilde{\mathbf{L}}\widetilde{\mathbf{L}}^{\mathsf T}}
++\underbrace{\left(
+\hat{\lambda}_{m+1}\hat{\mathbf{e}}_{m+1}\hat{\mathbf{e}}_{m+1}^{\mathsf T}
++\cdots+
+\hat{\lambda}_p\hat{\mathbf{e}}_p\hat{\mathbf{e}}_p^{\mathsf T}
+\right)}_{\mathbf{K}}
+\end{aligned}$}
+\]
+
+Do đó:
+\[
+\mathbf{S}-\widetilde{\mathbf{L}}\widetilde{\mathbf{L}}^{\mathsf T}
+=\mathbf{K}
+=\sum_{j=m+1}^{p}\hat{\lambda}_j\hat{\mathbf{e}}_j\hat{\mathbf{e}}_j^{\mathsf T}
+\]
+
+và do $\mathbf{K}$ là ma trận đối xứng
+\[
+\operatorname{tr}(\mathbf{K}^{2})
+=\sum_{i=1}^{p}\sum_{j=1}^{p}k_{ij}^{2}
+=\sum_{k=m+1}^{p}\hat{\lambda}_{k}^{2}
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Chứng minh (tiếp)}
+
+\vspace{0.1cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+Ta có bất đẳng thức về vết (trace):
+\[
+\operatorname{tr}(\Delta^{2})\leq\operatorname{tr}(\mathbf{K}^{2})
+\]
+
+Tính toán vế phải:
+\[
+\operatorname{tr}(\mathbf{K}^{2})=\operatorname{tr}\left[
+\left(\sum_{j=m+1}^{p}\hat{\lambda}_{j}\hat{\mathbf{e}}_{j}\hat{\mathbf{e}}_{j}^{\mathsf T}\right)
+\cdot
+\left(\sum_{k=m+1}^{p}\hat{\lambda}_{k}\hat{\mathbf{e}}_{k}\hat{\mathbf{e}}_{k}^{\mathsf T}\right)
+\right]
+\]
+
+Do tính trực giao và trực chuẩn $\hat{\mathbf{e}}_{j}^{\mathsf T}\hat{\mathbf{e}}_{k}=\begin{cases}
+0 & \text{nếu }j\ne k\\
+1 & \text{nếu }j=k
+\end{cases}$, biểu thức rút gọn còn:
+\[
+\operatorname{tr}(\mathbf{K}^{2})=
+\operatorname{tr}\left(\sum_{j=m+1}^{p}\hat{\lambda}_{j}^{2}
+\hat{\mathbf{e}}_{j}\hat{\mathbf{e}}_{j}^{\mathsf T}\right)
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Chứng minh (tiếp)}
+
+\vspace{0.1cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+Tiếp tục khai triển vết của tổng:
+\[
+\begin{aligned}
+\operatorname{tr}(\mathbf{K}^{2})
+&=\sum_{j=m+1}^{p}\hat{\lambda}_{j}^{2}\operatorname{tr}(\hat{\mathbf{e}}_{j}\hat{\mathbf{e}}_{j}^{\mathsf T})\\
+&=\sum_{j=m+1}^{p}\hat{\lambda}_{j}^{2}\operatorname{tr}(\hat{\mathbf{e}}_{j}^{\mathsf T}\hat{\mathbf{e}}_{j})
+\quad\text{(Tính chất }\operatorname{tr}(AB)=\operatorname{tr}(BA)\text{)}\\
+&=\sum_{j=m+1}^{p}\hat{\lambda}_{j}^{2}
+\end{aligned}
+\]
+
+\noindent\textbf{Kết luận:}
+\[
+\operatorname{tr}(\Delta^{2})
+=\sum_{i=1}^{p}\sum_{j=1}^{p}\Delta_{ij}^{2}
+\leq\sum_{j=m+1}^{p}\hat{\lambda}_{j}^{2}
+\quad\text{(đpcm)}
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Lưu ý 2: Sự đóng góp của các nhân tố}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+Ta có công thức phân tích phương sai:
+\[
+s_{ii}=\sum_{j=1}^{m}\tilde{l}_{ij}^{2}+\tilde{\psi}_{i}
+\]
+
+với $\tilde{l}_{ij}^{2}$: phần phương sai của $X_i$ do nhân tố $F_j$ tạo ra.
+
+\noindent\textbf{Đóng góp của nhân tố thứ nhất:}
+\begin{itemize}
+\item Sự đóng góp của nhân tố đầu tiên cho phương sai của biến thứ $i$ ($s_{ii}$) là $\tilde{l}_{i1}^{2}$.
+
+\item Sự đóng góp của nhân tố đầu tiên cho tổng phương sai mẫu $\operatorname{tr}(\mathbf{S})=\sum_{i=1}^{p}s_{ii}$ là:
+\[
+\tilde{l}_{11}^{2}+\tilde{l}_{21}^{2}+\cdots+\tilde{l}_{p1}^{2}
+=\sum_{i=1}^{p}\tilde{l}_{i1}^{2}
+\]
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Lưu ý 2 (tiếp)}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+Nhắc lại cấu trúc của ma trận tải nhân tố ước lượng:
+\[
+\underset{(p\times m)}{\widetilde{\mathbf{L}}}
+=\left[\sqrt{\hat{\lambda}_1}\hat{\mathbf{e}}_1\quad
+\sqrt{\hat{\lambda}_2}\hat{\mathbf{e}}_2\quad\cdots\quad
+\sqrt{\hat{\lambda}_m}\hat{\mathbf{e}}_m\right]
+\]
+
+Cột thứ $j$ của $\widetilde{\mathbf{L}}$ chính là:
+\[
+\begin{bmatrix}
+\tilde{l}_{1j}\\
+\vdots\\
+\tilde{l}_{pj}
+\end{bmatrix}
+=\sqrt{\hat{\lambda}_j}\hat{\mathbf{e}}_j
+\]
+
+\noindent\textbf{Ví dụ} với $j=1$ (Cột đầu tiên):
+\[
+\begin{bmatrix}
+\tilde{l}_{11}\\
+\vdots\\
+\tilde{l}_{p1}
+\end{bmatrix}
+=\sqrt{\hat{\lambda}_1}\hat{\mathbf{e}}_1
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Lưu ý 2 (tiếp)}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+Như vậy, tổng bình phương các hệ số tải của nhân tố thứ $j$ bằng trị riêng tương ứng $\hat{\lambda}_j$:
+\[
+\sum_{i=1}^{p}\tilde{l}_{ij}^{2}
+=\left(\sqrt{\hat{\lambda}_j}\hat{\mathbf{e}}_j\right)^{\mathsf T}
+\left(\sqrt{\hat{\lambda}_j}\hat{\mathbf{e}}_j\right)
+=\hat{\lambda}_j\left(\hat{\mathbf{e}}_j^{\mathsf T}\hat{\mathbf{e}}_j\right)
+=\hat{\lambda}_j
+\]
+
+\noindent\textbf{Ví dụ:} Với nhân tố thứ nhất ($j=1$):
+\[
+\sum_{i=1}^{p}\tilde{l}_{i1}^{2}=\hat{\lambda}_1
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Lưu ý 2 (tiếp)}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\begin{block}{Tỷ lệ tổng phương sai mẫu}
+Tỷ lệ tổng phương sai mẫu được giải thích thông qua nhân tố thứ $i$ ($F_i$):
+\[
+\left\{
+\begin{array}{ll}
+\dfrac{\hat{\lambda}_i}{\operatorname{tr}(\mathbf{S})}
+=\dfrac{\hat{\lambda}_i}{\sum_{i=1}^{p}s_{ii}},
+&\text{khi phân tích nhân tố của }\mathbf{S}\\[0.8em]
+\dfrac{\hat{\lambda}_i}{p},
+&\text{khi phân tích nhân tố của }\mathbf{R}
+\end{array}
+\right.
+\]
+\end{block}
+
+Tiêu chuẩn trên thường được sử dụng như một quy tắc kinh nghiệm để xác định số lượng nhân tố chung thích hợp. Số nhân tố chung được giữ lại trong mô hình được tăng dần cho đến khi đạt được một ``một tỷ lệ thích hợp'' của tổng phương sai mẫu.
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ví dụ: Phân tích nhân tố cho ưu tiên của người tiêu dùng}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\textbf{Bài toán:} Trong một nghiên cứu về sở thích của người tiêu dùng, một mẫu ngẫu nhiên gồm các khách hàng được yêu cầu đánh giá một số đặc tính của một sản phẩm mới. Các phản hồi được ghi nhận theo thang đo vi sai ngữ nghĩa 7 mức, sau đó được tổng hợp và sử dụng để xây dựng ma trận tương quan giữa các thuộc tính. Ma trận tương quan này được trình bày như sau:
+
+\vspace{0.3cm}
+\centering
+\setlength{\tabcolsep}{6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\hline
+& Mùi vị & Giá thành & Hương vị & Ăn nhanh & Năng lượng \\
+\hline
+Mùi vị & 1,00 & 0,02 & \textbf{0,96} & 0,42 & 0,01 \\
+Giá thành & 0,02 & 1,00 & 0,13 & 0,71 & \textbf{0,85} \\
+Hương vị & 0,96 & 0,13 & 1,00 & 0,50 & 0,11 \\
+Ăn nhanh & 0,42 & 0,71 & 0,50 & 1,00 & \textbf{0,79} \\
+Năng lượng & 0,01 & 0,85 & 0,11 & 0,79 & 1,00 \\
+\hline
+\end{tabular*}
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ví dụ (tiếp)}
+
+\vspace{0.1cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\begin{block}{Nhận xét:}
+\begin{itemize}
+\item Biến 1 (\textbf{Mùi vị}) và biến 3 (\textbf{Hương vị}) có mối tương quan cao 0.96 và tạo thành một nhóm.
+
+\item Biến 2 (\textbf{Giá thành}) và biến 5 (\textbf{Năng lượng}) có mối tương quan cao 0.85 và tạo thành một nhóm.
+
+\item Biến 4 (\textbf{Ăn nhanh}) có mức độ liên hệ gần hơn với nhóm (2, 5) so với nhóm (1, 3).
+
+\item Dự đoán quan hệ giữa các biến có thể giải thích thông qua tối đa 2-3 nhân tố chung.
+\end{itemize}
+\end{block}
+
+Hai giá trị riêng đầu tiên $\hat{\lambda}_1=2{,}85$ và $\hat{\lambda}_2=1{,}81$ của ma trận hệ số tương quan mẫu $\mathbf{R}$ (là hai giá trị riêng duy nhất lớn hơn 1). Vector riêng tương ứng là:
+\[
+\begin{aligned}
+\mathbf{e}_1 &= [0{,}33\quad 0{,}46\quad 0{,}38\quad 0{,}56\quad 0{,}47]^{\mathsf T}\\
+\mathbf{e}_2 &= [-0{,}61\quad 0{,}39\quad -0{,}56\quad 0{,}08\quad 0{,}40]^{\mathsf T}
+\end{aligned}
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ví dụ (tiếp)}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+Hơn nữa, với $m=2$, hai nhân tố chung này sẽ giải thích một tỷ lệ tích lũy là:
+\[
+\frac{\hat{\lambda}_1+\hat{\lambda}_2}{p}
+=\frac{2{,}85+1{,}81}{5}
+=0{,}93=93\%
+\]
+
+của tổng các phương sai tích lũy (đã chuẩn hoá).
+
+\noindent\textbf{Ma trận hệ số tải $\widetilde{\mathbf{L}}$:}
+\[
+\widetilde{\mathbf{L}}=
+\left[\sqrt{\hat{\lambda}_1}\mathbf{e}_1\quad
+\sqrt{\hat{\lambda}_2}\mathbf{e}_2\right]
+=
+\begin{bmatrix}
+0{,}56 & 0{,}82\\
+0{,}78 & -0{,}53\\
+0{,}65 & 0{,}75\\
+0{,}94 & -0{,}10\\
+0{,}80 & -0{,}54
+\end{bmatrix}
+\begin{array}{l}
+(\text{Mùi vị})\\
+(\text{Giá thành})\\
+(\text{Hương liệu})\\
+(\text{Ăn nhanh})\\
+(\text{Năng lượng})
+\end{array}
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ví dụ (tiếp)}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\noindent\textbf{Ước lượng của phương sai riêng $\widetilde{\mathbf{\Psi}}$:}
+
+\[
+\widetilde{\mathbf{\Psi}}=\operatorname{diag}(\psi_1,\ldots,\psi_5)\quad
+\text{với }\tilde{\psi}_i=r_{ii}-\sum_{j=1}^{m}\tilde{l}_{ij}^{2},\quad
+i=\overline{1,5}
+\]
+
+\[
+\widetilde{\mathbf{\Psi}}=
+\begin{bmatrix}
+0{,}02 & 0 & 0 & 0 & 0\\
+0 & 0{,}12 & 0 & 0 & 0\\
+0 & 0 & 0{,}02 & 0 & 0\\
+0 & 0 & 0 & 0{,}11 & 0\\
+0 & 0 & 0 & 0 & 0{,}07
+\end{bmatrix}
+\]
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ví dụ (tiếp)}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+Ta thực hiện phép tính toán với ma trận, ta có:
+\[
+\widetilde{\mathbf{L}}\widetilde{\mathbf{L}}^{\mathsf T}
++\widetilde{\mathbf{\Psi}}=
+\begin{bmatrix}
+1{,}00 & 0{,}01 & 0{,}97 & 0{,}44 & 0{,}00\\
+0{,}01 & 1{,}00 & 0{,}11 & 0{,}79 & 0{,}91\\
+0{,}97 & 0{,}11 & 1{,}00 & 0{,}53 & 0{,}11\\
+0{,}44 & 0{,}79 & 0{,}53 & 1{,}00 & 0{,}81\\
+0{,}00 & 0{,}91 & 0{,}11 & 0{,}81 & 1{,}00
+\end{bmatrix}
+\]
+
+Biểu thức trên gần như tái tạo lại ma trận tương quan mẫu $\mathbf{R}$. Do đó, xét trên khía cạnh mô tả thuần tuý, ta có thể đánh giá rằng \textbf{mô hình hai nhân tố}, với các hệ số tải nhân tố được trình bày trong bảng dưới phù hợp tốt với dữ liệu.
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ví dụ (tiếp)}
+
+\vspace{0.3cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\centering
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\shortstack[l]{\textbf{Biến}} &
+\multicolumn{2}{c|}{\shortstack[c]{\textbf{Ước lượng tải nhân tố}\\$\tilde{l}_{ij}=\sqrt{\hat{\lambda}_j}\hat{e}_{ij}$}} &
+\shortstack[c]{\textbf{Cộng phương sai}\\$\tilde{h}_i^2$} &
+\shortstack[c]{\textbf{Phương sai riêng}\\$\tilde{\psi}_i=1-\tilde{h}_i^2$} \\
+\cline{2-3}
+& $F_1$ & $F_2$ & & \\
+\hline
+Mùi vị & 0,56 & 0,82 & 0,98 & 0,02 \\
+Giá thành & 0,78 & -0,53 & 0,88 & 0,12 \\
+Hương vị & 0,65 & 0,75 & 0,98 & 0,02 \\
+Ăn nhanh & 0,94 & -0,10 & 0,89 & 0,11 \\
+Năng lượng & 0,80 & -0,54 & 0,93 & 0,07 \\
+\hline
+Giá trị riêng & 2,85 & 1,81 & & \\
+\hline
+Tỷ lệ tích lũy & 0,571 & 0,932 & & \\
+\hline
+\end{tabular}%
+}
+\end{minipage}
+\end{frame}
+
+\begin{frame}
+\frametitle{Ví dụ (tiếp)}
+
+\vfill
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\justifying
+\textbf{Nhận xét:} Các cộng phương sai (0, 98; 0, 88; 0, 98; 0, 89; 0, 93) cho thấy rằng hai nhân tố chung giải thích phần lớn phương sai mẫu của mỗi biến. Các hệ số tải đều khá cao ở cả hai nhân tố (ví dụ: Hương liệu quan trọng với cả F1 và F2). Điều này khiến việc giải thích ý nghĩa nhân tố trở nên khó khăn. Lý tưởng nhất là mỗi biến chỉ nên đóng góp đáng kể vào một nhân tố duy nhất (cấu trúc đơn giản).
+\end{minipage}
+\vfill
+\end{frame}

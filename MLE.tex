@@ -1,0 +1,640 @@
+% Lưu UTF-8. Chèn sau frame cuối của PCA, trước \section{Xoay nhân tố}.
+% Nếu dự án đã có \subsection cho MLE, bỏ dòng \subsection bên dưới.
+% Biên dịch riêng bằng pdfLaTeX, XeLaTeX hoặc LuaLaTeX.
+% Khi \input, dùng cấu hình của tệp chính.
+\ifdefined\insertframenumber
+\else
+  \documentclass{beamer}
+  \ifdefined\Umathcode
+    \usepackage{fontspec}
+    \IfFontExistsTF{Arial}{\setmainfont{Arial}\setsansfont{Arial}}{}
+  \else
+    \usepackage[T5]{fontenc}
+    \usepackage[utf8]{inputenc}
+  \fi
+  \newcommand{\MLEStandalone}{}
+  \newcommand{\MLEBegin}{\begin{document}}
+  \newcommand{\MLEEnd}{\end{document}}
+\fi
+\ifdefined\MLEStandalone
+  \expandafter\MLEBegin\fi
+\subsection{Phương pháp MLE}
+
+\begin{frame}{Phương pháp ước lượng hợp lý cực đại}
+  \begin{block}{Mô hình nhân tố trực giao}
+    \[
+      X-\mu=LF+\varepsilon,\qquad
+      \Sigma=LL^{\mathsf T}+\Psi,\quad
+      \Psi=\operatorname{diag}(\psi_1,\ldots,\psi_p).
+    \]
+  \end{block}
+  \begin{itemize}
+    \item \(L\) là ma trận tải \(p\times m\), \(m<p\).
+    \item \(\psi_i\) là phương sai riêng của biến thứ \(i\).
+    \item Giả sử \(X_1,\ldots,X_n\) độc lập, cùng phân phối
+      \(N_p(\mu,\Sigma)\).
+  \end{itemize}
+  \medskip
+  Với \(m\) cho trước, MLE tìm \(L\) và \(\Psi\) làm cực đại
+  hàm hợp lý của mẫu.
+\end{frame}
+
+\begin{frame}{Khai triển quanh trung bình mẫu}
+  \small
+  Viết \(a_j=x_j-\bar x\), \(b=\bar x-\mu\). Vì
+  \(\sum_{j=1}^{n}a_j=0\), hai số hạng chéo triệt tiêu:
+  \begin{align*}
+    \sum_{j=1}^n(x_j-\mu)(x_j-\mu)^{\mathsf T}
+    &=\sum_{j=1}^n(a_j+b)(a_j+b)^{\mathsf T}\\
+    &=\sum_{j=1}^na_ja_j^{\mathsf T}
+      +\Big(\sum_j a_j\Big)b^{\mathsf T}
+      +b\Big(\sum_j a_j\Big)^{\mathsf T}+nbb^{\mathsf T}\\
+    &=nS_n+n(\bar x-\mu)(\bar x-\mu)^{\mathsf T}.
+  \end{align*}
+  Trong tích các mật độ chuẩn, số mũ là
+  \(-\frac12\sum_j(x_j-\mu)^{\mathsf T}\Sigma^{-1}(x_j-\mu)\).
+  Dùng \(u^{\mathsf T}Au=\operatorname{tr}(Auu^{\mathsf T})\)
+  và thay tổng vừa khai triển vào số mũ để thu được (9-25).
+\end{frame}
+
+\begin{frame}{Hàm hợp lý của mẫu chuẩn}
+  \small
+  Đặt \(W=\sum_{j=1}^n(x_j-\bar x)(x_j-\bar x)^{\mathsf T}=nS_n\).
+  Tách tổng bình phương quanh \(\mu\) thành phần quanh \(\bar x\)
+  và phần do chênh lệch giữa \(\bar x\) với \(\mu\), ta được
+  \begin{align*}
+    \mathcal L(\mu,\Sigma)
+    &= (2\pi)^{-(n-1)p/2}|\Sigma|^{-(n-1)/2}
+        e^{-\operatorname{tr}(\Sigma^{-1}W)/2}\\
+    &\quad{}\times (2\pi)^{-p/2}|\Sigma|^{-1/2}
+        e^{-\frac n2(\bar x-\mu)^{\mathsf T}\Sigma^{-1}(\bar x-\mu)}.
+    \tag{9-25}
+  \end{align*}
+  Tích thứ hai đạt cực đại theo \(\mu\) tại \(\bar x\).
+  \(L\) và \(\Psi\) đi vào hàm hợp lý qua \(\Sigma=LL^{\mathsf T}+\Psi\).
+\end{frame}
+
+\begin{frame}{Từ hàm hợp lý đến bài toán tối ưu}
+  Đặt \(\widehat\mu=\bar x\) và \(S_n=\dfrac{n-1}{n}S\),
+  trong đó \(S\) là hiệp phương sai mẫu dùng mẫu số \(n-1\).
+  \[
+    \ell(\bar x,\Sigma)=C-\frac{n}{2}
+      \left[\log|\Sigma|+\operatorname{tr}(\Sigma^{-1}S_n)\right].
+  \]
+  \begin{block}{Hàm mục tiêu}
+    \[
+      D(\Sigma;S_n)=\log\frac{|\Sigma|}{|S_n|}
+         +\operatorname{tr}(\Sigma^{-1}S_n)-p.
+    \]
+    Cực tiểu hóa \(D\) với \(\Sigma=LL^{\mathsf T}+\Psi\).
+  \end{block}
+  Nếu \(S_n\) xác định dương, \(D\geq0\) và \(D=0\) khi
+  \(\Sigma=S_n\).
+\end{frame}
+
+\begin{frame}{Khai triển log-hợp lý và chuẩn hóa mục tiêu}
+  \small
+  Từ (9-25), lấy log tự nhiên và gom các thừa số chứa
+  \(|\Sigma|\):
+  \begin{align*}
+    \log\mathcal L(\mu,\Sigma)
+       &= -\tfrac{np}{2}\log(2\pi)-\tfrac n2\log|\Sigma|
+          -\tfrac n2\operatorname{tr}(\Sigma^{-1}S_n)\\
+       &\quad-\tfrac n2(\bar x-\mu)^{\mathsf T}
+                       \Sigma^{-1}(\bar x-\mu).
+  \end{align*}
+  Vì \(\Sigma^{-1}\) xác định dương, số hạng cuối lớn nhất tại
+  \(\mu=\bar x\). Nhân log-hợp lý đã thế \(\hat\mu\) với
+  \(-2/n\) và bỏ hằng số, ta cực tiểu
+  \(g(\Sigma)=\log|\Sigma|+\operatorname{tr}(\Sigma^{-1}S_n)\).
+  \[
+     g(S_n)=\log|S_n|+\operatorname{tr}(I_p)=\log|S_n|+p,
+     \qquad D(\Sigma;S_n)=g(\Sigma)-g(S_n).
+  \]
+\end{frame}
+
+\begin{frame}{Điều kiện nhận dạng và cách tính}
+  Với \(Q^{\mathsf T}Q=I\), ta có
+  \((LQ)(LQ)^{\mathsf T}=LL^{\mathsf T}\).
+  Có thể chọn đại diện sao cho \(L^{\mathsf T}\Psi^{-1}L\) chéo
+  khi \(\Psi\) dương.
+  \begin{enumerate}
+    \item Khởi tạo các phương sai riêng \(\psi_i>0\).
+    \item Với \(\Psi\) cố định, phân tích trị riêng của
+      \(S^*=\Psi^{-1/2}S_n\Psi^{-1/2}\).
+      Nếu \(m\) trị riêng lớn nhất đều lớn hơn \(1\), đặt
+      \[
+        L=\Psi^{1/2}E_m(\Lambda_m-I)^{1/2}.
+      \]
+    \item Cập nhật \(\Psi\) bằng tối ưu số rồi lặp đến khi hội tụ.
+  \end{enumerate}
+  {\footnotesize \(E_m\) chứa các vectơ riêng tương ứng với các trị riêng
+  trên đường chéo của \(\Lambda_m\).}
+\end{frame}
+
+\begin{frame}{Kết quả 9.1 \texorpdfstring{--}{-} Phương sai chung và phương sai riêng}
+  \small
+  Gọi \(\widehat L,\widehat\Psi\) là nghiệm cực đại hợp lý.
+  Theo tính bất biến của MLE, thay các tham số bằng ước lượng của
+  chúng trong công thức phương sai chung. Với biến thứ \(i\),
+  \[
+    \widehat h_i^2=\sum_{j=1}^m\widehat l_{ij}^{\,2},
+    \qquad
+    \widehat\sigma_{ii}=\widehat h_i^2+\widehat\psi_i.
+  \]
+  Trên thang đo gốc, tỷ lệ tổng phương sai mẫu do nhân tố thứ
+  \(j\) giải thích, với tổng phương sai mẫu tính từ \(S\), là
+  \[
+    \frac{\widehat l_{1j}^{\,2}+\cdots+\widehat l_{pj}^{\,2}}
+         {s_{11}+\cdots+s_{pp}}.
+  \]
+  Tổng theo hàng cho biết phần phương sai của một biến.
+  Tổng theo cột cho biết đóng góp của một nhân tố trên tất cả biến.
+\end{frame}
+
+\begin{frame}{Đọc kết quả từ ma trận tải}
+  Khi các biến có đơn vị đo khác nhau, có thể ước lượng trên ma trận
+  tương quan mẫu \(R\) bằng cách dùng \(R\) thay cho \(S_n\).
+  \begin{block}{Nghiệm trên thang chuẩn hóa}
+    \[
+      \widehat R=\widehat L_z\widehat L_z^{\mathsf T}+\widehat\Psi_z,
+      \qquad E_R=R-\widehat R.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Theo hàng, \(\widehat h_i^2=\sum_{j=1}^m\widehat l_{z,ij}^{\,2}\)
+      là phần phương sai của biến \(i\) do các nhân tố chung giải thích.
+    \item Theo cột, \(\sum_{i=1}^p\widehat l_{z,ij}^{\,2}/p\)
+      là tỷ lệ tổng phương sai chuẩn hóa do nhân tố \(j\) giải thích.
+    \item Phần tử ngoài đường chéo của \(E_R\) đo sai lệch giữa
+      tương quan quan sát và tương quan do mô hình tái tạo.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Ví dụ 9.5 \texorpdfstring{--}{-} Dữ liệu cổ phiếu}
+  \small
+  Xét \(p=5\) cổ phiếu, \(n=103\) quan sát và \(m=2\) nhân tố.
+  \begin{center}
+    \begin{tabular}{|l|r|r|r|}
+      \hline
+      Cổ phiếu & \(F_1\) & \(F_2\) & \(\widehat\psi_{z,i}\) \\ \hline
+      J. P. Morgan      & \(0.115\) & \(0.755\) & \(0.42\) \\ \hline
+      Citibank         & \(0.322\) & \(0.788\) & \(0.27\) \\ \hline
+      Wells Fargo      & \(0.182\) & \(0.652\) & \(0.54\) \\ \hline
+      Royal Dutch Shell& \(1.000\) & \(0.000\) & \(0.00\) \\ \hline
+      Texaco           & \(0.683\) & \(0.032^{*}\) & \(0.53\) \\ \hline
+      Tỷ lệ tích lũy   & \(0.323\) & \(0.647\) & \\ \hline
+    \end{tabular}
+  \end{center}
+  \(\widehat h_1^2=0.115^2+0.755^2\approx0.583\).
+  Tải trên \(F_2\) tập trung ở ba cổ phiếu ngân hàng.
+  Phương sai riêng của Shell ở sát biên \(0\) (trường hợp Heywood).
+
+  \medskip
+  {\scriptsize Nguồn: Johnson \& Wichern, Chương 9, Bảng 9.3.
+  \(^{*}\) Dùng dấu dương để nhất quán với ma trận tái tạo ở Ví dụ 9.7.}
+\end{frame}
+
+\begin{frame}{Ví dụ 9.5 \texorpdfstring{--}{-} Từ hệ số tải đến kết quả}
+  \small
+  Bình phương rồi cộng theo hàng J. P. Morgan:
+  \begin{align*}
+     \hat h_1^2 &= .115^2+.755^2=.013225+.570025=.58325,\\
+     \hat\psi_{z,1} &=1-\hat h_1^2=1-.58325=.41675\simeq .42.
+  \end{align*}
+  Bình phương rồi cộng theo cột \(F_1\), sau đó chia cho \(p=5\):
+  \[
+    \frac{.115^2+.322^2+.182^2+1.000^2+.683^2}{5}
+       =\frac{1.616522}{5}\simeq .323.
+  \]
+  Đóng góp của \(F_2\) là
+  \((.755^2+.788^2+.652^2+0^2+.032^2)/5\simeq .324\).
+  Cộng hai tỷ lệ được khoảng \(.647\).
+\end{frame}
+
+\begin{frame}{Ví dụ 9.5 \texorpdfstring{--}{-} Đối chiếu thành phần chính}
+  \small
+  \centering
+  \begin{tabular}{|l|r|r|r|}
+    \hline
+    Cổ phiếu & \(F_1\) & \(F_2\) & \(\tilde\psi_i\)\\ \hline
+    J. P. Morgan & .732 & -.437 & .27\\ \hline
+    Citibank & .831 & -.280 & .23\\ \hline
+    Wells Fargo & .726 & -.374 & .33\\ \hline
+    Royal Dutch Shell & .605 & .694 & .15\\ \hline
+    Texaco & .563 & .719 & .17\\ \hline
+    Tỷ lệ tích lũy & .487 & .769 & \\ \hline
+  \end{tabular}
+  \par\medskip
+  \raggedright
+  Với MLE, \(F_1\) có tải dương trên cả năm cổ phiếu, có thể gọi
+  là nhân tố thị trường. \(F_2\) tập trung ở nhóm ngân hàng.
+  Các tải ban đầu có thể rõ nghĩa hơn sau khi xoay.
+\end{frame}
+
+\begin{frame}{Ví dụ 9.5 \texorpdfstring{--}{-} Đọc ma trận phần dư}
+  Theo thứ tự cổ phiếu trong Bảng 9.3, ma trận phần dư sách in là
+  \[
+  E_R=
+  \begin{bmatrix}
+    0 & .001 & -.002 & 0 & .052\\
+    .001 & 0 & .002 & 0 & -.033\\
+    -.002 & .002 & 0 & 0 & .001\\
+    0 & 0 & 0 & 0 & 0\\
+    .052 & -.033 & .001 & 0 & 0
+  \end{bmatrix}.
+  \]
+  Sai lệch lớn nhất theo trị tuyệt đối là khoảng \(0.052\).
+  Ví dụ 9.7 in \(R_{15}=.154\), còn phần dư in ở Ví dụ 9.5
+  là \(.052\). Các bảng làm tròn có sai khác nhỏ.
+\end{frame}
+
+\begin{frame}{Ví dụ 9.6 \texorpdfstring{--}{-} Mười môn phối hợp Olympic}
+  \small
+  Phân tích \(n=280\) lượt thi đấu đầy đủ giai đoạn 1960--2004.
+  Các kết quả được chuẩn hóa. Đổi dấu ở các môn tính thời gian để
+  giá trị lớn luôn biểu thị thành tích tốt.
+  \begin{itemize}
+    \item Bốn trị riêng đầu của \(R\) là \(4.21,\ 1.39,\ 1.06,\ 0.92\).
+    Có thể xét ba hoặc bốn nhân tố. Sách chọn \(m=4\) để diễn giải.
+    \item Thành phần chính cho nhân tố năng lực thể thao tổng quát
+    và nhân tố sức bền chạy. Hai nhân tố còn lại khó đặt tên.
+    \item Với MLE, \(F_1\) biểu thị năng lực tổng quát, \(F_2\) thiên về
+    sức mạnh (đẩy tạ, ném đĩa), \(F_3\) thiên về sức bền chạy
+    (400 m, 1500 m). \(F_4\) có thể liên quan đến bật nhảy hoặc sức mạnh chân.
+    \item Phương pháp thành phần chính giải thích \(76\%\) phương sai mẫu,
+    MLE giải thích \(62\%\). Trong ví dụ này phần dư lớn nhất theo
+    trị tuyệt đối lần lượt là \(0.210\) và \(0.069\).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Bảng 9.4 \texorpdfstring{--}{-} Hệ số tải của MLE}
+  \small
+  \centering
+  \begin{tabular}{|l|r|r|r|r|r|}
+    \hline
+    Môn & \(F_1\) & \(F_2\) & \(F_3\) & \(F_4\) & \(\hat\psi_i\)\\ \hline
+    100 m     & .993 & -.069 & -.021 & .002 & .01\\ \hline
+    Nhảy xa   & .665 & .252 & .239 & .220 & .39\\ \hline
+    Đẩy tạ    & .530 & .777 & -.141 & -.079 & .09\\ \hline
+    Nhảy cao  & .363 & .428 & .421 & .424 & .33\\ \hline
+    400 m     & .571 & .019 & .620 & -.305 & .20\\ \hline
+    Chạy rào  & .343 & .189 & .090 & .323 & .73\\ \hline
+    Ném đĩa   & .402 & .718 & -.102 & -.095 & .30\\ \hline
+    Nhảy sào  & .440 & .407 & .390 & .263 & .42\\ \hline
+    Ném lao   & .218 & .461 & .084 & -.085 & .73\\ \hline
+    1500 m    & -.016 & .091 & .609 & -.145 & .60\\ \hline
+    Tỷ lệ tích lũy & .27 & .45 & .57 & .62 & \\ \hline
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Bảng 9.4 \texorpdfstring{--}{-} Hệ số tải thành phần chính}
+  \small
+  \centering
+  \begin{tabular}{|l|r|r|r|r|r|}
+    \hline
+    Môn & \(F_1\) & \(F_2\) & \(F_3\) & \(F_4\) & \(\tilde\psi_i\)\\ \hline
+    100 m     & .696 & .022 & -.468 & -.416 & .12\\ \hline
+    Nhảy xa   & .793 & .075 & -.255 & -.115 & .29\\ \hline
+    Đẩy tạ    & .771 & -.434 & .197 & -.112 & .17\\ \hline
+    Nhảy cao  & .711 & .181 & .005 & .367 & .33\\ \hline
+    400 m     & .605 & .549 & -.045 & -.397 & .17\\ \hline
+    Chạy rào  & .513 & -.083 & .372 & .561 & .28\\ \hline
+    Ném đĩa   & .690 & -.456 & .289 & -.078 & .23\\ \hline
+    Nhảy sào  & .761 & .162 & .018 & .304 & .30\\ \hline
+    Ném lao   & .518 & -.252 & .519 & -.074 & .39\\ \hline
+    1500 m    & .220 & .746 & .493 & .085 & .15\\ \hline
+    Tỷ lệ tích lũy & .42 & .56 & .67 & .76 & \\ \hline
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Ma trận tương quan của mười môn phối hợp}
+  \small
+  \[
+    R
+  \]
+  \centering
+  \resizebox{\linewidth}{!}{\(\left[\begin{array}{@{}rrrrrrrrrr@{}}
+1 & .6386 & .4752 & .3227 & .5520 & .3262 & .3509 & .4008 & .1821 & -.0352 \\
+.6386 & 1 & .4953 & .5668 & .4706 & .3520 & .3998 & .5167 & .3102 & .1012 \\
+.4752 & .4953 & 1 & .4357 & .2539 & .2812 & .7926 & .4728 & .4682 & -.0120 \\
+.3227 & .5668 & .4357 & 1 & .3449 & .3503 & .3657 & .6040 & .2344 & .2380 \\
+.5520 & .4706 & .2539 & .3449 & 1 & .1546 & .2100 & .4213 & .2116 & .4125 \\
+.3262 & .3520 & .2812 & .3503 & .1546 & 1 & .2553 & .4163 & .1712 & .0002 \\
+.3509 & .3998 & .7926 & .3657 & .2100 & .2553 & 1 & .4036 & .4179 & .0109 \\
+.4008 & .5167 & .4728 & .6040 & .4213 & .4163 & .4036 & 1 & .3151 & .2395 \\
+.1821 & .3102 & .4682 & .2344 & .2116 & .1712 & .4179 & .3151 & 1 & .0983 \\
+-.0352 & .1012 & -.0120 & .2380 & .4125 & .0002 & .0109 & .2395 & .0983 & 1
+  \end{array}\right]\)}
+  \par\medskip
+  {\scriptsize Thứ tự các môn theo Bảng 9.4. Nguồn: Johnson \& Wichern, Ví dụ 9.6.}
+\end{frame}
+
+\begin{frame}{Phần dư Olympic theo thành phần chính}
+  \small
+  \[
+    R-\widetilde L_z\widetilde L_z^{\mathsf T}-\widetilde\Psi_z
+  \]
+  \centering
+  \resizebox{\linewidth}{!}{\(\left[\begin{array}{@{}rrrrrrrrrr@{}}
+0 & -.082 & -.006 & -.021 & -.068 & .031 & -.016 & .003 & .039 & .062 \\
+-.082 & 0 & -.046 & .033 & -.107 & -.078 & -.048 & -.059 & .042 & .006 \\
+-.006 & -.046 & 0 & .006 & -.010 & -.014 & -.003 & -.013 & -.151 & .055 \\
+-.021 & .033 & .006 & 0 & -.038 & -.204 & -.015 & -.078 & -.064 & -.086 \\
+-.068 & -.107 & -.010 & -.038 & 0 & .096 & .025 & -.006 & .030 & -.074 \\
+.031 & -.078 & -.014 & -.204 & .096 & 0 & .015 & -.124 & .119 & .085 \\
+-.016 & -.048 & -.003 & -.015 & .025 & .015 & 0 & -.029 & -.210 & .064 \\
+.003 & -.059 & -.013 & -.078 & -.006 & -.124 & -.029 & 0 & -.026 & -.084 \\
+.039 & .042 & -.151 & -.064 & .030 & .119 & -.210 & -.026 & 0 & -.078 \\
+.062 & .006 & .055 & -.086 & -.074 & .085 & .064 & -.084 & -.078 & 0
+  \end{array}\right]\)}
+  \par\medskip
+  {\scriptsize Thứ tự các môn theo Bảng 9.4. Nguồn: Johnson \& Wichern, Ví dụ 9.6.}
+\end{frame}
+
+\begin{frame}{Phần dư Olympic theo MLE}
+  \small
+  \[
+    R-\widehat L_z\widehat L_z^{\mathsf T}-\widehat\Psi_z
+  \]
+  \centering
+  \resizebox{\linewidth}{!}{\(\left[\begin{array}{@{}rrrrrrrrrr@{}}
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -.001 & 0 \\
+0 & 0 & -.002 & .023 & .005 & .017 & -.003 & -.030 & .047 & -.024 \\
+0 & -.002 & 0 & .004 & -.001 & -.009 & 0 & -.001 & -.001 & 0 \\
+0 & .023 & .004 & 0 & -.002 & -.030 & -.004 & -.006 & -.042 & .010 \\
+0 & .005 & -.001 & -.002 & 0 & -.002 & .001 & .001 & .001 & -.001 \\
+0 & .017 & -.009 & -.030 & -.002 & 0 & .022 & .069 & .029 & -.019 \\
+0 & -.003 & 0 & -.004 & .001 & .022 & 0 & 0 & 0 & 0 \\
+0 & -.030 & -.001 & -.006 & .001 & .069 & 0 & 0 & .021 & .011 \\
+-.001 & .047 & -.001 & -.042 & .001 & .029 & 0 & .021 & 0 & -.003 \\
+0 & -.024 & 0 & .010 & -.001 & -.019 & 0 & .011 & -.003 & 0
+  \end{array}\right]\)}
+  \par\medskip
+  {\scriptsize Thứ tự các môn theo Bảng 9.4. Nguồn: Johnson \& Wichern, Ví dụ 9.6.}
+\end{frame}
+
+\begin{frame}{Kiểm định số nhân tố chung}
+  \(H_0\): \(\Sigma=LL^{\mathsf T}+\Psi\) với \(m\) nhân tố chung.
+
+  \(H_1\): \(\Sigma\) là ma trận hiệp phương sai xác định dương
+  không bị ràng buộc.
+  \begin{block}{Thống kê tỷ số hợp lý có hiệu chỉnh Bartlett}
+    \begin{align*}
+      T_B&=\left(n-1-\frac{2p+4m+5}{6}\right)
+      \log\frac{|\widehat\Sigma|}{|S_n|},\\
+      \nu&=\frac{(p-m)^2-p-m}{2}.
+    \end{align*}
+  \end{block}
+  Với mẫu lớn, nghiệm chính quy và \(\nu>0\),
+  \(T_B\) xấp xỉ phân phối \(\chi^2_\nu\) dưới \(H_0\).
+  Bác bỏ \(H_0\) khi \(T_B\) vượt phân vị \(1-\alpha\).
+  Trên thang chuẩn hóa, dùng tỷ số \(|\widehat R|/|R|\).
+\end{frame}
+
+\begin{frame}{Tỷ số hợp lý và bậc tự do}
+  \small
+  Dưới \(H_1\), \(\widehat\Sigma_1=S_n\). Dưới \(H_0\), đặt
+  \(\widehat\Sigma_0=\widehat L\widehat L^{\mathsf T}+\widehat\Psi\).
+  Tỷ số giữa hai giá trị cực đại cho
+  \[
+    -2\log\Lambda=nD(\widehat\Sigma_0;S_n).
+  \]
+  Tại nghiệm MLE, \(\operatorname{tr}(\widehat\Sigma_0^{-1}S_n)=p\).
+  Số tham số hiệp phương sai tự do dưới \(H_1\) là \(p(p+1)/2\).
+  Dưới \(H_0\) là \(pm+p-m(m-1)/2\), sau khi trừ bậc tự do quay.
+  \[
+    \nu>0 \quad\Longrightarrow\quad
+    m<\tfrac12(2p+1-\sqrt{8p+1}).
+  \]
+  Khi mẫu lớn, kiểm định có thể phát hiện cả sai lệch nhỏ.
+  Nên đọc kết quả cùng phần dư và khả năng diễn giải nhân tố.
+\end{frame}
+
+\begin{frame}{Khai triển thống kê tỷ số hợp lý}
+  \small
+  Vì \(\Lambda=\mathcal L(\bar x,\hat\Sigma_0)/\mathcal L(\bar x,S_n)\),
+  lấy hiệu hai log-hợp lý rồi nhân với \(-2\):
+  \begin{align*}
+  -2\log\Lambda
+    &= n\left[\log|\hat\Sigma_0|-\log|S_n|
+          +\operatorname{tr}(\hat\Sigma_0^{-1}S_n)-p\right]\\
+    &= n\log\frac{|\hat\Sigma_0|}{|S_n|}.
+  \end{align*}
+  Ở dòng cuối, \(\operatorname{tr}(\hat\Sigma_0^{-1}S_n)=p\)
+  theo điều kiện tối ưu về quy mô ở Phụ lục 9A.
+  \begin{align*}
+    \nu &= \frac{p(p+1)}2-\left[pm+p-\frac{m(m-1)}2\right]\\
+        &= \frac{p^2-2pm+m^2-p-m}{2}
+         = \frac{(p-m)^2-p-m}{2}.
+  \end{align*}
+  Hiệu chỉnh Bartlett thay hệ số \(n\) bằng
+  \(n-1-(2p+4m+5)/6\).
+\end{frame}
+
+\begin{frame}{Ví dụ 9.7 \texorpdfstring{--}{-} Kiểm định mô hình hai nhân tố}
+  Với dữ liệu cổ phiếu, \(|\widehat R|/|R|
+      \simeq 0.17898/0.17519\simeq 1.0216\).
+  \[
+    \begin{aligned}
+      T_B &\simeq \left(103-1-\frac{10+8+5}{6}\right)\log(1.0216)\\
+          &\simeq 98.1667\times 0.02137 \simeq 2.10,\\
+      \nu &= \big[(5-2)^2-5-2\big]/2=(9-7)/2=1.
+    \end{aligned}
+  \]
+  \begin{block}{Kết quả minh họa theo sách}
+    \(2.10<3.84\), nên không bác bỏ \(H_0\) ở mức \(5\%\)
+    theo xấp xỉ \(\chi^2_1\), với \(p\)-value xấp xỉ \(0.15\).
+  \end{block}
+  Vì nghiệm có phương sai riêng sát biên, cần thận trọng khi
+  diễn giải xấp xỉ chi bình phương trong ví dụ này.
+  Lawley và Maxwell đã suy ra phương sai và hiệp phương sai
+  tiệm cận của các ước lượng tải và phương sai riêng.
+
+  \medskip
+  {\scriptsize Nguồn: Johnson \& Wichern, Chương 9, Ví dụ 9.7.}
+\end{frame}
+
+\begin{frame}{Ví dụ 9.7 \texorpdfstring{--}{-} Hai định thức từ đâu?}
+  \small
+  Hai ma trận đối xứng dưới đây cho thấy dữ liệu quan sát và
+  ma trận tái tạo. Các số đã làm tròn.
+  \[
+    \widehat R=
+    \begin{bmatrix}
+      1&.632&.513&.115&.103\\
+      .632&1&.572&.322&.246\\
+      .513&.572&1&.182&.146\\
+      .115&.322&.182&1&.683\\
+      .103&.246&.146&.683&1
+    \end{bmatrix}
+  \]
+  \[
+    R=
+    \begin{bmatrix}
+      1&.632&.510&.115&.154\\
+      .632&1&.574&.322&.213\\
+      .510&.574&1&.182&.146\\
+      .115&.322&.182&1&.683\\
+      .154&.213&.146&.683&1
+    \end{bmatrix}
+  \]
+  \(\lvert\widehat R\rvert\simeq .17898\) và
+  \(\lvert R\rvert\simeq .17519\), theo sách.
+\end{frame}
+
+\begin{frame}{Ví dụ 9.7 \texorpdfstring{--}{-} Tính định thức bằng khử Gauss}
+  \small
+  Ở bước \(k\), lấy phần tử chốt \(u_{kk}\). Với mỗi hàng \(i>k\),
+  trừ hàng \(k\) nhân \(u_{ik}/u_{kk}\) khỏi hàng \(i\).
+  Phép trừ này giữ nguyên định thức. Sau khi khử, lấy tích các chốt.
+  \medskip
+
+  Ví dụ ở bước đầu cho \(\widehat R\):
+  \[
+    u_{22}=1-.632^2=.600576,\qquad
+    u_{32}=.572-.513(.632)=.247784.
+  \]
+  Tiếp tục khử cột 2, 3 và 4, tích các chốt thu được là
+  \begin{align*}
+    |\widehat R_{\text{in}}|
+       &\simeq 1(.600576)(.634601)(.882634)(.532628)=.17917,\\
+    |R_{\text{in}}|
+       &\simeq 1(.600576)(.634430)(.882712)(.522576)=.17576.
+  \end{align*}
+  Đây là định thức tính từ các ma trận in ba chữ số thập phân.
+  Phép kiểm định theo sách dùng cặp số báo cáo \(.17898\) và \(.17519\).
+\end{frame}
+
+\begin{frame}{Phụ lục 9A \texorpdfstring{--}{-} Phương trình tại nghiệm}
+  \small
+  Với nghiệm nội \(\hat\psi_i>0\), đặt
+  \(B=\widehat\Psi^{-1/2}\widehat L\) và
+  \(\widehat\Delta=B^{\mathsf T}B\) chéo. Khi đó
+  \[
+    (\widehat\Psi^{-1/2}S_n\widehat\Psi^{-1/2})B
+      =B(I+\widehat\Delta).
+    \tag{9A-1}
+  \]
+  Từng cột của \(B\) ứng với trị riêng \(1+\hat\delta_j\).
+  Chuẩn hóa các cột cho ta \(E_m=B\widehat\Delta^{-1/2}\)
+  khi các cột khác không.
+  \[
+    \hat\psi_i=(S_n-\widehat L\widehat L^{\mathsf T})_{ii}.
+    \tag{9A-2}
+  \]
+  Khi nhân \(\widehat\Sigma\) với hệ số dương \(c\), mô hình vẫn
+  thuộc cùng lớp. Đạo hàm của \(D(c\widehat\Sigma;S_n)\) theo
+  \(c\) tại \(1\) bằng \(p-\operatorname{tr}(\widehat\Sigma^{-1}S_n)\).
+  Tại cực tiểu, biểu thức này bằng \(0\).
+\end{frame}
+
+\begin{frame}{Phụ lục 9A \texorpdfstring{--}{-} Vì sao xuất hiện trị riêng?}
+  \small
+  Đạo hàm của \(D\) theo \(\Sigma\) được biểu diễn bởi
+  \(G=\Sigma^{-1}-\Sigma^{-1}S_n\Sigma^{-1}\).
+  Điều kiện điểm dừng theo \(L\) là \(GL=0\), tức là
+  \(S_n\Sigma^{-1}L=L\).
+  \[
+    \Sigma^{-1}L=\Psi^{-1}L(I+L^{\mathsf T}\Psi^{-1}L)^{-1}.
+  \]
+  Nhân phương trình ở hai phía cho phù hợp và đặt
+  \(B=\Psi^{-1/2}L\), ta được \(S^*B=B(I+B^{\mathsf T}B)\).
+  Chọn \(L\) sao cho \(B^{\mathsf T}B\) chéo cho ta (9A-1).
+  \medskip
+
+  Điều kiện theo \(\psi_i\) là \(G_{ii}=0\). Kết hợp \(GL=0\)
+  với \(S_n-\Sigma=-\Sigma G\Sigma=-\Psi G\Psi\) suy ra
+  \(S_n-\Sigma\) có đường chéo bằng \(0\), tức (9A-2).
+\end{frame}
+
+\begin{frame}{Phụ lục 9A \texorpdfstring{--}{-} Từ trị riêng đến ma trận tải}
+  \small
+  Gọi \(b_j\) là cột \(j\) của \(B=\Psi^{-1/2}L\).
+  Từ (9A-1) và \(B^{\mathsf T}B=\Delta\), ta có
+  \[
+     S^*b_j=(1+\delta_j)b_j,\qquad
+     \|b_j\|^2=\delta_j=\lambda_j-1.
+  \]
+  Nếu \(\lambda_j>1\), đặt
+  \(e_j=b_j/\sqrt{\lambda_j-1}\). Vectơ \(e_j\) có chuẩn \(1\).
+  Ghép từng cột và đổi lại thang đo:
+  \begin{align*}
+     b_j &= \sqrt{\lambda_j-1}\,e_j,\\
+     B &= E_m(\Lambda_m-I)^{1/2},\\
+     L &= \Psi^{1/2}B=\Psi^{1/2}E_m(\Lambda_m-I)^{1/2}.
+  \end{align*}
+\end{frame}
+
+\begin{frame}{Phụ lục 9A \texorpdfstring{--}{-} Khởi tạo và cập nhật}
+  \small
+  \begin{enumerate}
+    \item Với \(s^{ii}=(S^{-1})_{ii}\), giá trị khởi tạo gợi ý là
+    \(\psi_i^{(0)}=(1-m/(2p))/s^{ii}\).
+    \item Tính \(L\) bằng các trị riêng của
+    \(S^*=\Psi^{-1/2}S_n\Psi^{-1/2}\) như ở slide thuật toán.
+    \item Thay \(L(\Psi)\) vào \(D\) và cực tiểu hóa theo \(\Psi\)
+    bằng tối ưu số. Lặp đến khi mục tiêu và tham số ổn định.
+  \end{enumerate}
+  \begin{block}{Nghiệm sát biên}
+    Ước lượng phương sai riêng bằng \(0\) hoặc nghiệm không ràng buộc
+    cho giá trị âm là dấu hiệu Heywood. Thuật toán có thể đặt cận
+    dưới dương nhỏ cho \(\psi_i\). Cần kiểm tra hội tụ và nghiệm sát cận.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Phụ lục 9A \texorpdfstring{--}{-} Hai quy ước tính hiệp phương sai mẫu}
+  \small
+  Với dữ liệu chuẩn, \((n-1)S\) có phân phối Wishart. Hàm hợp lý
+  dựa trên \(S\) tỷ lệ với
+  \[
+    |\Sigma|^{-(n-1)/2}
+    \exp\left[-\tfrac{n-1}{2}\operatorname{tr}(\Sigma^{-1}S)\right].
+  \]
+  Bài toán tương ứng là cực tiểu \(D(\Sigma;S)\).
+  Với dữ liệu gốc và \(\mu\) chưa biết, hàm hợp lý chuẩn sau khi
+  thay \(\widehat\mu=\bar x\) dẫn tới \(D(\Sigma;S_n)\).
+  \medskip
+
+  Khi tính tỷ số định thức, dùng cùng quy ước cho nghiệm nhân tố
+  và ma trận mẫu ở mẫu số. Hai quy ước chỉ khác hệ số quy mô
+  \(n/(n-1)\) khi cùng tối ưu trên lớp mô hình.
+\end{frame}
+
+\begin{frame}{Phụ lục 9A \texorpdfstring{--}{-} Tương đương khi chuẩn hóa}
+  \small
+  Đặt \(V_n=\operatorname{diag}((S_n)_{11},\ldots,(S_n)_{pp})\)
+  và \(A=V_n^{-1/2}\). Ta có \(R=AS_nA\).
+  Khi \(L_z=AL\) và \(\Psi_z=A\Psi A\),
+  \[
+    \Sigma_z=L_zL_z^{\mathsf T}+\Psi_z=A\Sigma A.
+  \]
+  \[
+    \frac{|\Sigma_z|}{|R|}=\frac{|\Sigma|}{|S_n|},
+    \qquad
+    \operatorname{tr}(\Sigma_z^{-1}R)
+       =\operatorname{tr}(\Sigma^{-1}S_n).
+  \]
+  Cả định thức của \(A\) và hệ số đổi thang đều triệt tiêu
+  trong hàm mục tiêu. Do vậy \(D(\Sigma_z;R)=D(\Sigma;S_n)\).
+  Để đổi nghiệm về đơn vị gốc, nhân tải với \(A^{-1}\) ở bên trái
+  và nhân phương sai riêng với \(A^{-1}\) ở hai phía.
+\end{frame}
+
+\begin{frame}{Từ ước lượng MLE đến xoay nhân tố}
+  \begin{itemize}
+    \item Với hai nhân tố trong ví dụ cổ phiếu, MLE giải thích
+      khoảng \(64.7\%\) tổng phương sai chuẩn hóa, còn phương pháp
+      thành phần chính đạt \(76.9\%\).
+    \item Với J. P. Morgan và Texaco, tương quan tái tạo là
+      \(0.115(0.683)+0.755(0.032)\simeq0.103\).
+      Tương quan quan sát in ở Ví dụ 9.7 là \(0.154\), cho phần dư
+      khoảng \(0.051\) từ số làm tròn, gần \(0.052\) ở Ví dụ 9.5.
+    \item Phép xoay trực giao giữ nguyên
+      \(\widehat L\widehat L^{\mathsf T}+\widehat\Psi\);
+      ma trận tải sau xoay có thể dễ diễn giải hơn.
+  \end{itemize}
+\end{frame}
+
+\ifdefined\MLEStandalone
+  \expandafter\MLEEnd\fi

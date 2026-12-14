@@ -1,0 +1,622 @@
+% Mục 9.5 -- Phần phương pháp hồi quy. Bản sửa sau thảo luận.
+% Nạp bằng \input{Regression_Method_revised_v3.tex} trong section Điểm nhân tố.
+% Hình 9.4 được nhúng trực tiếp bằng TikZ; không cần tệp hình riêng.
+% Nguồn: Diem-nhan-to-Johnson-Wichern(2).pdf, tr. 2--5.
+\subsection{Phương pháp hồi quy}
+\begingroup
+\newcommand{\rv}[1]{\boldsymbol{#1}}
+\newcommand{\rh}[1]{\widehat{\boldsymbol{#1}}}
+\newcommand{\rcov}{\operatorname{Cov}}
+\newcommand{\rE}{\operatorname{E}}
+\begin{frame}{Phương pháp hồi quy: Cơ sở lý thuyết}
+Xét lại mô hình nhân tố trực giao
+\[
+\underset{(p \times 1)}{\rv X-\rv\mu}=\underset{(p \times m)}{\rv L}\underset{(m \times 1)}{\rv F}+\underset{(p \times 1)}{\rv\varepsilon}
+%\qquad \rv X\in\R^p,\quad \rv F\in\R^m
+\]
+Trước hết, coi $\rv L$ và $\rv\Psi$ đã biết. %Ta sử dụng các giả thiết của mô hình nhân tố.
+\begin{block}{Giả định}
+Các vectơ $\rv F$ và $\rv\varepsilon$ có phân phối chuẩn đồng thời, với
+\[
+\rE(\rv F)=\rv 0_m,\quad \rE(\rv\varepsilon)=\rv 0_p,
+\quad \rcov(\rv F,\rv\varepsilon)=\rv 0_{m\times{p}}
+\]
+\[
+\rcov(\rv F)=I_m,\qquad \rcov(\rv\varepsilon)=\rv\Psi_{p \times p}
+\]
+\end{block}
+\textbf{Bài toán:} Từ quan sát $\rv X=\rv x$, xác định phân phối có điều kiện của $\rv F$ để dự báo các nhân tố chung.
+\end{frame}
+
+\begin{frame}{Phân phối đồng thời}
+\begin{block}{Kết quả:}
+Với các giả định trên,
+\[
+\begin{aligned}
+\rv X-\rv\mu
+&\sim N_p(\rv 0,\rv\Sigma)\\[4pt]
+\begin{bmatrix}
+\rv X-\rv\mu\\
+\rv F
+\end{bmatrix}
+&\sim N_{m+p}(\rv 0,\rv\Sigma^*)
+\end{aligned}
+\]
+trong đó
+\begin{equation}
+\underset{(m+p)\times(m+p)}{\rv\Sigma^*}
+=
+\begin{bmatrix}
+\underset{(p\times p)}
+{\rv\Sigma=\rv L\rv L^{\mathsf T}+\rv\Psi}
+&
+\underset{(p\times m)}{\rv L}
+\\
+\underset{(m\times p)}{\rv L^{\mathsf T}}
+&
+\underset{(m\times m)}{I}
+\end{bmatrix}
+\tag{9-52}\label{eq:rm52}
+\end{equation}
+\end{block}
+%Ma trận $\rv\Sigma^*$ có kích thước $(p+m)\times(p+m)$; các khối trên đường chéo là hiệp phương sai của biến quan sát và nhân tố, các khối ngoài đường chéo là hiệp phương sai chéo.
+\end{frame}
+
+\begin{frame}{Phân phối đồng thời: Chứng minh}
+\textbf{Bước 1.} Xác định phân phối của vectơ ghép
+
+Theo giả thiết chuẩn đồng thời của mô hình :
+\[
+\begin{bmatrix}\rv F\\\rv\varepsilon\end{bmatrix}
+\sim N_{m+p}\left(\begin{bmatrix}\rv 0\\\rv 0\end{bmatrix},
+\begin{bmatrix}I_m&0\\0&\rv\Psi\end{bmatrix}\right)
+\]
+%Nếu xuất phát từ hai vectơ chuẩn độc lập, tính chuẩn đồng thời suy ra từ Kết quả 4.5(c).
+
+\medskip
+\textbf{Bước 2.} Xét đồng thời hai phép biến đổi tuyến tính:
+\begin{columns}[c,onlytextwidth]
+\column{.44\textwidth}
+\[
+\rv X-\rv\mu=\underbrace{\begin{bmatrix}\rv L&I_p\end{bmatrix}\vphantom{\begin{bmatrix}\rv L&I_p\\I_m&0\end{bmatrix}}}_{A_{p \times (m+p)}}
+\begin{bmatrix}\rv F\\\rv\varepsilon\end{bmatrix}
+\]
+\column{.44\textwidth}
+\[
+\begin{bmatrix}\rv X-\rv\mu\\\rv F\end{bmatrix}
+=\underbrace{\begin{bmatrix}\rv L&I_p\\I_m&0\end{bmatrix}}_{B_{(m+p)\times(m+p)}}
+\begin{bmatrix}\rv F\\\rv\varepsilon\end{bmatrix}
+\]
+\end{columns}
+Theo Kết quả 4.3, cả $\rv X-\rv\mu$ và vectơ ghép
+\raisebox{-0.5ex}{$\begin{bmatrix}\rv X-\rv\mu\\\rv F\end{bmatrix}$} đều có phân phối chuẩn đa biến.
+\end{frame}
+
+\begin{frame}{Phân phối đồng thời: Chứng minh (tiếp)}
+\textbf{Bước 3.} Xác định kỳ vọng và ma trận hiệp phương sai theo Kết quả 4.3
+
+\medskip
+
+\textbf{a) Đối với vectơ $\rv X-\rv\mu$}
+\[
+\begin{aligned}
+\rE(\rv X-\rv\mu)
+&=A\begin{bmatrix}\rv 0_m\\\rv 0_p\end{bmatrix}
+=\rv 0_p\\
+\rcov(\rv X-\rv\mu)
+&=A\begin{bmatrix}
+I_m&0\\0&\rv\Psi
+\end{bmatrix}A^{\mathsf T}\\
+&=\rv L\rv L^{\mathsf T}+\rv\Psi=\rv\Sigma
+\end{aligned}
+\]
+
+\textbf{b) Đối với vectơ ghép
+$\begin{bmatrix}\rv X-\rv\mu\\\rv F\end{bmatrix}$}
+\[
+\begin{aligned}
+\rE\begin{bmatrix}\rv X-\rv\mu\\\rv F\end{bmatrix}
+&=B\begin{bmatrix}\rv 0_m\\\rv 0_p\end{bmatrix}
+=\begin{bmatrix}\rv 0_p\\\rv 0_m\end{bmatrix}\\
+\rcov\begin{bmatrix}\rv X-\rv\mu\\\rv F\end{bmatrix}
+&=B\begin{bmatrix}
+I_m&0\\0&\rv\Psi
+\end{bmatrix}B^{\mathsf T}\\
+&=\begin{bmatrix}
+\rv\Sigma&\rv L\\
+\rv L^{\mathsf T}&I_m
+\end{bmatrix}=\rv\Sigma^*
+\end{aligned}
+\]
+
+Vậy $\rv X-\rv\mu\sim N_p(\rv 0,\rv\Sigma)$ và
+$\begin{bmatrix}\rv X-\rv\mu\\\rv F\end{bmatrix}
+\sim N_{p+m}(\rv 0,\rv\Sigma^*)$
+với $\rv\Sigma^*$ như \eqref{eq:rm52}
+\hfill$\square$
+\end{frame}
+
+\begin{frame}{Phân phối có điều kiện của các nhân tố}
+\begin{block}{Kết quả:}
+Phân phối có điều kiện của $\rv F$ khi $\rv X=\rv x$ là phân phối chuẩn đa biến với vectơ kỳ vọng
+\begin{align}
+\rE(\rv F\mid\rv X=\rv x)
+&=\rv L^{\mathsf T}\rv\Sigma^{-1}(\rv x-\rv\mu)\notag\\
+&=\rv L^{\mathsf T}(\rv L\rv L^{\mathsf T}+\rv\Psi)^{-1}(\rv x-\rv\mu)\tag{9-53}\label{eq:rm53}
+\end{align}
+và ma trận hiệp phương sai
+\begin{align}
+\rcov(\rv F\mid\rv X=\rv x)
+&=I_m-\rv L^{\mathsf T}\rv\Sigma^{-1}\rv L\notag\\
+&=I_m-\rv L^{\mathsf T}(\rv L\rv L^{\mathsf T}+\rv\Psi)^{-1}\rv L\tag{9-54}\label{eq:rm54}
+\end{align}
+\end{block}
+%Hai đại lượng trên xác định hoàn toàn phân phối chuẩn có điều kiện. Kỳ vọng phụ thuộc vào quan sát $\rv x$; hiệp phương sai có điều kiện không phụ thuộc vào $\rv x$.
+\end{frame}
+
+\begin{frame}{Phân phối có điều kiện: Chứng minh}
+Theo \eqref{eq:rm52}, khi đổi thứ tự hai khối, ta có
+\[
+\begin{bmatrix}\rv F\\\rv X-\rv\mu\end{bmatrix}
+\sim N_{m+p}\left(\begin{bmatrix}\rv 0\\\rv 0\end{bmatrix},
+\begin{bmatrix}I_m&\rv L^{\mathsf T}\\\rv L&\rv\Sigma\end{bmatrix}\right)
+\]
+Chọn $\rv X_1=\rv F$, $\rv X_2=\rv X-\rv\mu$ và $\rv x_2=\rv x-\rv\mu$.
+Áp dụng Kết quả 4.6 (với $\rv\Sigma$ khả nghịch), suy ra $\rv F\mid\rv X=\rv x$ có phân phối chuẩn đa biến (vì hai điều kiện $\rv X=\rv x$ và $\rv X-\rv\mu=\rv x-\rv\mu$ tương đương) và :
+\[
+\begin{aligned}
+\rE(\rv F\mid\rv X=\rv x)
+&=\rv\mu_1+\rv\Sigma_{12}\rv\Sigma_{22}^{-1}(\rv x_2-\rv\mu_2)\\
+&=\rv 0+\rv L^{\mathsf T}\rv\Sigma^{-1}(\rv x-\rv\mu-\rv 0)\\
+&=\rv L^{\mathsf T}(\rv L\rv L^{\mathsf T}+\rv\Psi)^{-1}(\rv x-\rv\mu)\\[1mm]
+\rcov(\rv F\mid\rv X=\rv x)
+&=\rv\Sigma_{11}-\rv\Sigma_{12}\rv\Sigma_{22}^{-1}\rv\Sigma_{21}\\
+&=I_m-\rv L^{\mathsf T}\rv\Sigma^{-1}\rv L\\
+&=I_m-\rv L^{\mathsf T}(\rv L\rv L^{\mathsf T}+\rv\Psi)^{-1}\rv L
+\end{aligned}
+\]
+Vậy ta thu được \eqref{eq:rm53} và \eqref{eq:rm54}\hfill$\square$
+\end{frame}
+
+\begin{frame}{Điểm nhân tố tính bằng phương pháp hồi quy}
+Các phần tử của $\rv L^{\mathsf T}(\rv L\rv L^{\mathsf T}+\rv\Psi)^{-1}$ trong \eqref{eq:rm53} là các hệ số hồi quy đa biến của các nhân tố theo các biến quan sát.
+
+\medskip
+Với quan sát thứ $j$, thay các tham số chưa biết bằng các ước lượng hợp lý cực đại tương ứng:
+\[
+\rv L\mapsto\rh L,\qquad \rv\Psi\mapsto\rh\Psi,
+\qquad \rv\mu\mapsto\bar{\rv x}
+\]
+\begin{block}{Công thức ước lượng}
+\begin{align}
+\rh f_j&=\rh L^{\mathsf T}\rh\Sigma^{-1}(\rv x_j-\bar{\rv x})\notag\\
+&=\rh L^{\mathsf T}(\rh L\rh L^{\mathsf T}+\rh\Psi)^{-1}(\rv x_j-\bar{\rv x})\tag{9-55}\label{eq:rm55}
+\end{align}
+\[
+ j=1,2,\ldots,n
+\]
+\end{block}
+%Ở đây $\rh\Sigma=\rh L\rh L^{\mathsf T}+\rh\Psi$.
+\end{frame}
+
+\begin{frame}{Dạng tương đương của hệ số hồi quy}
+Để đơn giản hóa việc tính điểm nhân tố theo \eqref{eq:rm55}, sử dụng đẳng thức ma trận sau :
+\begin{block}{Đẳng thức ma trận}
+Với $\rh\Psi$ xác định dương,
+\begin{equation}
+\underset{(m\times p)}{\rh L^{\mathsf T}}
+\underset{(p\times p)}{(\rh L\rh L^{\mathsf T}+\rh\Psi)^{-1}}
+=\underset{(m\times m)}{(I_m+\rh L^{\mathsf T}\rh\Psi^{-1}\rh L)^{-1}}
+\underset{(m\times p)}{\rh L^{\mathsf T}}
+\underset{(p\times p)}{\rh\Psi^{-1}}
+\tag{9-56}\label{eq:rm56}
+\end{equation}
+\end{block}
+\textbf{Ý nghĩa tính toán:}
+\begin{itemize}
+\item Vế trái: cần nghịch đảo ma trận tổng quát cấp $p$
+\item Vế phải: chỉ cần nghịch đảo ma trận tổng quát cấp $m$ và ma trận đường chéo $\rh\Psi$
+\end{itemize}
+Vì $m < p$ và nghịch đảo ma trận đường chéo rất đơn giản, dạng tương đương giúp giảm chi phí tính toán. Đẳng thức này còn là cơ sở để liên hệ hai phương pháp tính điểm nhân tố ở \eqref{eq:rm57}
+\end{frame}
+
+\begin{frame}{Dạng tương đương của hệ số hồi quy: Chứng minh}
+Đặt $A=\rh L^{\mathsf T}\rh\Psi^{-1}\rh L$.
+Với
+\[
+\rh\Psi\succ0,\qquad
+\rh\Sigma\succ0,\qquad
+I_m+A\succ0,
+\]
+%suy ra ba ma trận trên đều khả nghịch.
+
+Xét tích
+\[
+\begin{aligned}
+\rh L^{\mathsf T}\rh\Psi^{-1}\rh\Sigma
+&=\rh L^{\mathsf T}\rh\Psi^{-1}(\rh L\rh L^{\mathsf T}+\rh\Psi)\\
+&=\rh L^{\mathsf T}\rh\Psi^{-1}\rh L\rh L^{\mathsf T}+\rh L^{\mathsf T}\rh\Psi^{-1}\rh\Psi\\
+&=A\rh L^{\mathsf T}+\rh L^{\mathsf T}=(I_m+A)\rh L^{\mathsf T}.
+\end{aligned}
+\]
+Nhân hai vế bên phải với $\rh\Sigma^{-1}$:
+\[
+\rh L^{\mathsf T}\rh\Psi^{-1}=(I_m+A)\rh L^{\mathsf T}\rh\Sigma^{-1}.
+\]
+Tiếp tục nhân hai vế bên trái với $(I_m+A)^{-1}$:
+\[
+(I_m+A)^{-1}\rh L^{\mathsf T}\rh\Psi^{-1}=\rh L^{\mathsf T}\rh\Sigma^{-1}.
+\]
+Thay lại $A$ và $\rh\Sigma$, thu được \eqref{eq:rm56}. \hfill$\square$
+\end{frame}
+
+\begin{frame}{Mối liên hệ với phương pháp bình phương tối thiểu}
+Ký hiệu $\rh f_j^R$ và $\rh f_j^{LS}$ lần lượt là điểm nhân tố theo \eqref{eq:rm55} và (9-50)%, sử dụng cùng $\rh L,\rh\Psi$. Giả sử $\rh L$ đủ hạng cột và $\rh\Psi$ xác định dương.
+\begin{block}{Mối liên hệ giữa hai phương pháp tính}
+\begin{align}
+\rh f_j^{LS}
+%&=A^{-1}(I_m+A)\rh f_j^R\notag\\
+&=(I_m+(\rh L^{\mathsf T}\rh\Psi^{-1}\rh L)^{-1})\rh f_j^R\tag{9-57}\label{eq:rm57}
+\end{align}
+%trong đó $A=\rh L^{\mathsf T}\rh\Psi^{-1}\rh L$.
+\end{block}
+\textbf{Chứng minh:} \\Từ \eqref{eq:rm56}, đặt $A=\rh L^{\mathsf T}\rh\Psi^{-1}\rh L$. Khi đó
+\[
+\rh f_j^R=(I_m+A)^{-1}\rh L^{\mathsf T}\rh\Psi^{-1}(\rv x_j-\bar{\rv x})
+\]
+Từ đó suy ra
+\[
+\begin{aligned}
+\rh f_j^{LS}&=A^{-1}\rh L^{\mathsf T}\rh\Psi^{-1}(\rv x_j-\bar{\rv x})\\
+&=A^{-1}(I_m+A)\rh f_j^R\\
+&=(I_m+A^{-1})\rh f_j^R   
+\end{aligned}
+\]
+\end{frame}
+
+\begin{frame}{Lưu ý: So sánh hai phương pháp}
+Đối với nghiệm hợp lý cực đại thỏa điều kiện :
+\[
+(\rh L^{\mathsf T}\rh\Psi^{-1}\rh L)^{-1}=\rh\Delta^{-1}
+\]
+trong đó $\rh\Delta$ là ma trận đường chéo. Từ \eqref{eq:rm57},
+\[
+\rh f_j^{LS}-\rh f_j^R=\rh\Delta^{-1}\rh f_j^R
+\]
+\begin{block}{Nhận xét:}
+Nếu các phần tử trên đường chéo của $\rh\Delta^{-1}$ đều gần 0 thì hai phương pháp cho các điểm nhân tố gần như nhau 
+\end{block}
+Để hạn chế ảnh hưởng của việc có thể xác định không chính xác số lượng nhân tố, trong thực hành người ta thường tính điểm nhân tố theo \eqref{eq:rm55} bằng cách thay $\rh\Sigma=\rh L\rh L^{\mathsf T}+\rh\Psi$ bằng $\rv S$ (ma trận hiệp phương sai mẫu)
+\end{frame}
+
+\begin{frame}{Điểm nhân tố tính bằng phương pháp hồi quy}
+\begin{block}{Công thức tính điểm nhân tố}
+\begin{equation}
+\begin{aligned}
+\rh f_j&=\rh L^{\mathsf T}\rv S^{-1}(\rv x_j-\bar{\rv x})
+&&\text{khi phân tích trên }\rv S\\[2mm]
+\rh f_j&=\rh L_z^{\mathsf T}\rv R^{-1}\rv z_j
+&&\text{khi phân tích trên }\rv R
+\end{aligned}
+\tag{9-58}\label{eq:rm58}
+\end{equation}
+\[
+ j=1,2,\ldots,n.
+\]
+\end{block}
+Ở đây, với $D=\operatorname{diag}(s_{11},\ldots,s_{pp})$,
+\[
+\rv z_j=D^{-1/2}(\rv x_j-\bar{\rv x}),\qquad
+\rv R=D^{-1/2}\rv S D^{-1/2},
+\]
+\[
+\rh\rho=\rh L_z\rh L_z^{\mathsf T}+\rh\Psi_z
+\]
+%$\rv S$ hoặc $\rv R$ phải khả nghịch. Việc thay ma trận khớp bằng ma trận mẫu chỉ giảm sự phụ thuộc vào $m$ ở thành phần nghịch đảo; $\rh L$ vẫn phụ thuộc vào $m$.
+\end{frame}
+
+\begin{frame}{Ảnh hưởng của phép quay và so sánh điểm nhân tố}
+Nếu dùng ma trận hệ số tải sau phép quay trực giao $T$,
+\[
+\rh L^*=\rh L T
+\]
+thì thay vào \eqref{eq:rm58} cho
+\[
+\begin{aligned}
+\rh f_j^*&=(\rh L T)^{\mathsf T}\rv S^{-1}(\rv x_j-\bar{\rv x})\\
+&=T^{\mathsf T}\rh L^{\mathsf T}\rv S^{-1}(\rv x_j-\bar{\rv x})\\
+&=T^{\mathsf T}\rh f_j,\qquad j=1,\ldots,n.
+\end{aligned}
+\]
+Kết quả tương tự khi phân tích ma trận tương quan.
+\begin{block}{Nhận xét:}
+Mức độ tương đồng giữa các điểm nhân tố thu được từ hai phương pháp tính khác nhau có thể được đánh giá bằng hệ số tương quan mẫu giữa hai bộ điểm của cùng một nhân tố. Trong số các phương pháp đã trình bày, không có phương pháp nào vượt trội trong mọi trường hợp.
+\end{block}
+\end{frame}
+
+\begin{frame}{Ví dụ 9.12: Tính điểm nhân tố}
+% \small
+% \setlength{\abovedisplayskip}{3pt}
+% \setlength{\belowdisplayskip}{3pt}
+% \setlength{\abovedisplayshortskip}{3pt}
+% \setlength{\belowdisplayshortskip}{3pt}
+
+Xét dữ liệu giá cổ phiếu có ma trận tương quan mẫu :
+\[
+\rv R=\begin{bmatrix}
+1    &.632 &.511 &.115 &.155\\
+.632 &1    &.574 &.322 &.213\\
+.511 &.574 &1    &.183 &.146\\
+.115 &.322 &.183 &1    &.683\\
+.155 &.213 &.146 &.683 &1
+\end{bmatrix}
+\]
+Phương pháp hợp lý cực đại với hai nhân tố chung cho ma trận tải nhân tố sau phép quay và ma trận phương sai riêng như sau:
+\[
+\rh L_z^*=\begin{bmatrix}
+.763&.024\\
+.821&.227\\
+.669&.104\\
+.118&.993\\
+.113&.675
+\end{bmatrix},\quad
+\rh\Psi_z=\begin{bmatrix}
+.42&0&0&0&0\\
+0&.27&0&0&0\\
+0&0&.54&0&0\\
+0&0&0&.00&0\\
+0&0&0&0&.53
+\end{bmatrix}
+\]
+
+Với vectơ quan sát chuẩn hóa
+\[
+\rv z^{\mathsf T}
+=[.50\quad -1.40\quad -.20\quad -.70\quad 1.40]
+\]
+\textbf{Bài toán : }Tính điểm nhân tố bằng phương pháp bình phương
+tối thiểu có trọng số và phương pháp hồi quy.
+
+\end{frame}
+
+\begin{frame}{Ví dụ 9.12: Bình phương tối thiểu có trọng số}
+\textbf{Lời giải:} \\Theo (9-50),
+\[
+\rh f=[(\rh L_z^*)^{\mathsf T}\rh\Psi_z^{-1}\rh L_z^*]^{-1}
+(\rh L_z^*)^{\mathsf T}\rh\Psi_z^{-1}\rv z
+\]
+Thay số vào công thức, ta được
+\[
+\begin{aligned}
+\rh f&\approx\begin{bmatrix}
+.4018&.6513&.2696&-.1945&.0112\\
+-.0507&-.0747&-.0325&1.0210&.0113
+\end{bmatrix}
+\begin{bmatrix}.50\\-1.40\\-.20\\-.70\\1.40\end{bmatrix}\\
+&\approx\boxed{\begin{bmatrix}-.61\\-.61\end{bmatrix}}
+\end{aligned}
+\]
+{\scriptsize Thay phần tử đường chéo thứ tư của $\rh\Psi_z$ từ $.00$ thành $.01$ để có thể nghịch đảo ma trận.}
+\end{frame}
+
+\begin{frame}{Ví dụ 9.12: Phương pháp hồi quy}
+Theo \eqref{eq:rm58},
+\[
+\rh f=(\rh L_z^*)^{\mathsf T}\rv R^{-1}\rv z
+\]
+Thay số (sử dụng ma trận hệ số trong giáo trình), ta được
+\[
+\begin{aligned}
+\rh f&\approx
+\begin{bmatrix}.331&.526&.221&-.137&.011\\
+-.040&-.063&-.026&1.023&-.001\end{bmatrix}
+\begin{bmatrix}.50\\-1.40\\-.20\\-.70\\1.40\end{bmatrix}\\
+&\approx\boxed{\begin{bmatrix}-.50\\-.64\end{bmatrix}}
+\end{aligned}
+\]
+\end{frame}
+
+\begin{frame}{Ví dụ 9.12: Nhận xét}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lcc}
+\hline
+Phương pháp&Nhân tố 1&Nhân tố 2\\\hline
+Bình phương tối thiểu có trọng số&$-.61$&$-.61$\\
+Hồi quy&$-.50$&$-.64$\\\hline
+\end{tabular}
+\end{center}
+\begin{block}{Nhận xét:}
+Trong trường hợp này, hai phương pháp cho kết quả khá gần nhau. Cả hai điểm nhân tố đều âm trên hệ trục đã chọn.
+\end{block}
+Tương tự, áp dụng công thức hồi quy \eqref{eq:rm58} cho từng quan sát của mẫu để thu được toàn bộ các cặp điểm nhân tố.
+
+\medskip
+%Hình 9.4 biểu diễn các cặp điểm này. Mỗi điểm trên hình tương ứng với một quan sát, không phải một biến hay một cổ phiếu.
+\end{frame}
+
+\begin{frame}{Ví dụ 9.12: Biểu đồ phân tán điểm nhân tố}
+
+\begin{center}
+    \includegraphics[
+        width=0.85\textwidth,
+        height=0.65\textheight,
+        keepaspectratio
+    ]{Figure_9_4.pdf}
+\end{center}
+
+\textbf{Hình 9.4.} Điểm của nhân tố 1 và 2
+tính theo \eqref{eq:rm58}, sử dụng hệ số
+tải hợp lý cực đại.
+
+%{\scriptsize Đồ thị được tái dựng bằng R từ 103 tọa độ điểm trong Hình 9.4 của giáo trình.}
+
+\end{frame}
+
+\begin{frame}{Nhận xét: Điểm nhân tố đơn giản}
+
+\textbf{Ý tưởng}
+
+Xây dựng các điểm nhân tố mang tính trực quan
+bằng cách sử dụng những biến có hệ số tải lớn
+trên từng nhân tố.
+
+\medskip
+
+\textbf{Cách thực hiện}
+
+\begin{enumerate}
+    \item Nhóm các biến có hệ số tải lớn về giá trị
+    tuyệt đối trên nhân tố đang xét
+    (chẳng hạn lớn hơn $0.40$).
+
+    \item Tính tổng các giá trị quan sát đã chuẩn hóa
+    của các biến trong nhóm, có xét đến dấu
+    của hệ số tải.
+
+    \item Thực hiện tương tự đối với các nhân tố
+    còn lại.
+\end{enumerate}
+
+\begin{block}{Nhận xét:}
+\begin{itemize}
+    \item Việc giảm chiều dữ liệu được thực hiện
+    bằng cách thay thế dữ liệu đã chuẩn hóa
+    bằng các điểm nhân tố đơn giản.
+
+    \item Các điểm nhân tố đơn giản thường có
+    tương quan cao với các điểm nhân tố thu được
+    từ những phương pháp phức tạp hơn như
+    bình phương tối thiểu và hồi quy.
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Ví dụ 9.13: Xây dựng điểm nhân tố đơn giản}
+\textbf{Bài toán:} Phân tích nhân tố bằng phương pháp thành phần chính cho dữ liệu giá cổ phiếu , thu được các hệ số tải sau:
+\[
+\widetilde{\rv L}=\begin{bmatrix}
+\mathbf{.732}&\mathbf{-.437}\\\mathbf{.831}&-.280\\\mathbf{.726}&-.374\\\mathbf{.605}&\mathbf{.694}\\\mathbf{.563}&\mathbf{.719}
+\end{bmatrix},\quad
+\widetilde{\rv L}^{*}=\widetilde{\rv L}T=\begin{bmatrix}
+\mathbf{.852}&.030\\\mathbf{.851}&.214\\\mathbf{.813}&.079\\.133&\mathbf{.911}\\.084&\mathbf{.909}
+\end{bmatrix}.
+\]
+\textbf{Yêu cầu:} Xây dựng các điểm tổng hợp đơn giản từ hệ số tải trước và sau phép quay Varimax.
+
+\medskip
+Coi các tải được chọn (in đậm) có cùng độ lớn, giữ dấu và bỏ qua các tải còn lại. Các hệ số tải ở đây đều được chọn theo ngưỡng minh họa $0.40$.
+\end{frame}
+
+\begin{frame}{Ví dụ 9.13: Xây dựng các tổ hợp tuyến tính}
+\textbf{Lời giải :} \\Ký hiệu $x_1,\ldots,x_5$ là các giá trị quan sát đã chuẩn hóa.
+\begin{tabular}{
+    @{}p{.48\textwidth}
+    @{\hspace{.04\textwidth}}
+    p{.48\textwidth}@{}
+}
+
+\textbf{Trước khi quay}
+&
+\textbf{Sau khi quay Varimax}
+\\[0.4em]
+
+\noindent\hangindent=0.9em\hangafter=1
+\makebox[0.9em][l]{\usebeamertemplate{itemize item}}
+Nhân tố 1: cả năm tải đều dương và lớn.
+&
+\noindent\hangindent=0.9em\hangafter=1
+\makebox[0.9em][l]{\usebeamertemplate{itemize item}}
+Nhân tố 1: chọn biến 1, 2, 3.
+\\[0.4em]
+
+\noindent\hangindent=0.9em\hangafter=1
+\makebox[0.9em][l]{\usebeamertemplate{itemize item}}
+Nhân tố 2: chọn tải âm của biến 1
+và tải dương của biến 4, 5.
+&
+\noindent\hangindent=0.9em\hangafter=1
+\makebox[0.9em][l]{\usebeamertemplate{itemize item}}
+Nhân tố 2: chọn biến 4, 5.
+\\[0.1em]
+
+\centering
+$\displaystyle
+\begin{aligned}[t]
+\widehat f_1 &= x_1+x_2+x_3+x_4+x_5,\\
+\widehat f_2 &= x_4+x_5-x_1.
+\end{aligned}$
+&
+\centering
+$\displaystyle
+\begin{aligned}[t]
+\widehat f_1 &= x_1+x_2+x_3,\\
+\widehat f_2 &= x_4+x_5.
+\end{aligned}$
+\tabularnewline
+
+\end{tabular}
+\medskip
+\begin{block}{Nhận xét:}
+Sau phép quay, hai nhóm biến phân biệt rõ hơn. Việc lựa chọn hệ số tải có tính chủ quan; ưu tiên các tổ hợp tuyến tính có ý nghĩa trong lĩnh vực nghiên cứu.
+\end{block}
+\end{frame}
+
+% \begin{frame}{Ví dụ 9.13: Chuẩn hóa các điểm đơn giản}
+% Trong thực hành, các biến tổng hợp mới cần được chuẩn hóa. Với điểm tổng hợp $\widehat f_{kj}$ của nhân tố $k$ tại quan sát $j$, đặt
+% \[
+% \overline{\widehat f}_k=\frac1n\sum_{j=1}^n\widehat f_{kj},
+% \qquad
+% s_{\widehat f_k}^2=\frac1{n-1}\sum_{j=1}^n(\widehat f_{kj}-\overline{\widehat f}_k)^2.
+% \]
+% \begin{block}{Công thức chuẩn hóa ($s_{\widehat f_k}>0$)}
+% \[
+% \widehat f_{kj}^{\mathrm{std}}=\frac{\widehat f_{kj}-\overline{\widehat f}_k}{s_{\widehat f_k}},
+% \qquad j=1,\ldots,n.
+% \]
+% \end{block}
+% Khi đó, các điểm đơn giản có trung bình mẫu bằng $0$ và phương sai mẫu bằng $1$.
+% \end{frame}
+
+
+
+\begin{frame}{Lưu ý khi sử dụng điểm nhân tố}
+
+\textbf{1. Đối với các biến quan sát}
+
+\begin{itemize}
+    \item Trong phân tích nhân tố, các biến thường
+    được giả định có phân phối chuẩn đa biến.
+
+    \item Khi số lượng biến lớn, rất khó xác lập
+    tính hợp lý của giả thiết này.
+
+    \item Các phép biến đổi biên có thể hữu ích
+    (xem Chương 4).
+\end{itemize}
+
+\vspace{0.2cm}
+
+\textbf{2. Đối với các điểm nhân tố}
+
+\begin{itemize}
+    \item Các điểm nhân tố có thể có hoặc không
+    có phân phối chuẩn.
+
+    \item Biểu đồ phân tán của từng cặp điểm nhân tố
+    có thể xuất hiện nhiều dạng hình học khác elip.
+\end{itemize}
+
+\begin{block}{Chú ý}
+    Trước khi sử dụng điểm nhân tố trong các phân tích
+    tiếp theo, cần khảo sát các biểu đồ phân tán nhằm:
+    \begin{itemize}
+        \item Phát hiện các giá trị ngoại lai.
+        \item Đánh giá mức độ sai lệch khỏi
+        phân phối chuẩn (nếu có).
+    \end{itemize}
+\end{block}
+
+\end{frame}
+\endgroup
