@@ -1,4 +1,6 @@
-\subsection{Phương pháp PCA}
+
+% !TeX root = main.tex
+\subsection{Phương pháp thành phần chính (PCA)}
 
 \begin{frame}
 \frametitle{Cơ sở lý thuyết}
@@ -70,7 +72,7 @@ Khi $\mathbf{\Psi}=\mathbf{0}$, ta có:
 \vspace{0.3cm}
 \noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
 \begin{itemize}
-\item Mặc dù biểu diễn của $\boldsymbol{\Sigma}$ trong công thức trên là chính xác, nhưng nó không hữu ích trong thực tế, bởi nó sử dụng số lượng nhân tố chung bằng với số biến. Việc sử dụng càng nhiều nhân tố chung càng có nhiều biến số, trong khi đó không cho phép bất kỳ sự thay đổi nào trong các nhân tố riêng $\boldsymbol{\varepsilon}$.
+\item Mặc dù biểu diễn của $\boldsymbol{\Sigma}$ trong công thức trên là chính xác, nhưng nó không hữu ích trong thực tế vì số lượng nhân tố chung bằng với số biến ($m = p$). Việc duy trì số lượng nhân tố chung lớn như vậy đi ngược lại mục đích giảm chiều dữ liệu, đồng thời khiến mô hình không chừa lại phương sai cho các nhân tố riêng $\boldsymbol{\varepsilon}$ (tức phương sai riêng bằng 0).
 
 \item Người ta cố gắng đưa về các mô hình có thể giải thích cấu trúc hiệp phương sai bằng chỉ vài biến nhân tố chung ($m<p$).
 \end{itemize}
@@ -169,13 +171,13 @@ i=1,2,\ldots,p
 \begin{frame}
 \frametitle{Thuật toán}
 
-\vspace{0.1cm}
 \noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
 \justifying
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
-Sử dụng các khái niệm cụ thể trên để ước lượng $\mathbf{L}$ và ma trận $\mathbf{\Psi}$ tương ứng từ dữ liệu. Áp dụng quy trình trên cho một tập dữ liệu nhất định gồm: $\mathbf{x}_1,\mathbf{x}_2,\ldots,\mathbf{x}_n$ cỡ $(p\times 1)$.
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+Sử dụng các khái niệm cụ thể trên để ước lượng $\mathbf{L}$ và ma trận $\mathbf{\Psi}$ tương ứng từ dữ liệu. Áp dụng quy trình trên cho tập dữ liệu gồm $n$ quan sát $\mathbf{x}_1,\mathbf{x}_2,\ldots,\mathbf{x}_n$, mỗi vector có cỡ $(p\times 1)$.
 
+\vspace{0.1cm}
 \noindent\textbf{(i) Tính vector trung bình mẫu quan sát.}
 \[
 \overline{\mathbf{x}}=\frac{1}{n}\sum_{j=1}^{n}\mathbf{x}_j
@@ -183,6 +185,7 @@ Sử dụng các khái niệm cụ thể trên để ước lượng $\mathbf{L}
 
 \noindent\textbf{(ii) Tính các vector độ lệch.}
 \[
+\renewcommand{\arraystretch}{0.85}
 \mathbf{x}_j-\overline{\mathbf{x}}=
 \begin{bmatrix}
 x_{j1}-\overline{x}_1\\
@@ -192,7 +195,7 @@ x_{jp}-\overline{x}_p
 \end{bmatrix},\quad (j=1,2,\ldots,n)
 \]
 
-Các quan sát này có cùng ma trận hiệp phương sai mẫu $\mathbf{S}$ như các quan sát ban đầu. Sử dụng các vector độ lệch này để tính ma trận hiệp phương sai mẫu $\underset{(p\times p)}{\mathbf{S}}$.
+Các quan sát này có cùng ma trận hiệp phương sai mẫu $\mathbf{S}$ như các quan sát ban đầu. Sử dụng các vector độ lệch này để tính ma trận hiệp phương sai mẫu $\mathbf{S}$ cỡ $(p\times p)$.
 \end{minipage}
 \end{frame}
 
@@ -260,7 +263,7 @@ Với $m<p$ là số nhân tố chung. Khi đó ma trận tải nhân tố đư�
 \setlength{\belowdisplayskip}{2pt}
 Phân tích nhân tố theo thành phần chính của ma trận tương quan mẫu $\mathbf{R}$ được thực hiện tương tự, bằng cách thay $\mathbf{S}$ vào thành $\mathbf{R}$. Khi đó bước (ii) sẽ thành:
 
-\noindent\textbf{(ii) Chuẩn hoá vector độ lệch.}
+\noindent\textbf{Thay đổi ở bước (ii) Chuẩn hoá vector độ lệch.}
 
 Trong trường hợp các đơn vị của các biến không đồng nhất, thường là mong muốn thực hiện với các biến chuẩn hóa:
 \[
@@ -591,7 +594,7 @@ Tiêu chuẩn trên thường được sử dụng như một quy tắc kinh ngh
 \vspace{0.3cm}
 \noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
 \justifying
-\textbf{Bài toán:} Trong một nghiên cứu về sở thích của người tiêu dùng, một mẫu ngẫu nhiên gồm các khách hàng được yêu cầu đánh giá một số đặc tính của một sản phẩm mới. Các phản hồi được ghi nhận theo thang đo vi sai ngữ nghĩa 7 mức, sau đó được tổng hợp và sử dụng để xây dựng ma trận tương quan giữa các thuộc tính. Ma trận tương quan này được trình bày như sau:
+\textbf{Bài toán:} Trong một nghiên cứu về sở thích của người tiêu dùng, một mẫu ngẫu nhiên gồm các khách hàng được yêu cầu đánh giá một số đặc tính của một sản phẩm mới. Các phản hồi được ghi nhận theo thang đo phân biệt ngữ nghĩa 7 mức, sau đó được tổng hợp và sử dụng để xây dựng ma trận tương quan giữa các thuộc tính. Ma trận tương quan này được trình bày như sau:
 
 \vspace{0.3cm}
 \centering
