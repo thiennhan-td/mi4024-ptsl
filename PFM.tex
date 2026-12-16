@@ -1,0 +1,295 @@
+% !TeX root = main.tex
+\subsection{Phương pháp nhân tố chính (PFM)}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Ý tưởng phương pháp nhân tố chính (PFM)}
+
+\vspace{0.2cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\begin{itemize}\setlength{\itemsep}{8pt}
+    \item \textbf{Mục tiêu:} Khắc phục nhược điểm của phương pháp thành phần chính (PCA) (\textit{Principal Factor Method} -- PFM, hay \textit{Principal Axis Factoring}).
+
+    \item \textbf{Ý tưởng then chốt:} Loại bỏ phần phương sai riêng $\psi_i$ khỏi đường chéo chính trước khi trích xuất nhân tố.
+
+    \item \textbf{Cách thực hiện:} Thay các số $1$ trên đường chéo của $\mathbf{R}$ bằng ước lượng phương sai chung $\hat{h}_i^2$ $\Rightarrow$ thu được \textbf{ma trận tương quan thu gọn} (\textit{reduced correlation matrix}).
+
+    \item \textbf{Hệ quả:} Các nhân tố trích xuất chỉ giải thích phương sai chung, phù hợp chặt chẽ với mô hình $\mathbf{\Sigma}=\mathbf{L}\mathbf{L}^{\mathsf T}+\mathbf{\Psi}$.
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Cơ sở lý thuyết}
+
+\vspace{0.2cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\begin{itemize}\setlength{\itemsep}{6pt}
+    \item Xét trên các biến đã chuẩn hóa, tức làm việc với ma trận tương quan $\boldsymbol{\rho}$.
+
+    \item Từ cấu trúc của mô hình nhân tố:
+    \[
+        \boldsymbol{\rho}-\mathbf{\Psi}=\mathbf{L}\mathbf{L}^{\mathsf T}
+    \]
+
+    \item Phần tử thứ $i$ trên đường chéo của $\mathbf{L}\mathbf{L}^{\mathsf T}$ chính là phương sai chung:
+    \[
+        h_i^2=\sum_{j=1}^{m}l_{ij}^{2}
+    \]
+
+    \item Do đường chéo của $\boldsymbol{\rho}$ bằng $1$ nên:
+    \[
+        1=h_i^2+\psi_i \iff h_i^2=1-\psi_i
+    \]
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Cơ sở lý thuyết (tiếp)}
+
+\vspace{0.15cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\begin{itemize}\setlength{\itemsep}{6pt}
+    \item Vế trái của $\boldsymbol{\rho}-\mathbf{\Psi}=\mathbf{L}\mathbf{L}^{\mathsf T}$ chính là $\mathbf{R}$ nhưng \textbf{thay các số $1$ trên đường chéo bằng $h_i^2$}.
+    
+    \item Với ước lượng $\widehat{\mathbf{\Psi}}$, định nghĩa \textbf{ma trận tương quan thu gọn}:
+    \[
+        \mathbf{R}_r=\mathbf{R}-\widehat{\mathbf{\Psi}}=
+        \begin{bmatrix}
+            \hat{h}_1^2 & r_{12} & \cdots & r_{1p}\\
+            r_{21} & \hat{h}_2^2 & \cdots & r_{2p}\\
+            \vdots & \vdots & \ddots & \vdots\\
+            r_{p1} & r_{p2} & \cdots & \hat{h}_p^2
+        \end{bmatrix}
+    \]
+
+    \item \textbf{Tính chất:} Các phần tử ngoài đường chéo giữ nguyên như $\mathbf{R}$ (do $\mathbf{\Psi}$ là ma trận đường chéo).
+    
+    \item \textbf{Bài toán ước lượng $\mathbf{L}$:} Quy về phân tích $\mathbf{R}_r$ theo dạng $\mathbf{L}\mathbf{L}^{\mathsf T}$ (tương tự PCA nhưng áp dụng cho $\mathbf{R}_r$ thay vì $\mathbf{R}$).
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Thuật toán lặp: Khởi tạo}
+
+\vspace{0.2cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\begin{itemize}\setlength{\itemsep}{8pt}
+    \item \textbf{Vấn đề:} Phương sai chung $h_i^2$ ban đầu \textbf{chưa biết} (phụ thuộc vào chính ma trận tải $\mathbf{L}$ đang tìm) $\Rightarrow$ thực hiện theo cơ chế \textbf{lặp}.
+
+    \item \textbf{(i) Khởi tạo phương sai chung:} Dùng \textbf{bình phương hệ số tương quan bội} (\textit{Squared Multiple Correlation} -- SMC) của biến $X_i$ với các biến còn lại:
+    \[
+        \hat{h}_i^{2(0)}=1-\frac{1}{r^{ii}}
+    \]
+    \begin{itemize}\setlength{\itemsep}{4pt}
+        \item $r^{ii}$: phần tử thứ $i$ trên đường chéo của ma trận nghịch đảo $\mathbf{R}^{-1}$.
+        \item Giá trị SMC luôn nằm trong $[0,1]$ và là cận dưới hợp lý cho phương sai chung.
+    \end{itemize}
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Thuật toán lặp: Trích xuất nhân tố}
+
+\vspace{0.15cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\begin{itemize}\setlength{\itemsep}{8pt}
+    \item \textbf{(ii) Lập ma trận thu gọn:} Thay các giá trị $\hat{h}_i^2$ vào đường chéo của $\mathbf{R}$ để được $\mathbf{R}_r$.
+
+    \item \textbf{(iii) Phân tích phổ:} Tìm các cặp trị riêng -- vector riêng $(\lambda_i^*,\mathbf{e}_i^*)$ của $\mathbf{R}_r$ với $\lambda_1^*\geq\lambda_2^*\geq\cdots\geq\lambda_p^*$:
+    \[
+        \mathbf{R}_r=\sum_{i=1}^{p}\lambda_i^*\mathbf{e}_i^*(\mathbf{e}_i^*)^{\mathsf T}
+    \]
+
+    \item \textbf{(iv) Cập nhật ma trận tải:} Lấy $m$ cặp trị riêng -- vector riêng lớn nhất:
+    \[
+        \widetilde{\mathbf{L}}=
+        \begin{bmatrix}
+            \sqrt{\lambda_1^*}\mathbf{e}_1^* &
+            \sqrt{\lambda_2^*}\mathbf{e}_2^* &
+            \cdots &
+            \sqrt{\lambda_m^*}\mathbf{e}_m^*
+        \end{bmatrix}
+    \]
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Thuật toán lặp: Cập nhật \& Điều kiện dừng}
+
+\vspace{0.2cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\begin{itemize}\setlength{\itemsep}{10pt}
+    \item \textbf{(v) Cập nhật phương sai chung và phương sai riêng}:
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \[
+                \hat{h}_i^2=\sum_{j=1}^{m}\tilde{l}_{ij}^{2}
+            \]
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \[
+                \hat{\psi}_i=1-\hat{h}_i^2
+            \]
+        \end{column}
+    \end{columns}
+
+    \item \textbf{(vi) Lặp lại \& Kiểm tra hội tụ}:
+    \begin{itemize}\setlength{\itemsep}{5pt}
+        \item Thay các giá trị $\hat{h}_i^2$ mới vào đường chéo của $\mathbf{R}_r$ và quay lại bước \textbf{(iii)}.
+        \item \textbf{Điều kiện dừng:} Sự thay đổi của các phương sai chung giữa hai vòng lặp liên tiếp đủ nhỏ (đạt hội tụ).
+    \end{itemize}
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Lưu ý về trường hợp Heywood}
+
+\vspace{0.25cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\begin{block}{Trường hợp Heywood (\textit{Heywood case})}
+\begin{itemize}\setlength{\itemsep}{7pt}
+    \item \textbf{Hiện tượng:} Trong quá trình lặp xuất hiện ước lượng $\hat{h}_i^2>1 \implies \hat{\psi}_i=1-\hat{h}_i^2<0$.
+    
+    \item \textbf{Bản chất:} Bất hợp lý về mặt thống kê vì phương sai không thể âm.
+    
+    \item \textbf{Cách xử lý:} Các phần mềm thường ràng buộc $\hat{h}_i^2=1$ (hay $\hat{\psi}_i=0$) hoặc dừng lặp.
+    
+    \item \textbf{Nguyên nhân thường gặp:} Mô hình có quá nhiều nhân tố so với dữ liệu, hoặc cỡ mẫu chưa đủ lớn.
+\end{itemize}
+\end{block}
+\end{minipage}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Ví dụ: Dữ liệu ưu tiên của người tiêu dùng}
+
+\vspace{0.15cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\begin{itemize}\setlength{\itemsep}{7pt}
+    \item \textbf{Thiết lập:} Áp dụng PFM trên \textbf{cùng ma trận tương quan $\mathbf{R}$} của ví dụ sở thích người tiêu dùng (5 biến: \textit{Mùi vị, Giá thành, Hương vị, Ăn nhanh, Năng lượng}) với $m=2$ để so sánh trực tiếp với PCA.
+
+    \item \textbf{Bước 1 -- Khởi tạo bằng SMC (từ $\mathbf{R}^{-1}$)}:
+    \[
+        \hat{h}_i^{2(0)}=(0{,}934;\ 0{,}736;\ 0{,}935;\ 0{,}801;\ 0{,}831)
+    \]
+
+    \item \textbf{Bước 2--6 -- Lặp tới hội tụ:} Thay $\hat{h}_i^{2(0)}$ vào đường chéo của $\mathbf{R}$, lặp phân tích phổ và cập nhật $\Rightarrow$ hội tụ với 2 trị riêng lớn nhất của $\mathbf{R}_r$:
+    \[
+        \lambda_1^*=2{,}73 \qquad \lambda_2^*=1{,}74
+    \]
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Ví dụ: Ma trận hệ số tải thu được}
+
+\vspace{0.25cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\begin{itemize}
+    \item \textbf{Ma trận hệ số tải $\widetilde{\mathbf{L}}$ tại bước hội tụ}:
+\end{itemize}
+\vspace{0.3cm}
+\[
+\widetilde{\mathbf{L}}=
+\left[\sqrt{\lambda_1^*}\mathbf{e}_1^*\quad
+\sqrt{\lambda_2^*}\mathbf{e}_2^*\right]
+=
+\begin{bmatrix}
+0{,}60 & 0{,}79\\
+0{,}71 & -0{,}50\\
+0{,}67 & 0{,}70\\
+0{,}90 & -0{,}15\\
+0{,}78 & -0{,}59
+\end{bmatrix}
+\begin{array}{l}
+(\text{Mùi vị})\\
+(\text{Giá thành})\\
+(\text{Hương vị})\\
+(\text{Ăn nhanh})\\
+(\text{Năng lượng})
+\end{array}
+\]
+\end{minipage}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Ví dụ: Bảng so sánh PFM và PCA}
+
+\vspace{0.2cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\centering
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Biến}} &
+\multicolumn{4}{c|}{\textbf{Nhân tố chính (PFM)}} &
+\multicolumn{3}{c|}{\textbf{Thành phần chính (PCA)}} \\
+\cline{2-8}
+& \multicolumn{2}{c|}{Tải nhân tố} & $\tilde{h}_i^2$ & $\tilde{\psi}_i$ &
+\multicolumn{2}{c|}{Tải nhân tố} & $\tilde{h}_i^2$ \\
+\cline{2-3}\cline{6-7}
+& $F_1$ & $F_2$ & & & $F_1$ & $F_2$ & \\
+\hline
+Mùi vị & 0,60 & 0,79 & 0,98 & 0,02 & 0,56 & 0,82 & 0,98 \\
+Giá thành & 0,71 & -0,50 & 0,76 & 0,24 & 0,78 & -0,53 & 0,88 \\
+Hương vị & 0,67 & 0,70 & 0,95 & 0,05 & 0,65 & 0,75 & 0,98 \\
+Ăn nhanh & 0,90 & -0,15 & 0,83 & 0,17 & 0,94 & -0,10 & 0,89 \\
+Năng lượng & 0,78 & -0,59 & 0,96 & 0,04 & 0,80 & -0,54 & 0,93 \\
+\hline
+Tỷ lệ tích lũy & 0,547 & 0,895 & & & 0,571 & 0,932 & \\
+\hline
+\end{tabular}%
+}
+\end{minipage}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+\frametitle{Ví dụ: Nhận xét kết quả}
+
+\vspace{0.15cm}
+\noindent\hspace*{-0.35cm}\begin{minipage}{\dimexpr\textwidth+0.7cm\relax}
+\small
+\begin{block}{Nhận xét}
+\begin{itemize}\setlength{\itemsep}{5pt}
+    \item \textbf{Cấu trúc nhân tố tương đồng:}
+    \begin{itemize}
+        \item $F_1$: phản ánh đặc tính chung của toàn bộ sản phẩm.
+        \item $F_2$: phân tách rõ nhóm (\textit{Mùi vị, Hương vị}) với nhóm (\textit{Giá thành, Ăn nhanh, Năng lượng}).
+    \end{itemize}
+
+    \item \textbf{Ước lượng phương sai chung sát thực hơn:} $\tilde{h}_i^2$ và hệ số tải của PFM nhìn chung nhỏ hơn PCA (VD: \textit{Giá thành}: $0{,}76$ vs $0{,}88$; \textit{Ăn nhanh}: $0{,}83$ vs $0{,}89$) do đã loại $\psi_i$ khỏi đường chéo, tránh ``hấp thụ'' nhầm phương sai riêng.
+
+    \item \textbf{Mức độ khác biệt:} Do các biến có tương quan mạnh ($h_i^2$ lớn, $\psi_i$ nhỏ), kết quả hai phương pháp ở ví dụ này khá gần nhau; khác biệt sẽ rõ rệt hơn khi dữ liệu có phương sai riêng lớn.
+\end{itemize}
+\end{block}
+\end{minipage}
+\end{frame}
