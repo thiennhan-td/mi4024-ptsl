@@ -1,0 +1,479 @@
+\subsection{Phương pháp bình phương tối thiểu có trọng số}
+\begingroup
+\newcommand{\bv}[1]{\boldsymbol{#1}}
+\newcommand{\bh}[1]{\widehat{\boldsymbol{#1}}}
+\newcommand{\bt}[1]{\widetilde{\boldsymbol{#1}}}
+\newcommand{\bE}{\operatorname{E}}
+\newcommand{\bCov}{\operatorname{Cov}}
+\begin{frame}{Điểm nhân tố: Vị trí trong phân tích nhân tố}
+\begin{center}
+\begin{tikzpicture}[every node/.style={align=center,font=\footnotesize}, >=stealth]
+\node[draw,rounded corners,fill=blue!7,text width=2.25cm,minimum height=1.25cm] (a) at (0,0) {Dữ liệu\par $\bv S$ hoặc $\bv R$};
+\node[draw,rounded corners,fill=blue!7,text width=2.25cm,minimum height=1.25cm] (b) at (3,0) {Ước lượng, xoay\par $\bh L^*,\bh\Psi$};
+\node[draw,rounded corners,fill=blue!15,text width=2.25cm,minimum height=1.25cm] (c) at (6,0) {Tính điểm\par $\bh f_j$};
+\draw[->,thick] (a)--(b);\draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\end{center}
+\begin{block}{Câu hỏi đặt ra}
+Các phương pháp ước lượng và xoay nhân tố đã xác định cấu trúc tải. Với từng quan sát $\bv x_j$, làm thế nào để ước lượng các giá trị của $m$ nhân tố chung?
+\end{block}
+\textbf{Điểm nhân tố (factor scores)} là các giá trị ước lượng của nhân tố ẩn cho từng cá thể, không phải hệ số tải.
+\end{frame}
+\begin{frame}{Mục đích tính điểm nhân tố}
+Với $n$ quan sát và $m$ nhân tố, ta muốn thu được bảng điểm $n\times m$ từ bảng dữ liệu ban đầu $n\times p$ ($m<p$).
+\[
+\begin{array}{c|ccc}
+ & F_1&\cdots&F_m\\\hline
+1&\hat f_{11}&\cdots&\hat f_{1m}\\
+\vdots&\vdots&&\vdots\\
+n&\hat f_{n1}&\cdots&\hat f_{nm}
+\end{array}
+\]
+\begin{itemize}
+\item Trực quan hóa các cá thể trong không gian nhân tố để hỗ trợ phát hiện quan sát bất thường.
+\item Dùng điểm nhân tố làm đầu vào cho phân nhóm, hồi quy hoặc các phân tích tiếp theo.
+\item Diễn giải cá thể theo các nhân tố đã được đặt tên.
+\end{itemize}
+\alert{Lưu ý:} Điểm là giá trị ước lượng phụ thuộc mô hình, không phải phép đo trực tiếp nhân tố thật.
+\end{frame}
+\begin{frame}{Phân biệt hệ số tải, điểm và trọng số tính điểm}
+\begin{block}{Ba đối tượng khác nhau}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Đại lượng & Kích thước & Ý nghĩa\\\midrule
+$\bh L=(\hat\ell_{ik})$ & $p\times m$ & Mức liên hệ giữa biến $i$ và nhân tố $k$\\
+$\bh f_j$ & $m\times1$ & Điểm của cá thể $j$ trên $m$ nhân tố\\
+$\bh B$ & $m\times p$ & Toán tử chuyển dữ liệu thành điểm\\\bottomrule
+\end{tabularx}
+\end{block}
+\[
+\underbrace{\bh f_j}_{m\times1}=
+\underbrace{\bh B}_{m\times p}\underbrace{(\bv x_j-\bar{\bv x})}_{p\times1}.
+\]
+Với mô hình trực giao, $\bCov(\bv X,\bv F)=\bv L$. Nếu các biến có phương sai đơn vị, tải là tương quan giữa biến và nhân tố. Trọng số $\bh B$ được tính từ mô hình, không đồng nhất với tải.
+\end{frame}
+\begin{frame}{Bản chất bài toán ước lượng}
+Xét lại mô hình nhân tố trực giao:
+\[
+\underset{p\times1}{\bv X-\bv\mu}=\underset{p\times m}{\bv L}\quad\underset{m\times1}{\bv F}+\underset{p\times1}{\bv\varepsilon}.
+\]
+\begin{block}{Giả định mômen}
+\[
+\begin{gathered}
+\bE(\bv F)=0,\quad \bCov(\bv F)=I_m,\\
+\bE(\bv\varepsilon)=0,\quad \bCov(\bv\varepsilon)=\bv\Psi,\quad
+\bCov(\bv F,\bv\varepsilon)=0,\\
+\bv\Psi=\operatorname{diag}(\psi_1,\ldots,\psi_p).
+\end{gathered}
+\]
+\end{block}
+Ngay cả khi biết $\bv L,\bv\mu,\bv\Psi$, từ một quan sát chỉ có $p$ giá trị đã biết nhưng $m+p$ giá trị ẩn trong $\bv f$ và $\bv\varepsilon$. Không thể xác định duy nhất nhân tố thật chỉ bằng phương trình mô hình.
+\end{frame}
+\begin{frame}{Hai nguyên tắc chung khi tính điểm}
+\begin{enumerate}
+\item Coi tải và phương sai riêng đã ước lượng là các giá trị đúng khi tính điểm (ước lượng thế vào, \textit{plug-in}).
+\item Tính điểm bằng phép biến đổi tuyến tính của dữ liệu đã định tâm hoặc chuẩn hóa. Thường dùng hệ số tải sau xoay để điểm phù hợp hệ nhân tố đã diễn giải.
+\end{enumerate}
+\begin{block}{Phân biệt hai bài toán}
+\begin{itemize}
+\item $\bv L,\bv\Psi$: tham số chung của mô hình, ước lượng từ toàn bộ mẫu.
+\item $\bv F_j$: vectơ ngẫu nhiên tiềm ẩn của cá thể $j$. $\bh f_j$ ước lượng giá trị thực hiện chưa quan sát được.
+\end{itemize}
+\end{block}
+Coi tham số như đã biết để tính điểm không có nghĩa sai số ước lượng tham số biến mất.
+\end{frame}
+\begin{frame}{Ý tưởng bình phương tối thiểu}
+Trước hết, coi $\bv\mu,\bv L,\bv\Psi$ đã biết. Đặt $\bv y=\bv x-\bv\mu$.
+Với một vectơ ứng viên $\bv g\in\mathbb R^m$, mô hình tái tạo $\bv L\bv g$ và có phần dư
+\[
+\bv r(\bv g)=\bv y-\bv L\bv g.
+\]
+\begin{block}{Bình phương tối thiểu thông thường (OLS)}
+\[
+\min_{\bv g}\sum_{i=1}^p r_i(\bv g)^2=\min_{\bv g}\|\bv y-\bv L\bv g\|_2^2.
+\]
+Mỗi bình phương phần dư có trọng số bằng nhau.
+\end{block}
+\textbf{Vấn đề:} Trong mô hình nhân tố, $\operatorname{Var}(\varepsilon_i)=\psi_i$ không nhất thiết bằng nhau. Bartlett đề xuất xét sự khác biệt đó khi tìm điểm.
+\end{frame}
+\begin{frame}{Vì sao cần sử dụng trọng số?}
+Do $\bv\Psi=\operatorname{diag}(\psi_1,\ldots,\psi_p)$, với $\psi_i>0$,
+\[
+\bv\Psi^{-1}=\operatorname{diag}\left(\frac1{\psi_1},\ldots,\frac1{\psi_p}\right).
+\]
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Ví dụ minh họa & Biến 1 & Biến 2\\\midrule
+Phương sai riêng $\psi_i$ & $0.36$ & $0.64$\\
+Trọng số $1/\psi_i$ & $2.78$ & $1.56$\\\bottomrule
+\end{tabular}
+\end{center}
+Với cùng độ lớn phần dư, biến 1 bị phạt mạnh hơn biến 2.
+\begin{block}{Nguyên lý Bartlett (WLS)}
+Chia bình phương phần dư của mỗi biến cho phương sai riêng tương ứng. Đây là trọng số của phần dư, không phải trực tiếp hệ số dùng để tính điểm nhân tố.
+\end{block}
+\end{frame}
+\begin{frame}{Thiết lập hàm mục tiêu WLS}
+\begin{block}{Bài toán tối ưu}
+\begin{equation}
+\begin{aligned}
+Q(\bv g)&=\sum_{i=1}^p\frac{r_i(\bv g)^2}{\psi_i}\\
+&=\bv r(\bv g)^{\mathsf T}\bv\Psi^{-1}\bv r(\bv g)\\
+&=(\bv y-\bv L\bv g)^{\mathsf T}\bv\Psi^{-1}(\bv y-\bv L\bv g).
+\end{aligned}
+\tag{9-47}\label{eq:bartlett47}
+\end{equation}
+Tìm $\bh f=\arg\min_{\bv g}Q(\bv g)$.
+\end{block}
+Tương đương với OLS sau khi chia mỗi hàng dữ liệu và tải cho độ lệch chuẩn của sai số riêng:
+\[
+Q(\bv g)=\|\bv\Psi^{-1/2}\bv y-\bv\Psi^{-1/2}\bv L\bv g\|_2^2.
+\]
+Không cần giả định chuẩn đa biến để thiết lập và giải bài toán tối ưu này.
+\end{frame}
+\begin{frame}{Dẫn xuất nghiệm: Khai triển hàm mục tiêu}
+Vì $\bv\Psi^{-1}$ đối xứng, hai tích chéo là cùng một vô hướng. Khai triển (9-47):
+\[
+\begin{aligned}
+Q(\bv g)={}&\bv y^{\mathsf T}\bv\Psi^{-1}\bv y
+-2\bv g^{\mathsf T}\bv L^{\mathsf T}\bv\Psi^{-1}\bv y\\
+&+\bv g^{\mathsf T}\bv L^{\mathsf T}\bv\Psi^{-1}\bv L\bv g.
+\end{aligned}
+\]
+Đặt
+\[
+\bv A=\bv L^{\mathsf T}\bv\Psi^{-1}\bv L,\qquad
+\bv b=\bv L^{\mathsf T}\bv\Psi^{-1}\bv y.
+\]
+\begin{block}{Dạng toàn phương}
+\[
+Q(\bv g)=\bv y^{\mathsf T}\bv\Psi^{-1}\bv y-2\bv g^{\mathsf T}\bv b+\bv g^{\mathsf T}\bv A\bv g.
+\]
+$\bv A$ là ma trận đối xứng kích thước $m\times m$.
+\end{block}
+\end{frame}
+\begin{frame}{Dẫn xuất nghiệm: Đạo hàm và phương trình chuẩn}
+Từ dạng toàn phương và tính đối xứng của $\bv A$:
+\[
+\begin{aligned}
+\nabla_{\bv g}Q(\bv g)&=-2\bv b+2\bv A\bv g,\\
+\nabla^2_{\bv g}Q(\bv g)&=2\bv A.
+\end{aligned}
+\]
+Điều kiện dừng $\nabla_{\bv g}Q(\bh f)=0$ cho
+\[
+\bv A\bh f=\bv b.
+\]
+\begin{block}{Phương trình chuẩn (normal equations)}
+\[
+\bv L^{\mathsf T}\bv\Psi^{-1}\bv L\bh f=\bv L^{\mathsf T}\bv\Psi^{-1}(\bv x-\bv\mu).
+\]
+\end{block}
+Để kết luận nghiệm tồn tại duy nhất và là cực tiểu toàn cục, cần kiểm tra tính xác định dương của $\bv A$.
+\end{frame}
+\begin{frame}{Điều kiện để nghiệm cực tiểu là duy nhất}
+Giả sử $\psi_i>0$ với mọi $i$ và $\operatorname{rank}(\bv L)=m$.
+Với mọi $\bv v\ne 0$,
+\[
+\bv v^{\mathsf T}\bv A\bv v
+=(\bv L\bv v)^{\mathsf T}\bv\Psi^{-1}(\bv L\bv v)>0.
+\]
+Do $\bv L\bv v\ne 0$ và $\bv\Psi^{-1}$ xác định dương, suy ra $\bv A$ xác định dương và khả nghịch.
+\begin{block}{Kiểm tra cực tiểu toàn cục}
+Tại nghiệm $\bv A\bh f=\bv b$, với mọi $\bv d$,
+\[
+Q(\bh f+\bv d)-Q(\bh f)=\bv d^{\mathsf T}\bv A\bv d\ge 0.
+\]
+Dấu bằng chỉ xảy ra khi $\bv d=0$.
+\end{block}
+Vậy nghiệm của phương trình chuẩn là cực tiểu toàn cục duy nhất.
+\end{frame}
+\begin{frame}{Nghiệm Bartlett (Weighted Least Squares)}
+\begin{block}{Công thức điểm nhân tố khi tham số đã biết}
+\begin{equation}
+\boxed{\bh f=(\bv L^{\mathsf T}\bv\Psi^{-1}\bv L)^{-1}
+\bv L^{\mathsf T}\bv\Psi^{-1}(\bv x-\bv\mu)}
+\tag{9-48}\label{eq:bartlett48}
+\end{equation}
+\end{block}
+Đặt toán tử tính điểm
+\[
+\underset{m\times p}{\bv B}=\underbrace{(\bv L^{\mathsf T}\bv\Psi^{-1}\bv L)^{-1}}_{m\times m}
+\underbrace{\bv L^{\mathsf T}\bv\Psi^{-1}}_{m\times p},
+\qquad \bh f=\bv B\bv y.
+\]
+Phần dư tối ưu thỏa $\bv L^{\mathsf T}\bv\Psi^{-1}(\bv y-\bv L\bh f)=0$: trực giao theo tích vô hướng có trọng số.
+\end{frame}
+\begin{frame}{Ước lượng từ mẫu: Phân tích trên ma trận $S$}
+Trong thực tế, $\bv\mu,\bv L,\bv\Psi$ chưa biết. Thay bằng các ước lượng $\bar{\bv x},\bh L,\bh\Psi$ từ cùng một mô hình.
+\begin{block}{Điểm Bartlett cho cá thể $j$}
+\begin{equation}
+\boxed{\bh f_j^{LS}=(\bh L^{\mathsf T}\bh\Psi^{-1}\bh L)^{-1}
+\bh L^{\mathsf T}\bh\Psi^{-1}(\bv x_j-\bar{\bv x})}
+\tag{9-49}\label{eq:bartlett49}
+\end{equation}
+\[j=1,\ldots,n.\]
+\end{block}
+\begin{itemize}
+\item Dữ liệu đầu vào đã định tâm trên thang đo gốc.
+\item Nếu sử dụng tải đã xoay trực giao $\bh L^*$, thay $\bh L$ bằng $\bh L^*$ trong công thức tổng quát.
+\end{itemize}
+\end{frame}
+\begin{frame}{Ước lượng từ mẫu: Phân tích trên ma trận $R$}
+Đặt $\bv D=\operatorname{diag}(s_{11},\ldots,s_{pp})$ với $s_{ii}>0$.
+\[
+\bv z_j=\bv D^{-1/2}(\bv x_j-\bar{\bv x}),\qquad
+\bv R=\bv D^{-1/2}\bv S\bv D^{-1/2}.
+\]
+\begin{block}{Điểm Bartlett trên dữ liệu chuẩn hóa}
+\[
+\bh f_j^{LS}=(\bh L_z^{\mathsf T}\bh\Psi_z^{-1}\bh L_z)^{-1}
+\bh L_z^{\mathsf T}\bh\Psi_z^{-1}\bv z_j.
+\]
+\end{block}
+Với nghiệm MLE, đây là dạng tổng quát trên $\bv R$ của (9-50). Chỉ số $z$ chỉ mô hình trên biến chuẩn hóa. Nếu cùng một mô hình được đổi thang nhất quán thì $\bv L_z=\bv D^{-1/2}\bv L$, $\bv\Psi_z=\bv D^{-1/2}\bv\Psi\bv D^{-1/2}$ và điểm WLS không đổi.
+\alert{Không kết hợp tải trên $\bv R$ với quan sát chưa chuẩn hóa.}
+\end{frame}
+\begin{frame}{Quy trình tính điểm cho toàn bộ mẫu}
+Gọi $\bv Y$ là ma trận $n\times p$ gồm các hàng $(\bv x_j-\bar{\bv x})^{\mathsf T}$. Nếu dùng $\bv R$, ta dùng ma trận $\bv Z$ gồm các hàng $\bv z_j^{\mathsf T}$.
+\begin{enumerate}
+\item Nhận tải (thường sau xoay), phương sai riêng và dữ liệu đúng thang đo, đúng thứ tự biến.
+\item Kiểm tra $\hat\psi_i>0$ và tải đủ hạng cột.
+\item Tính $\bh B$ từ (9-49) hoặc công thức chuẩn hóa. Trong code nên giải hệ hoặc dùng QR/SVD thay vì nghịch đảo tường minh.
+\item Đặt $\bh W=\bh B^{\mathsf T}$, tính điểm cho mọi cá thể:
+\end{enumerate}
+\[
+\underbrace{\bh{\mathcal F}}_{n\times m}=\underbrace{\bv Y}_{n\times p}\underbrace{\bh W}_{p\times m}
+\quad\text{hoặc}\quad \bh{\mathcal F}=\bv Z\bh W.
+\]
+Dữ liệu mới phải dùng thống kê định tâm/chuẩn hóa từ mẫu đã fit.
+\end{frame}
+\begin{frame}{Trường hợp nghiệm hợp lý cực đại (MLE)}
+Nhắc lại điều kiện nhận dạng trong phần MLE:
+\[
+\bh L^{\mathsf T}\bh\Psi^{-1}\bh L=\bh\Delta,
+\qquad \bh\Delta=\operatorname{diag}(\hat\delta_1,\ldots,\hat\delta_m).
+\]
+\begin{block}{Dạng rút gọn của điểm nhân tố}
+\begin{equation}
+\begin{aligned}
+\bh f_j^{LS}&=\bh\Delta^{-1}\bh L^{\mathsf T}\bh\Psi^{-1}(\bv x_j-\bar{\bv x}),\\
+\bh f_j^{LS}&=\bh\Delta_z^{-1}\bh L_z^{\mathsf T}\bh\Psi_z^{-1}\bv z_j
+\quad (\text{trên }\bv R).
+\end{aligned}
+\tag{9-50}\label{eq:bartlett50}
+\end{equation}
+\end{block}
+Dạng này dùng trong hệ trục MLE thỏa điều kiện đường chéo, với phương sai riêng dương và tải đủ hạng. Sau xoay trực giao, dùng lại công thức tổng quát nếu điều kiện chéo không còn đúng.
+\end{frame}
+\begin{frame}{Tính chất mẫu của điểm từ nghiệm MLE}
+Theo giáo trình, trong hệ trục MLE thỏa điều kiện tương ứng, điểm có trung bình mẫu bằng $0$ và hiệp phương sai chéo mẫu bằng $0$.
+\begin{block}{Chứng minh đối với nghiệm nội}
+Đặt $\bv C=\bh\Psi^{-1/2}\bh L$ và $\bv S_{\rm fit}$ là ma trận dùng để fit (cùng quy ước với phần MLE). Từ phương trình dừng (9A-1),
+\[
+(\bh\Psi^{-1/2}\bv S_{\rm fit}\bh\Psi^{-1/2})\bv C=\bv C(I_m+\bh\Delta).
+\]
+Vì $\bv C^{\mathsf T}\bv C=\bh\Delta$, $\bh B=\bh\Delta^{-1}\bv C^{\mathsf T}\bh\Psi^{-1/2}$, suy ra
+\[
+\bh B\bv S_{\rm fit}\bh B^{\mathsf T}=I_m+\bh\Delta^{-1}.
+\]
+\end{block}
+Nếu fit $\bv S_n=\frac{n-1}{n}\bv S$, hiệp phương sai điểm tính theo $n-1$ cần nhân thêm $n/(n-1)$. Các phương sai lớn hơn 1. Kết quả này không áp dụng cho nghiệm biên hoặc tải tùy ý.
+\end{frame}
+\begin{frame}{Trường hợp phương pháp thành phần chính}
+Với tải $\bt L$ (hoặc $\bt L_z$ trên $\bv R$) ước lượng bằng phương pháp thành phần chính, giáo trình thường sử dụng bình phương tối thiểu thông thường (OLS).
+\begin{block}{Công thức}
+\[
+\bh f_j=(\bt L^{\mathsf T}\bt L)^{-1}\bt L^{\mathsf T}(\bv x_j-\bar{\bv x}).
+\]
+Nếu phân tích trên $\bv R$:
+\[
+\bh f_j=(\bt L_z^{\mathsf T}\bt L_z)^{-1}\bt L_z^{\mathsf T}\bv z_j.
+\]
+\end{block}
+Cách làm này ngầm coi các phương sai riêng bằng nhau hoặc gần bằng nhau. Không phải phương pháp thành phần chính bảo đảm $\psi_1=\cdots=\psi_p$.
+\end{frame}
+\begin{frame}{Điểm thành phần chính: Dẫn xuất theo trị riêng}
+Từ phần PCA, với tải chưa xoay,
+\[
+\bt L=\bv E_m\bv\Lambda_m^{1/2},\quad
+\bv E_m=[\hat{\bv e}_1,\ldots,\hat{\bv e}_m],\quad
+\bv E_m^{\mathsf T}\bv E_m=I_m,
+\]
+trong đó $\bv\Lambda_m=\operatorname{diag}(\hat\lambda_1,\ldots,\hat\lambda_m)$, các trị riêng giữ lại dương.
+\[
+\begin{aligned}
+\bt L^{\mathsf T}\bt L&=\bv\Lambda_m,\\
+(\bt L^{\mathsf T}\bt L)^{-1}\bt L^{\mathsf T}
+&=\bv\Lambda_m^{-1/2}\bv E_m^{\mathsf T}.
+\end{aligned}
+\]
+\begin{block}{Điểm nhân tố}
+\begin{equation}
+\hat f_{jk}=\frac{\hat{\bv e}_k^{\mathsf T}(\bv x_j-\bar{\bv x})}{\sqrt{\hat\lambda_k}},\quad k=1,\ldots,m.
+\tag{9-51}\label{eq:bartlett51}
+\end{equation}
+\end{block}
+Đây là điểm thành phần chính đã chia cho căn trị riêng, không phải điểm thành phần chính thô.
+\end{frame}
+\begin{frame}{Tính chất mẫu của điểm thành phần chính}
+Đặt $\bv y_j=\bv x_j-\bar{\bv x}$ và $\bv S=\frac1{n-1}\sum_j\bv y_j\bv y_j^{\mathsf T}$.
+\[
+\bh f_j=\bv\Lambda_m^{-1/2}\bv E_m^{\mathsf T}\bv y_j.
+\]
+\begin{block}{Trung bình và hiệp phương sai mẫu}
+\[
+\begin{aligned}
+\frac1n\sum_{j=1}^n\bh f_j&=0,\\
+\bv S_{\hat f}&=\bv\Lambda_m^{-1/2}\bv E_m^{\mathsf T}\bv S\bv E_m\bv\Lambda_m^{-1/2}\\
+&=\bv\Lambda_m^{-1/2}\bv\Lambda_m\bv\Lambda_m^{-1/2}=I_m.
+\end{aligned}
+\]
+\end{block}
+Tương tự trên $\bv R$ nếu chuẩn hóa nhất quán với mẫu số $n-1$. Sau xoay trực giao, hiệp phương sai đơn vị vẫn được giữ. Không suy rộng kết quả này cho WLS nói chung.
+\end{frame}
+\begin{frame}{So sánh OLS và WLS}
+Nếu $\bv\Psi=cI_p$, $c>0$, thì
+\[
+\begin{aligned}
+\bv B&=(\bv L^{\mathsf T}(c^{-1}I_p)\bv L)^{-1}\bv L^{\mathsf T}(c^{-1}I_p)\\
+&=(\bv L^{\mathsf T}\bv L)^{-1}\bv L^{\mathsf T}.
+\end{aligned}
+\]
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & OLS & WLS (Bartlett)\\\midrule
+Trọng số phần dư & Bằng nhau & $1/\psi_i$\\
+Đầu vào & Tải, dữ liệu & Tải, dữ liệu, phương sai riêng\\
+Tiêu chuẩn & $\sum_i r_i^2$ & $\sum_i r_i^2/\psi_i$\\\bottomrule
+\end{tabularx}
+\end{center}
+Hai nghiệm trùng nhau khi các phương sai riêng bằng nhau. Khi các phương sai riêng khác nhau, hai nghiệm nói chung không trùng. Không có kết luận OLS luôn kém hơn trong mọi tình huống.
+\end{frame}
+\begin{frame}{Ví dụ nhỏ: Tính điểm bằng OLS và Bartlett}
+\textbf{Ví dụ minh họa} (số liệu giả định), với $p=2$ và $m=1$:
+\[
+\bv L=\begin{bmatrix}.8\\.6\end{bmatrix},\quad
+\bv\Psi=\operatorname{diag}(.36,.64),\quad
+\bv y=\begin{bmatrix}.8\\-.6\end{bmatrix}.
+\]
+\begin{columns}[T,onlytextwidth]
+\column{.46\textwidth}
+\begin{block}{OLS}
+\[
+\begin{aligned}
+\hat f&=\frac{.8(.8)+.6(-.6)}{.8^2+.6^2}\\
+&=.28.
+\end{aligned}
+\]
+\end{block}
+\column{.46\textwidth}
+\begin{block}{Bartlett}
+\[
+\begin{aligned}
+\hat f&=\frac{.64/.36-.36/.64}{.64/.36+.36/.64}\\
+&\approx .5193.
+\end{aligned}
+\]
+\end{block}
+\end{columns}
+Hai biến riêng lẻ gợi ý điểm $+1$ và $-1$. Vì biến 1 có phương sai riêng thấp hơn nên điểm WLS gần $+1$ hơn điểm OLS trong ví dụ này.
+\end{frame}
+\begin{frame}{Tính chất Bartlett: Sai số và không chệch}
+\textbf{Xét tham số mô hình thật, cố định.} Từ (9-48),
+\[
+\bv B\bv L=(\bv L^{\mathsf T}\bv\Psi^{-1}\bv L)^{-1}\bv L^{\mathsf T}\bv\Psi^{-1}\bv L=I_m.
+\]
+Do đó, ở mức vectơ ngẫu nhiên,
+\[
+\bh F=\bv B(\bv X-\bv\mu)=\bv F+\bv B\bv\varepsilon.
+\]
+\begin{block}{Không chệch có điều kiện}
+Nếu thêm giả thiết $\bE(\bv\varepsilon\mid\bv F)=0$, thì
+\[
+\bE(\bh F\mid\bv F)=\bv F.
+\]
+\end{block}
+Chỉ không tương quan giữa $\bv F$ và $\bv\varepsilon$ chưa đủ cho kết luận có điều kiện trên. Không mặc định tính chất còn đúng chính xác khi dùng tải và phương sai riêng ước lượng từ mẫu.
+\end{frame}
+\begin{frame}{Tính chất Bartlett: Hiệp phương sai sai số}
+Với tham số thật, $\bh F-\bv F=\bv B\bv\varepsilon$ và $\bv A=\bv L^{\mathsf T}\bv\Psi^{-1}\bv L$.
+\[
+\begin{aligned}
+\bCov(\bh F-\bv F)&=\bv B\bv\Psi\bv B^{\mathsf T}\\
+&=\bv A^{-1}\bv L^{\mathsf T}\bv\Psi^{-1}\bv L\bv A^{-1}\\
+&=\bv A^{-1}.
+\end{aligned}
+\]
+Vì $\bCov(\bv F,\bv\varepsilon)=0$, suy ra
+\[
+\bCov(\bh F)=I_m+\bv A^{-1}.
+\]
+\begin{block}{Ý nghĩa}
+Vì $\bv A^{-1}$ xác định dương, $\bCov(\bh F)-I_m=\bv A^{-1}\succ0$. Do đó, mỗi điểm Bartlett có phương sai lớn hơn $1$ và ma trận hiệp phương sai không bằng $I_m$.
+\end{block}
+Đây là hiệp phương sai tổng thể, khác với hiệp phương sai mẫu của các điểm tính từ tham số ước lượng.
+\end{frame}
+\begin{frame}{Trung bình và hiệp phương sai mẫu}
+Với cùng toán tử $\bh B$ và dữ liệu định tâm trong mẫu fit,
+\[
+\frac1n\sum_{j=1}^n\bh f_j=\bh B\frac1n\sum_{j=1}^n(\bv x_j-\bar{\bv x})=0,
+\qquad \bv S_{\hat f}=\bh B\bv S\bh B^{\mathsf T}.
+\]
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+Phương pháp & TB $0$ & $\bv S_{\hat f}$ chéo & $\bv S_{\hat f}=I_m$\\\midrule
+WLS tổng quát & Có & Không luôn & Không luôn\\
+MLE, hệ trục nhận dạng & Có & Có$^*$ & Không$^*$\\
+OLS từ tải PCA & Có & Có & Có$^{**}$\\\bottomrule
+\end{tabularx}
+\end{center}
+{\scriptsize $^*$ Nghiệm nội, tải đủ hạng, phương sai riêng dương, trước xoay.\par
+$^{**}$ Trị riêng giữ lại dương, quy ước hiệp phương sai nhất quán.}
+\end{frame}
+\begin{frame}{Ảnh hưởng của phép xoay trực giao}
+Nhắc lại $\bh L^*=\bh L\bv T$, $\bv T^{\mathsf T}\bv T=\bv T\bv T^{\mathsf T}=I_m$ và $\bh\Psi^*=\bh\Psi$.
+Đặt $\bh A=\bh L^{\mathsf T}\bh\Psi^{-1}\bh L$. Khi đó
+\[
+\begin{aligned}
+\bh A^*&=\bv T^{\mathsf T}\bh A\bv T,\\
+\bh B^*&=(\bv T^{\mathsf T}\bh A\bv T)^{-1}\bv T^{\mathsf T}\bh L^{\mathsf T}\bh\Psi^{-1}\\
+&=\bv T^{\mathsf T}\bh B.
+\end{aligned}
+\]
+\begin{block}{Hệ quả}
+\[
+\boxed{\bh f_j^*=\bv T^{\mathsf T}\bh f_j},\qquad
+\bh L^*\bh f_j^*=\bh L\bh f_j.
+\]
+\end{block}
+Điểm đổi tọa độ theo trục nhân tố, nhưng phần tái tạo không đổi. Hiệp phương sai điểm đổi theo $\bv T^{\mathsf T}\bv S_{\hat f}\bv T$. Ma trận chéo trước xoay không nhất thiết còn chéo sau xoay.
+\end{frame}
+\begin{frame}{Lưu ý khi tính và diễn giải điểm Bartlett}
+\begin{itemize}
+\item $\hat\psi_i=0$: không nghịch đảo được $\bh\Psi$ theo cách thông thường. $\hat\psi_i<0$: phương sai không hợp lệ. Cần kiểm tra nghiệm biên, trường hợp Heywood và mô hình.
+\item Nếu ma trận tải thiếu hạng cột, nghiệm không duy nhất. Ma trận gần thiếu hạng có thể gây bất ổn số.
+\item Điểm phụ thuộc phương pháp ước lượng mô hình, số nhân tố, phép xoay và quy ước thang đo.
+\item Điểm âm biểu thị phía âm của trục nhân tố đã chọn, không tự động có nghĩa là ``xấu'' hay ``kém''.
+\end{itemize}
+\end{frame}
+\begin{frame}{Tổng kết và chuyển sang phương pháp hồi quy}
+\begin{block}{Bartlett: Tối thiểu hóa phần dư có trọng số}
+\[
+\bh f_j^{LS}=(\bh L^{\mathsf T}\bh\Psi^{-1}\bh L)^{-1}
+\bh L^{\mathsf T}\bh\Psi^{-1}(\bv x_j-\bar{\bv x}).
+\]
+\end{block}
+Điểm nhân tố cũng có thể được xem như một bài toán dự báo nhân tố ẩn từ biến quan sát. Đó là cách tiếp cận của phương pháp hồi quy.
+\medskip
+\textbf{Tiếp theo:}
+\begin{itemize}
+\item Xây dựng điểm nhân tố dựa trên kỳ vọng có điều kiện.
+\item So sánh Bartlett và hồi quy trong cùng mô hình.
+\end{itemize}
+\end{frame}
+\endgroup
