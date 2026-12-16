@@ -313,23 +313,50 @@ Nếu các phần tử trên đường chéo của $\rh\Delta^{-1}$ đều gần
 %$\rv S$ hoặc $\rv R$ phải khả nghịch. Việc thay ma trận khớp bằng ma trận mẫu chỉ giảm sự phụ thuộc vào $m$ ở thành phần nghịch đảo; $\rh L$ vẫn phụ thuộc vào $m$.
 \end{frame}
 
-\begin{frame}{Ảnh hưởng của phép quay và so sánh điểm nhân tố}
-Nếu dùng ma trận hệ số tải sau phép quay trực giao $T$,
+\begin{frame}{Ảnh hưởng của phép quay nhân tố}
+
+\begin{block}{Điểm nhân tố sau phép quay}
+Nếu sử dụng ma trận hệ số tải sau phép quay trực giao
+$\rv T$,
 \[
-\rh L^*=\rh L T
+\rh L^*=\rh L\rv T,
 \]
-thì thay vào \eqref{eq:rm58} cho
+thì điểm nhân tố hồi quy tương ứng là
+\[
+\rh f_j^*=\rv T^{\mathsf T}\rh f_j,
+\qquad j=1,\ldots,n.
+\]
+\end{block}
+
+\textbf{Chứng minh.}
+Thay $\rh L^*=\rh L\rv T$ vào \eqref{eq:rm58}, ta có
 \[
 \begin{aligned}
-\rh f_j^*&=(\rh L T)^{\mathsf T}\rv S^{-1}(\rv x_j-\bar{\rv x})\\
-&=T^{\mathsf T}\rh L^{\mathsf T}\rv S^{-1}(\rv x_j-\bar{\rv x})\\
-&=T^{\mathsf T}\rh f_j,\qquad j=1,\ldots,n.
+\rh f_j^*
+&=(\rh L\rv T)^{\mathsf T}
+\rv S^{-1}(\rv x_j-\bar{\rv x})\\
+&=\rv T^{\mathsf T}\rh L^{\mathsf T}
+\rv S^{-1}(\rv x_j-\bar{\rv x})\\
+&=\rv T^{\mathsf T}\rh f_j.
 \end{aligned}
 \]
+
 Kết quả tương tự khi phân tích ma trận tương quan.
-\begin{block}{Nhận xét:}
-Mức độ tương đồng giữa các điểm nhân tố thu được từ hai phương pháp tính khác nhau có thể được đánh giá bằng hệ số tương quan mẫu giữa hai bộ điểm của cùng một nhân tố. Trong số các phương pháp đã trình bày, không có phương pháp nào vượt trội trong mọi trường hợp.
-\end{block}
+
+\end{frame}
+\begin{frame}{So sánh các phương pháp tính điểm nhân tố}
+
+\begin{itemize}
+    \item Mức độ tương đồng giữa các điểm nhân tố
+    thu được từ hai phương pháp khác nhau có thể
+    được đánh giá thông qua hệ số tương quan mẫu
+    giữa hai bộ điểm của cùng một nhân tố.
+
+    \item Trong các phương pháp đã trình bày,
+    không có phương pháp nào được xem là vượt trội
+    trong mọi trường hợp.
+\end{itemize}
+
 \end{frame}
 
 \begin{frame}{Ví dụ 9.12: Tính điểm nhân tố}
