@@ -1,5 +1,3 @@
-\section{Xoay nhân tố}
-
 % --- SLIDE 1 ---
 \begin{frame}{Giới thiệu xoay nhân tố}
     \begin{block}{Vấn đề của ma trận hệ số tải ban đầu \(\hat{L}\)}
@@ -70,7 +68,7 @@
 \end{frame}
 
 % --- SLIDE 2 ---
-\begin{frame}{Cấu trúc đơn giản (Simple Structure)}
+\begin{frame}{Cấu trúc đơn giản }
     Phép xoay nhân tố hướng tới việc đưa ma trận tải \(\hat{L}^*\) về \textbf{cấu trúc đơn giản}:
     \begin{itemize}
         \item Mỗi biến quan sát chỉ có hệ số tải lớn trên \textbf{một nhân tố duy nhất}.
@@ -255,31 +253,54 @@
 \end{frame}
 
 % --- SLIDE 7: BIẾN ĐỔI TOÁN HỌC CỦA TIÊU CHUẨN QUARTIMAX ---
+% --- SLIDE A: ĐẶT VẤN ĐỀ m > 2 VÀ KHAI TRIỂN ĐẠI SỐ ---
 \begin{frame}{Tiêu chuẩn Quartimax (\(m > 2\))}
-    Khi \(m > 2\), không thể xoay trực quan bằng đồ thị. Ta xây dựng hàm mục tiêu giải tích từ tính bất biến của cộng phương sai \(\hat{h}_i^2 = \sum_{j=1}^{m} (\hat{l}_{ij}^*)^2 = \text{const}\).
+    Khi \(m > 2\), không thể xoay hệ trục trực quan bằng đồ thị. Ta xây dựng tiêu chuẩn giải tích xuất phát từ \textbf{tính bất biến của cộng phương sai}:
+    \[
+        \hat{h}_i^2 = \sum_{j=1}^{m} (\hat{l}_{ij}^*)^2 = \text{const} \qquad (i = 1, \dots, p)
+    \]
 
-    \smallskip
+    \medskip
     \begin{block}{Khai triển bình phương cộng phương sai}
-        Bình phương hai vế của \(\hat{h}_i^2\) rồi lấy tổng trên toàn bộ \(p\) biến quan sát:
-        {\scriptsize
-        \[
-            \sum_{i=1}^{p} \hat{h}_i^4
-            = \sum_{i=1}^{p} \Bigl( \sum_{j=1}^{m} (\hat{l}_{ij}^*)^2 \Bigr)^2
-            = \underbrace{\sum_{i=1}^{p} \sum_{j=1}^{m} (\hat{l}_{ij}^*)^4}_{Q}
-            + 2\underbrace{\sum_{i=1}^{p} \sum_{1 \le j < k \le m} (\hat{l}_{ij}^*)^2 (\hat{l}_{ik}^*)^2}_{\text{Tổng tích chéo}}
-            = \text{const}
-        \]
-        }
+        \begin{itemize}
+            \item \textbf{Bước 1:} Bình phương hai vế cho từng biến quan sát \(i\):
+            \[
+                \hat{h}_i^4 = \left(\sum_{j=1}^{m} (\hat{l}_{ij}^*)^2\right)^2
+                = \sum_{j=1}^{m} (\hat{l}_{ij}^*)^4
+                + 2 \sum_{1 \le j < k \le m} (\hat{l}_{ij}^*)^2 (\hat{l}_{ik}^*)^2
+                = \text{const}
+            \]
+            \item \textbf{Bước 2:} Lấy tổng trên toàn bộ \(p\) biến quan sát:
+            \[
+                \sum_{i=1}^{p} \hat{h}_i^4
+                = \underbrace{\sum_{i=1}^{p}\sum_{j=1}^{m} (\hat{l}_{ij}^*)^4}_{Q}
+                \;+\; 2 \underbrace{\sum_{i=1}^{p}\sum_{1 \le j < k \le m} (\hat{l}_{ij}^*)^2 (\hat{l}_{ik}^*)^2}_{\text{Tổng tích chéo}}
+                = \text{const}
+            \]
+        \end{itemize}
     \end{block}
+\end{frame}
 
-    \smallskip
+% --- SLIDE B: SUY RA HÀM MỤC TIÊU QUARTIMAX ---
+\begin{frame}{Tiêu chuẩn Quartimax (\(m > 2\)): Hàm mục tiêu}
+    Từ đẳng thức bất biến vừa thiết lập:
+    \[
+        Q + 2 \cdot (\text{Tổng tích chéo}) = \sum_{i=1}^{p} \hat{h}_i^4 = \text{const}
+    \]
+
+    \medskip
     \begin{itemize}
-        \item \textbf{Yêu cầu cấu trúc đơn giản:} Mỗi biến \(i\) chỉ tải mạnh trên \(1\) nhân tố và gần \(0\) ở các nhân tố còn lại \(\Rightarrow\) mọi tích chéo \((\hat{l}_{ij}^*)^2 (\hat{l}_{ik}^*)^2\) phải \textbf{càng nhỏ càng tốt}.
-        \item Do vế trái là hằng số, \textbf{tối thiểu hóa tổng tích chéo} tương đương tìm ma trận trực giao \(T\) \textbf{tối đa hóa}:
-        \[
-            Q = \sum_{i=1}^{p} \sum_{j=1}^{m} (\hat{l}_{ij}^*)^4
-        \]
+        \item \textbf{Yêu cầu cấu trúc đơn giản:} Mỗi biến \(i\) chỉ tải mạnh trên \(1\) nhân tố và gần \(0\) ở các nhân tố còn lại.
+        \item \textbf{Điều kiện trên tích chéo:} Với mọi cặp nhân tố \(j \ne k\), ít nhất một tải trọng phải gần \(0\) \(\Rightarrow\) mỗi tích chéo \((\hat{l}_{ij}^*)^2 (\hat{l}_{ik}^*)^2\) cần \textbf{càng nhỏ càng tốt}.
     \end{itemize}
+
+    \medskip
+    \begin{block}{Bài toán tối ưu Quartimax (Đơn giản hóa theo hàng)}
+        Vì tổng ở vế phải không đổi, \textbf{tối thiểu hóa tổng tích chéo} tương đương với việc tìm ma trận trực giao \(T\) \textbf{tối đa hóa}:
+        \[
+            \max_{T} \; Q = \sum_{i=1}^{p} \sum_{j=1}^{m} (\hat{l}_{ij}^*)^4
+        \]
+    \end{block}
 \end{frame}
 
 % --- SLIDE 8: HẠN CHẾ CỦA QUARTIMAX & TIỀN ĐỀ SANG VARIMAX ---
@@ -316,44 +337,85 @@
 \end{frame}
 
 % --- SLIDE 9: XÂY DỰNG HÀM MỤC TIÊU VARIMAX ---
-\begin{frame}{Tiêu chuẩn Varimax (Kaiser, 1958)}
-    Để mỗi nhân tố \(F_j^*\) có sự phân hóa rõ rệt (một số tải trọng rất lớn, phần còn lại gần \(0\)), Varimax tối đa hóa tổng \textbf{phương sai của bình phương hệ số tải trên từng cột}.
 
-    \medskip
-    \begin{block}{Hàm mục tiêu Varimax (dạng chuẩn hóa)}
-        Đặt hệ số tải chuẩn hóa \(\tilde{l}_{ij}^* = \hat{l}_{ij}^* / \hat{h}_i\) và trung bình cột \(\bar{d}_j = \frac{1}{p}\sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2\):
+% --- SLIDE 1: CHUẨN HÓA KAISER ---
+\begin{frame}{Tiêu chuẩn Varimax: Chuẩn hóa Kaiser}
+    \begin{block}{Vai trò của chuẩn hóa Kaiser (\(\tilde{l}_{ij}^* = \hat{l}_{ij}^* / \hat{h}_i\))}
+        \begin{itemize}
+            \item Nếu dùng trực tiếp \(\hat{l}_{ij}^*\) (\textit{Raw Varimax}), các biến có cộng phương sai \(\hat{h}_i^2\) lớn sẽ mang trọng số lũy thừa bậc \(4\) áp đảo và chi phối góc xoay.
+            \item Chia mỗi hàng cho \(\hat{h}_i\) đưa mọi vectơ biến về cùng độ dài đơn vị \(\bigl(\sum_{j=1}^{m} (\tilde{l}_{ij}^*)^2 = 1\bigr)\), giúp \textbf{mọi biến có vai trò bình đẳng} khi xoay.
+            \item Sau khi tìm được ma trận xoay tối ưu \(T\), nhân trả lại \(\hat{h}_i\) để thu được hệ số tải cuối cùng: \(\hat{l}_{ij}^* = \hat{h}_i \tilde{l}_{ij}^*\).
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% --- SLIDE 2: ĐỊNH NGHĨA PHƯƠNG SAI CỘT j VÀ KHAI TRIỂN BƯỚC 1 ---
+\begin{frame}{Tiêu chuẩn Varimax: Phương sai trên cột \(j\)}
+    \begin{block}{Định nghĩa phương sai trên cột \(j\) (mẫu số \(p\))}
+        Đặt \(\bar{d}_j = \dfrac{1}{p}\displaystyle\sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2\), với \(j = 1, \dots, m\):
         \[
-            V = \sum_{j=1}^{m} \left[ \frac{1}{p} \sum_{i=1}^{p} \bigl( (\tilde{l}_{ij}^*)^2 - \bar{d}_j \bigr)^2 \right]
-            = \frac{1}{p} \sum_{j=1}^{m} \left[ \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^4 - \frac{1}{p} \left( \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2 \right)^2 \right]
+            v_j = \frac{1}{p} \sum_{i=1}^{p} \bigl((\tilde{l}_{ij}^*)^2 - \bar{d}_j\bigr)^2
         \]
     \end{block}
 
     \medskip
-    \begin{itemize}
-        \item \textbf{Khác biệt mấu chốt với Quartimax:} Tổng bình phương theo cột \(C_j = \sum_{i=1}^p (\tilde{l}_{ij}^*)^2\) \textbf{thay đổi} khi xoay (chỉ có \(\sum_{j=1}^m C_j = p\) không đổi), nên số hạng thứ hai không bị triệt tiêu.
-        \item \textbf{Cơ chế phạt nhân tố chung tổng quát:} Nếu các biến có xu hướng tải đều nhau lên cùng một cột \(F_1^*\) (các \((\tilde{l}_{i1}^*)^2\) xấp xỉ nhau), phương sai cột nhỏ \(\Rightarrow V\) bị kéo về \(0\) — trái ngược với Quartimax.
-    \end{itemize}
+    \begin{block}{Khai triển tổng bình phương độ lệch}
+        \[
+            \sum_{i=1}^{p} \bigl((\tilde{l}_{ij}^*)^2 - \bar{d}_j\bigr)^2
+            = \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^4 - 2\bar{d}_j \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2 + \sum_{i=1}^{p} \bar{d}_j^2
+        \]
+    \end{block}
 \end{frame}
 
-% --- SLIDE 10: CHUẨN HÓA KAISER VÀ THUẬT TOÁN TÍNH TOÁN ---
-\begin{frame}{Chuẩn hóa Kaiser và thuật toán Varimax}
-    \begin{block}{Vai trò của chuẩn hóa Kaiser (\(\tilde{l}_{ij}^* = \hat{l}_{ij}^* / \hat{h}_i\))}
-        \begin{itemize}
-            \item Nếu dùng trực tiếp \(\hat{l}_{ij}^*\) (\textit{Raw Varimax}), các biến có cộng phương sai \(\hat{h}_i^2\) lớn sẽ mang trọng số lũy thừa bậc \(4\) áp đảo và chi phối góc xoay.
-            \item Chia mỗi hàng cho \(\hat{h}_i\) đưa mọi vectơ biến về cùng độ dài đơn vị (\(\sum_{j=1}^m (\tilde{l}_{ij}^*)^2 = 1\)), giúp \textbf{mọi biến có vai trò bình đẳng} khi xoay.
-            \item Sau khi tìm được ma trận xoay tối ưu \(T\), nhân trả lại \(\hat{h}_i\) để thu được hệ số tải cuối cùng: \(\hat{l}_{ij}^* = \hat{h}_i \tilde{l}_{ij}^*\).
-        \end{itemize}
+% --- SLIDE 3: RÚT GỌN BIỂU THỨC v_j ---
+\begin{frame}{Tiêu chuẩn Varimax: Rút gọn biểu thức \(v_j\)}
+    \begin{block}{Thay \(\sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2 = p\bar{d}_j\) và \(\sum_{i=1}^{p} \bar{d}_j^2 = p\bar{d}_j^2\)}
+        \begin{align*}
+            \sum_{i=1}^{p} \bigl((\tilde{l}_{ij}^*)^2 - \bar{d}_j\bigr)^2
+            &= \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^4 - 2\bar{d}_j (p\bar{d}_j) + p\bar{d}_j^2 \\
+            &= \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^4 - p\bar{d}_j^2
+             = \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^4 - \frac{1}{p} \left( \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2 \right)^2
+        \end{align*}
     \end{block}
 
     \medskip
-    \begin{block}{Thuật toán tối ưu trong thực hành}
+    \begin{block}{Công thức phương sai trên cột \(j\)}
+        \[
+            v_j = \frac{1}{p} \left[ \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^4 - \frac{1}{p} \left( \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2 \right)^2 \right]
+        \]
+    \end{block}
+\end{frame}
+
+% --- SLIDE 4: HÀM MỤC TIÊU VARIMAX VÀ NHẬN XÉT ---
+\begin{frame}{Tiêu chuẩn Varimax: Hàm mục tiêu \(V\)}
+    \begin{block}{Hàm mục tiêu Varimax (tổng phương sai trên \(m\) cột)}
+        \[
+            V = \sum_{j=1}^{m} v_j
+            = \frac{1}{p} \sum_{j=1}^{m} \left[ \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^4 - \frac{1}{p} \left( \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2 \right)^2 \right]
+        \]
+    \end{block}
+
+    \smallskip
+    \begin{block}{Nhận xét hàm mục tiêu \(V\)}
+        \begin{itemize}
+            \item \textbf{Khác biệt mấu chốt với Quartimax:} Tổng bình phương theo cột \(C_j = \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2\) \textbf{thay đổi} khi xoay (chỉ có \(\sum_{j=1}^{m} C_j = p\) không đổi), nên số hạng thứ hai không bị triệt tiêu.
+            \item \textbf{Cơ chế phạt nhân tố chung tổng quát:} Nếu các biến có xu hướng tải đều nhau lên cùng một cột \(F_1^*\) (các \((\tilde{l}_{i1}^*)^2\) xấp xỉ nhau), phương sai cột nhỏ \(\Rightarrow V\) bị kéo về \(0\) — trái ngược với Quartimax.
+            \item \textbf{Hoàn tất phép xoay:} Tìm ma trận trực giao \(T\) tối đa hóa \(V\) (bằng thuật toán lặp đến khi \(\Delta V < \varepsilon\)), sau đó nhân trả \(\hat{h}_i\) để thu về hệ số tải cuối cùng \(\hat{l}_{ij}^* = \hat{h}_i \tilde{l}_{ij}^*\) phục vụ định danh nhân tố.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% --- SLIDE 5: THUẬT TOÁN TỐI ƯU ---
+\begin{frame}{Thuật toán xoay Varimax trong thực hành}
+    \begin{block}{Quy trình lặp tối đa hóa \(V\)}
         \begin{enumerate}
             \item Khởi tạo từ ma trận tải chuẩn hóa \(\tilde{L}\).
             \item Lần lượt chọn từng cặp trục \((F_r, F_s)\) trong \(\binom{m}{2}\) cặp, tìm góc xoay phẳng \(\phi\) tối đa hóa \(V\) trên cặp đó.
-            \item Lặp lại toàn bộ các cặp cho đến khi độ tăng \(\Delta V\) nhỏ hơn ngưỡng hội tụ \(\varepsilon\).
+            \item Lặp lại toàn bộ các cặp cho đến khi độ tăng \(\Delta V\) nhỏ hơn ngưỡng hội tụ \(\varepsilon\); sau đó hoàn nguyên \(\hat{l}_{ij}^* = \hat{h}_i \tilde{l}_{ij}^*\).
         \end{enumerate}
     \end{block}
 \end{frame}
+
 
 % --- SLIDE 11: SO SÁNH QUARTIMAX VÀ VARIMAX ---
 \begin{frame}{So sánh Quartimax và Varimax}
