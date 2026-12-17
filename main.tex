@@ -145,7 +145,21 @@
 {
 	\begin{frame}<beamer>
 		\frametitle{Nội dung}
-		\tableofcontents[currentsection, currentsubsection]
+		\tableofcontents[
+			currentsection, 
+			currentsubsection,
+			subsectionstyle = show/shaded/hide
+			]
+	\end{frame}
+}
+\AtBeginSubsection[] {
+	\begin{frame}<beamer>
+		\frametitle{Nội dung}
+		\tableofcontents[
+			currentsection,
+			currentsubsection,
+			subsectionstyle = show/shaded/hide
+		]
 	\end{frame}
 }
 
@@ -179,9 +193,6 @@
 
 \input{TV9.tex}
 
-%=====================================
-\input{section_9_3_maximum_likelihood.tex}
-%=====================================
 \appendix
 \input{tv8_appendix.tex}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
