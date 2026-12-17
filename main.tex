@@ -152,16 +152,6 @@
 			]
 	\end{frame}
 }
-\AtBeginSubsection[] {
-	\begin{frame}<beamer>
-		\frametitle{Nội dung}
-		\tableofcontents[
-			currentsection,
-			currentsubsection,
-			subsectionstyle = show/shaded/hide
-		]
-	\end{frame}
-}
 
 % Slide mục lục khi chuyển sang subsection mới.
 % Bỏ qua subsection đầu tiên của mỗi section vì slide mục lục của section vừa hiện ngay trước đó.
@@ -170,7 +160,10 @@
 	\ifnum\value{subsection}>1
 	\begin{frame}<beamer>
 		\frametitle{Nội dung}
-		\tableofcontents[currentsection, currentsubsection]
+		\tableofcontents[
+			currentsection,
+		 	currentsubsection,
+			subsectionstyle = show/hide/hide]
 	\end{frame}
 	\fi
 }
