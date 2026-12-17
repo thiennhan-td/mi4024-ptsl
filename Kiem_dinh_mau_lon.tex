@@ -1,5 +1,7 @@
 
 % Chèn sau phần ước lượng MLE và trước mục xoay nhân tố.
+% Ký hiệu thống nhất với MLE.tex: ma trận/vectơ in đậm, chuyển vị bằng dấu ',
+% ước lượng bằng \hat, chỉ số quan sát j = 1,...,n, chỉ số biến i = 1,...,p.
 \subsection{Kiểm định mẫu lớn cho số nhân tố chung}
 
 \begin{frame}{Kiểm định mẫu lớn cho số nhân tố chung}
@@ -8,59 +10,60 @@
 được cấu trúc hiệp phương sai của \(p\) biến quan sát hay không.
 \medskip
 
-Cho \(X_1,\ldots,X_n\) độc lập, cùng phân phối \(N_p(\mu,\Sigma)\).
-Với \(m<p\) cho trước, xét
-\begin{block}{Giả thuyết kiểm định \hfill (9-33)}
+Cho \(\mathbf{X}_1,\ldots,\mathbf{X}_n\) độc lập, cùng phân phối
+\(N_p(\boldsymbol{\mu},\boldsymbol{\Sigma})\). Với \(m<p\) cho trước, xét
+\begin{block}{Giả thuyết kiểm định}
 \begin{itemize}
-\item \(H_0\): \(\Sigma=LL^{\mathsf T}+\Psi\), với \(L\) có kích thước
-\(p\times m\) và \(\Psi\) chéo, chứa các phương sai riêng.
-\item \(H_1\): \(\Sigma\) xác định dương và nằm ngoài lớp mô hình trên.
+\item \(H_0\): \(\boldsymbol{\Sigma}=\mathbf{L}\mathbf{L}'+\boldsymbol{\Psi}\),
+với \(\mathbf{L}\) có kích thước \(p\times m\) và \(\boldsymbol{\Psi}\) chéo,
+chứa các phương sai đặc trưng.
+\item \(H_1\): \(\boldsymbol{\Sigma}\) là ma trận xác định dương bất kỳ.
 \end{itemize}
 \end{block}
-Ký hiệu \(S\) là ma trận hiệp phương sai mẫu dùng mẫu số \(n-1\).
-\[
- S_n=\frac1n\sum_{i=1}^n(x_i-\bar x)(x_i-\bar x)^{\mathsf T}
-     =\frac{n-1}{n}S.
-\]
+Ký hiệu \(\mathbf{S}\) là ma trận hiệp phương sai mẫu dùng mẫu số \(n-1\):
+\begin{equation}\label{eq:kd_Sn}
+ \mathbf{S}_n=\frac1n\sum_{j=1}^n(\mathbf{x}_j-\bar{\mathbf{x}})(\mathbf{x}_j-\bar{\mathbf{x}})'
+     =\frac{n-1}{n}\mathbf{S}.
+\end{equation}
 \end{frame}
 
 \begin{frame}{Hai giá trị cực đại của hàm hợp lý}
 \small
-Thay \(\hat\mu=\bar x\) và đặt \(C=(2\pi)^{-np/2}\).
+Thay \(\hat{\boldsymbol{\mu}}=\bar{\mathbf{x}}\) vào hàm hợp lý~\eqref{eq:mle_likelihood}
+và đặt \(C=(2\pi)^{-np/2}\):
 \[
- \mathcal L(\bar x,\Sigma)=C|\Sigma|^{-n/2}
- \exp\!\left[-\frac n2\operatorname{tr}(\Sigma^{-1}S_n)\right].
+ L(\bar{\mathbf{x}},\boldsymbol{\Sigma})=C\abs{\boldsymbol{\Sigma}}^{-n/2}
+ \exp\!\left[-\frac n2\operatorname{tr}\big(\boldsymbol{\Sigma}^{-1}\mathbf{S}_n\big)\right].
 \]
-\textbf{Mô hình tổng quát.} Với \(\hat\Sigma_1=S_n\),
-\[
- \mathcal L_1=C|S_n|^{-n/2}e^{-np/2}.
- \tag{9-34}
-\]
-\textbf{Mô hình \(m\) nhân tố.} Với
-\(\hat\Sigma_0=\hat L\hat L^{\mathsf T}+\hat\Psi\),
-\[
- \mathcal L_0=C|\hat\Sigma_0|^{-n/2}
- \exp\!\left[-\frac n2\operatorname{tr}(\hat\Sigma_0^{-1}S_n)\right].
- \tag{9-35}
-\]
+\textbf{Mô hình tổng quát} (\(H_1\)). Với \(\hat{\boldsymbol{\Sigma}}_1=\mathbf{S}_n\),
+\begin{equation}\label{eq:kd_L1}
+ L_1=C\abs{\mathbf{S}_n}^{-n/2}e^{-np/2}.
+\end{equation}
+\textbf{Mô hình \(m\) nhân tố} (\(H_0\)). Với
+\(\hat{\boldsymbol{\Sigma}}_0=\hat{\mathbf{L}}\hat{\mathbf{L}}'+\hat{\boldsymbol{\Psi}}\),
+\begin{equation}\label{eq:kd_L0}
+ L_0=C\abs{\hat{\boldsymbol{\Sigma}}_0}^{-n/2}
+ \exp\!\left[-\frac n2\operatorname{tr}\big(\hat{\boldsymbol{\Sigma}}_0^{-1}\mathbf{S}_n\big)\right].
+\end{equation}
 \end{frame}
 
 \begin{frame}{Xây dựng thống kê tỷ số hợp lý}
 \small
-Đặt \(\Lambda=\mathcal L_0/\mathcal L_1\) và
-\(t=\operatorname{tr}(\widehat\Sigma_0^{-1}S_n)\).
+Đặt \(\Lambda=L_0/L_1\) và
+\(t=\operatorname{tr}\big(\hat{\boldsymbol{\Sigma}}_0^{-1}\mathbf{S}_n\big)\). Từ
+\eqref{eq:kd_L1}--\eqref{eq:kd_L0}:
 \[
- \Lambda=\frac{|\widehat\Sigma_0|^{-n/2}e^{-nt/2}}
- {|S_n|^{-n/2}e^{-np/2}}.
+ \Lambda=\frac{\abs{\hat{\boldsymbol{\Sigma}}_0}^{-n/2}e^{-nt/2}}
+ {\abs{\mathbf{S}_n}^{-n/2}e^{-np/2}}.
 \]
-\begin{align*}
+\begin{align}
  -2\ln\Lambda
  &= -2\ln\left[
- \left(\frac{|\widehat\Sigma_0|}{|S_n|}\right)^{-n/2}
- e^{-n(t-p)/2}\right]\\
- &= n\ln\frac{|\widehat\Sigma_0|}{|S_n|}+n(t-p).
- \tag{9-36}
-\end{align*}
+ \left(\frac{\abs{\hat{\boldsymbol{\Sigma}}_0}}{\abs{\mathbf{S}_n}}\right)^{-n/2}
+ e^{-n(t-p)/2}\right]\notag\\
+ &= n\ln\frac{\abs{\hat{\boldsymbol{\Sigma}}_0}}{\abs{\mathbf{S}_n}}+n(t-p).
+ \label{eq:kd_LR}
+\end{align}
 Giá trị \(\Lambda\) càng nhỏ thì bằng chứng chống lại \(H_0\) càng mạnh.
 \end{frame}
 
@@ -70,33 +73,33 @@ Giá trị \(\Lambda\) càng nhỏ thì bằng chứng chống lại \(H_0\) cà
 \begin{tabular}{|l|c|}
 \hline
 \textbf{Thành phần} & \textbf{Số tham số}\\ \hline
-Ma trận đối xứng tổng quát & \(p(p+1)/2\)\\ \hline
-Tải và phương sai riêng & \(pm+p\)\\ \hline
-Bậc tự do quay cần trừ & \(m(m-1)/2\)\\ \hline
+Ma trận \(\boldsymbol{\Sigma}\) đối xứng tổng quát & \(p(p+1)/2\)\\ \hline
+Hệ số tải \(\mathbf{L}\) và phương sai đặc trưng \(\boldsymbol{\Psi}\) & \(pm+p\)\\ \hline
+Ràng buộc từ điều kiện duy nhất~\eqref{eq:mle_uniqueness} & \(m(m-1)/2\)\\ \hline
 \end{tabular}
 \end{center}
-\begin{align*}
- \nu&=\frac{p(p+1)}2-\left[pm+p-\frac{m(m-1)}2\right]\\
+\begin{align}
+ \nu&=\frac{p(p+1)}2-\left[pm+p-\frac{m(m-1)}2\right]\notag\\
  &=\frac{(p-m)^2-p-m}{2}.
- \tag{9-37}
-\end{align*}
-Phép xoay trực giao giữ nguyên \(LL^{\mathsf T}\), nên cần trừ
-\(m(m-1)/2\) bậc tự do quay. Hai mô hình cùng ước lượng \(\mu\).
+ \label{eq:kd_df}
+\end{align}
+Phép xoay trực giao giữ nguyên \(\mathbf{L}\mathbf{L}'\), nên cần trừ
+\(m(m-1)/2\) bậc tự do quay. Hai mô hình cùng ước lượng \(\boldsymbol{\mu}\).
 \end{frame}
 
 \begin{frame}{Rút gọn thống kê kiểm định}
 \small
-Theo Kết quả 9A.1, tại nghiệm hợp lý cực đại,
+Theo Kết quả 9A.1 (xem slide mở rộng cuối mục), tại nghiệm hợp lý cực đại,
 \[
- \operatorname{tr}(\widehat\Sigma_0^{-1}S_n)=p.
+ \operatorname{tr}\big(\hat{\boldsymbol{\Sigma}}_0^{-1}\mathbf{S}_n\big)=p.
 \]
-Thay vào (9-36):
-\begin{align*}
+Thay vào~\eqref{eq:kd_LR}:
+\begin{align}
  -2\ln\Lambda
- &= n\ln\frac{|\widehat\Sigma_0|}{|S_n|}+n(p-p)\\
- &= n\ln\frac{|\widehat L\widehat L^{\mathsf T}+\widehat\Psi|}{|S_n|}.
- \tag{9-38}
-\end{align*}
+ &= n\ln\frac{\abs{\hat{\boldsymbol{\Sigma}}_0}}{\abs{\mathbf{S}_n}}+n(p-p)\notag\\
+ &= n\ln\frac{\abs{\hat{\mathbf{L}}\hat{\mathbf{L}}'+\hat{\boldsymbol{\Psi}}}}{\abs{\mathbf{S}_n}}.
+ \label{eq:kd_LR2}
+\end{align}
 \begin{block}{Ý nghĩa}
 Kiểm định so sánh hai phương sai tổng quát. Khi tỷ số định thức
 bằng \(1\), thống kê kiểm định bằng \(0\).
@@ -105,13 +108,14 @@ bằng \(1\), thống kê kiểm định bằng \(0\).
 
 \begin{frame}{Hiệu chỉnh Bartlett và quy tắc quyết định}
 \small
+Bartlett thay hệ số \(n\) trong~\eqref{eq:kd_LR2} bằng
+\(n-1-(2p+4m+5)/6\) để xấp xỉ chi bình phương chính xác hơn:
+\begin{equation}\label{eq:kd_TB}
+ T_B=\left(n-1-\frac{2p+4m+5}{6}\right)
+ \ln\frac{\abs{\hat{\mathbf{L}}\hat{\mathbf{L}}'+\hat{\boldsymbol{\Psi}}}}{\abs{\mathbf{S}_n}}.
+\end{equation}
 Dưới \(H_0\), khi \(n\) và \(n-p\) đủ lớn, \(\nu>0\) và nghiệm
 thỏa các điều kiện chính quy, \(T_B\) xấp xỉ phân phối \(\chi^2_\nu\).
-\[
- T_B=\left(n-1-\frac{2p+4m+5}{6}\right)
- \ln\frac{|\widehat L\widehat L^{\mathsf T}+\widehat\Psi|}{|S_n|}.
- \tag{9-39}
-\]
 \begin{block}{Quy tắc bác bỏ giả thuyết}
 Bác bỏ \(H_0\) nếu \(T_B>\chi^2_{\nu,1-\alpha}\),
 với \(\chi^2_{\nu,1-\alpha}\) là phân vị mức \(1-\alpha\).
@@ -122,16 +126,16 @@ Tương đương, bác bỏ \(H_0\) khi \(p\text{-value}<\alpha\).
 \begin{frame}{Điều kiện áp dụng và giới hạn số nhân tố}
 \small
 Mẫu độc lập từ tổng thể chuẩn đa biến, \(n\) và \(n-p\) đủ lớn,
-\(S_n\) xác định dương và nghiệm thỏa điều kiện chính quy.
+\(\mathbf{S}_n\) xác định dương và nghiệm thỏa điều kiện chính quy.
 \begin{align*}
  \nu>0 &\iff (p-m)^2-p-m>0\\
        &\iff m^2-(2p+1)m+p^2-p>0.
 \end{align*}
-Với \(0\leq m<p\), lấy khoảng nằm bên trái nghiệm nhỏ:
-\[
+Nghiệm lớn của tam thức lớn hơn \(p\), nên với \(0\leq m<p\) phải lấy
+khoảng nằm bên trái nghiệm nhỏ:
+\begin{equation}\label{eq:kd_mbound}
  \boxed{m<\frac{2p+1-\sqrt{8p+1}}2}.
- \tag{9-40}
-\]
+\end{equation}
 \textbf{Ví dụ.} Với \(p=5\), giới hạn là
 \((11-\sqrt{41})/2\simeq2.30\).
 Vậy \(m=2\) là số nhân tố lớn nhất còn cho bậc tự do dương.
@@ -140,38 +144,91 @@ Vậy \(m=2\) là số nhân tố lớn nhất còn cho bậc tự do dương.
 \begin{frame}{Nhận xét khi chọn số nhân tố}
 \small
 \begin{itemize}
- \item \textbf{Cỡ mẫu.} Với cùng một tỷ số định thức lớn hơn \(1\),
- \(T_B\) tăng theo \(n\) khi \(p,m\) cố định. Mẫu lớn có thể phát hiện cả sai lệch nhỏ.
+ \item \textbf{Cỡ mẫu.} Khi \(n\) lớn và \(m\) nhỏ so với \(p\), \(H_0\)
+ thường bị bác bỏ, dẫn đến giữ lại nhiều nhân tố chung hơn.
+ \item \textbf{Ý nghĩa thực tế.} \(\hat{\boldsymbol{\Sigma}}_0=\hat{\mathbf{L}}\hat{\mathbf{L}}'+\hat{\boldsymbol{\Psi}}\)
+ có thể đã đủ gần \(\mathbf{S}_n\); thêm nhân tố ``có ý nghĩa thống kê''
+ chưa chắc cho thêm hiểu biết.
  \item \textbf{Phần dư.} Xét các phần tử ngoài đường chéo của
- \(S_n-\widehat\Sigma_0\) để tìm các cặp biến còn sai lệch lớn.
+ \(\mathbf{S}_n-\hat{\boldsymbol{\Sigma}}_0\) để tìm các cặp biến còn sai lệch lớn.
  \item \textbf{Khả năng diễn giải.} Khi tăng \(m\), xem nhân tố mới
  có giúp giải thích thêm mối liên hệ giữa các biến hay không.
 \end{itemize}
 \begin{block}{Khi chưa bác bỏ giả thuyết}
 Dữ liệu tương thích với mô hình ở mức ý nghĩa đã chọn.
-Số nhân tố tối ưu vẫn cần được đánh giá theo mục tiêu phân tích.
+Số nhân tố cuối cùng vẫn cần được chọn bằng phán đoán theo mục tiêu phân tích.
 \end{block}
 \end{frame}
 
 \begin{frame}{Ví dụ 9.7 -- Kiểm định hai nhân tố chung}
 \small
-Dữ liệu cổ phiếu gồm \(n=103\) quan sát trên \(p=5\) biến.
+Dữ liệu cổ phiếu ở ví dụ phần MLE gồm \(n=103\) quan sát trên \(p=5\) biến.
 Kiểm định mô hình \(m=2\) nhân tố ở mức \(\alpha=0.05\).
+\medskip
+
+Gọi \(\hat{\mathbf{V}}^{-1/2}\) là ma trận đường chéo sao cho
+\(\hat{\mathbf{V}}^{-1/2}\mathbf{S}_n\hat{\mathbf{V}}^{-1/2}=\mathbf{R}\).
+Theo~\eqref{eq:mle_rho_hat},
 \[
- A=\operatorname{diag}\big((S_n)_{11}^{-1/2},\ldots,(S_n)_{pp}^{-1/2}\big),
- \quad R=AS_nA.
+ \hat{\boldsymbol{\rho}}=\hat{\mathbf{V}}^{-1/2}\hat{\boldsymbol{\Sigma}}_0\hat{\mathbf{V}}^{-1/2}
+ =\hat{\mathbf{L}}_{\mathbf{z}}\hat{\mathbf{L}}_{\mathbf{z}}'+\hat{\boldsymbol{\Psi}}_{\mathbf{z}}.
 \]
-Đặt \(\widehat L_z=A\widehat L\), \(\widehat\Psi_z=A\widehat\Psi A\).
-\begin{align*}
- \widehat R&=A\widehat\Sigma_0 A
- =\widehat L_z\widehat L_z^{\mathsf T}+\widehat\Psi_z,\\
- \frac{|\widehat R|}{|R|}
- &=\frac{|A|^2|\widehat\Sigma_0|}{|A|^2|S_n|}
- =\frac{|\widehat\Sigma_0|}{|S_n|}.
- \tag{9-41}
-\end{align*}
-Theo các định thức sách báo cáo,
-\(\displaystyle\frac{|\widehat R|}{|R|}=\frac{0.17898}{0.17519}\simeq1.0216\).
+Theo tính chất định thức,
+\begin{equation}\label{eq:kd_detratio}
+ \frac{\abs{\hat{\boldsymbol{\rho}}}}{\abs{\mathbf{R}}}
+ =\frac{\abs{\hat{\mathbf{V}}^{-1/2}}^2\abs{\hat{\boldsymbol{\Sigma}}_0}}
+       {\abs{\hat{\mathbf{V}}^{-1/2}}^2\abs{\mathbf{S}_n}}
+ =\frac{\abs{\hat{\boldsymbol{\Sigma}}_0}}{\abs{\mathbf{S}_n}}.
+\end{equation}
+Vậy có thể tính tỷ số định thức ngay trên thang tương quan.
+\end{frame}
+
+\begin{frame}{Ví dụ 9.7 -- Hai ma trận tương quan}
+\small
+\textbf{Ma trận mẫu} \(\mathbf{R}\), tính từ dữ liệu của năm cổ phiếu.
+\[
+\mathbf{R}=\begin{bmatrix}
+1.000 & 0.632 & 0.510 & 0.115 & 0.154\\
+0.632 & 1.000 & 0.574 & 0.322 & 0.213\\
+0.510 & 0.574 & 1.000 & 0.182 & 0.146\\
+0.115 & 0.322 & 0.182 & 1.000 & 0.683\\
+0.154 & 0.213 & 0.146 & 0.683 & 1.000
+\end{bmatrix}.
+\]
+\textbf{Ma trận tái tạo} \(\hat{\boldsymbol{\rho}}\), ước lượng dưới \(H_0\).
+\[
+\hat{\boldsymbol{\rho}}=\begin{bmatrix}
+1.000 & 0.632 & 0.513 & 0.115 & 0.103\\
+0.632 & 1.000 & 0.572 & 0.322 & 0.246\\
+0.513 & 0.572 & 1.000 & 0.182 & 0.146\\
+0.115 & 0.322 & 0.182 & 1.000 & 0.683\\
+0.103 & 0.246 & 0.146 & 0.683 & 1.000
+\end{bmatrix}.
+\]
+{\footnotesize Nguồn: Johnson \& Wichern, tr. 503. Các phần tử đã làm tròn,
+nên \(\mathbf{R}\) ở đây lệch chữ số thứ ba so với \(\mathbf{R}\) ở ví dụ phần MLE
+(\(0.510/0.511\), \(0.182/0.183\), \(0.154/0.155\)).}
+\end{frame}
+
+\begin{frame}{Ví dụ 9.7 -- Từ định thức đến thống kê Bartlett}
+\small
+Theo trang 503, hai định thức dùng trong kiểm định là
+\[
+ \abs{\mathbf{R}}=0.17519,\qquad \abs{\hat{\boldsymbol{\rho}}}=0.17898.
+\]
+Đặt định thức của mô hình ở tử số. Theo~\eqref{eq:kd_detratio},
+\[
+ \frac{\abs{\hat{\boldsymbol{\Sigma}}_0}}{\abs{\mathbf{S}_n}}
+ =\frac{\abs{\hat{\boldsymbol{\rho}}}}{\abs{\mathbf{R}}}
+ =\frac{0.17898}{0.17519}\simeq 1.0216.
+\]
+Lấy logarit tự nhiên của tỷ số, rồi nhân với hệ số Bartlett trong~\eqref{eq:kd_TB}:
+\[
+ T_B=\underbrace{\left(n-1-\frac{2p+4m+5}{6}\right)}
+              _{\text{hệ số hiệu chỉnh}}\ln(1.0216).
+\]
+{\footnotesize Dùng các định thức sách báo cáo để tái hiện ví dụ.
+Tính lại từ các phần tử đã làm tròn có thể cho kết quả hơi khác.}
 \end{frame}
 
 \begin{frame}{Ví dụ 9.7 -- Tính toán và kết luận}
@@ -187,32 +244,32 @@ Theo các định thức sách báo cáo,
 
 Chưa đủ bằng chứng bác bỏ mô hình hai nhân tố ở mức \(5\%\).
 \end{block}
-{\footnotesize Phương sai riêng của Shell sát 0 ở Ví dụ 9.5.
+{\footnotesize Phương sai đặc trưng của Royal Dutch Shell bằng \(0.00\) ở ví dụ phần MLE.
 Cần thận trọng với xấp xỉ chi bình phương khi nghiệm ở biên.}
 \end{frame}
 
 \begin{frame}{Mở rộng -- Vì sao số hạng chứa vết triệt tiêu?}
 \small
-Đặt \(t=\operatorname{tr}(\widehat\Sigma_0^{-1}S_n)\).
-Với \(c>0\), ma trận \(c\widehat\Sigma_0\) vẫn có cấu trúc nhân tố:
+Đặt \(t=\operatorname{tr}\big(\hat{\boldsymbol{\Sigma}}_0^{-1}\mathbf{S}_n\big)\).
+Với \(c>0\), ma trận \(c\hat{\boldsymbol{\Sigma}}_0\) vẫn có cấu trúc nhân tố
+và vẫn thỏa điều kiện duy nhất~\eqref{eq:mle_uniqueness}:
 \[
- c\widehat\Sigma_0=(\sqrt c\,\widehat L)(\sqrt c\,\widehat L)^{\mathsf T}
-                    +c\widehat\Psi .
+ c\hat{\boldsymbol{\Sigma}}_0=(\sqrt c\,\hat{\mathbf{L}})(\sqrt c\,\hat{\mathbf{L}})'
+                    +c\hat{\boldsymbol{\Psi}} .
 \]
-Từ (9-35), đặt \(h(c)=-\frac{2}{n}\ln\mathcal L(\bar x,c\widehat\Sigma_0)\).
-Vì \(|c\widehat\Sigma_0|=c^p|\widehat\Sigma_0|\), ta có
+Từ~\eqref{eq:kd_L0}, đặt \(h(c)=-\frac{2}{n}\ln L(\bar{\mathbf{x}},c\hat{\boldsymbol{\Sigma}}_0)\).
+Vì \(\abs{c\hat{\boldsymbol{\Sigma}}_0}=c^p\abs{\hat{\boldsymbol{\Sigma}}_0}\), ta có
 \begin{align*}
  h(c)&=C_0+p\ln c+t/c,\\
  h'(c)&=p/c-t/c^2,\\
  h'(1)&=0\quad\Longrightarrow\quad
- t=\operatorname{tr}(\widehat\Sigma_0^{-1}S_n)=p.
+ t=\operatorname{tr}\big(\hat{\boldsymbol{\Sigma}}_0^{-1}\mathbf{S}_n\big)=p.
 \end{align*}
-Hàm \(h\) đạt cực tiểu tại \(c=1\) vì \(\widehat\Sigma_0\) là nghiệm tối ưu.
+Hàm \(h\) đạt cực tiểu tại \(c=1\) vì \(\hat{\boldsymbol{\Sigma}}_0\) là nghiệm tối ưu.
 
 \medskip
-{\scriptsize Johnson \& Wichern, Chương 9, tr. 501--504 và Kết quả 9A.1.
+{\scriptsize Johnson \& Wichern, Chương 9, tr. 501--504 và Kết quả 9A.1;
+các công thức \eqref{eq:kd_LR}, \eqref{eq:kd_df}, \eqref{eq:kd_LR2}, \eqref{eq:kd_TB},
+\eqref{eq:kd_mbound}, \eqref{eq:kd_detratio} tương ứng (9-36)--(9-41) trong sách.
 Phép chứng minh theo \(c\) là phần bổ sung.}
 \end{frame}
-
-\ifdefined\MLEStandalone
-  \expandafter\MLEEnd\fi

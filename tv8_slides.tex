@@ -1,0 +1,250 @@
+% =====================================================================
+% Mục 6 -- Dữ liệu, tiền xử lý và phát hiện ngoại lai Mahalanobis (phần chính, 11 slide)
+% Cách ghép vào main.tex của nhóm:
+%   \section{Dữ liệu thực tế}
+%   \input{tv8_slides.tex}
+%   ... (các mục sau) ...
+%   % cuối bài, sau phần kết luận chung:
+%   \appendix
+%   \input{tv8_appendix.tex}      % 9 slide phụ lục 6A--6H (dùng khi trả lời câu hỏi)
+% Cần các ảnh D2_chisq_QQplot.png, D2_timeseries.png, sensitivity_heatmap.png,
+% D2_histogram.png cùng thư mục; preamble cần booktabs, tikz và \usetikzlibrary{positioning}.
+% =====================================================================
+\providecolor{nhomblue}{rgb}{0.2,0.2,0.7} % màu sơ đồ quy trình; không đổi nếu main.tex đã có màu này
+
+\subsection{Mô tả dữ liệu}
+
+\begin{frame}{6.1. Dữ liệu: 12 cổ phiếu, 4 ngành}
+    \begin{block}{Nguồn và biến}
+        \begin{itemize}
+            \item Nguồn: Kaggle \emph{Vietnam Stock Market OHLC Price Data} (giá đóng cửa ngày).
+            \item \(p = 12\) mã, chọn theo 4 ngành để xem EFA có tách ra được các nhóm ngành hay không:
+        \end{itemize}
+        \centering\scriptsize
+        \begin{tabular}{|l|l|}
+            \hline
+            Ngân hàng & VCB, BID, CTG \\ \hline
+            Thép & HPG, HSG, NKG \\ \hline
+            Bất động sản & VIC, VHM, KDH \\ \hline
+            Công nghệ -- tiêu dùng & FPT, MWG, VNM \\ \hline
+            
+        \end{tabular}
+    \end{block}
+    \begin{block}{Biến phân tích: lợi suất giản đơn theo ngày}
+        \[
+            r_{t} = \frac{P_t - P_{t-1}}{P_{t-1}}
+        \]
+        Giá có xu thế nên tương quan giữa các mức giá phần lớn là tương quan giả. J\&W cũng phân tích nhân tố trên lợi suất cổ phiếu (Ví dụ 9.4, tr.~493--494).
+    \end{block}
+\end{frame}
+
+
+\subsection{Tiền xử lý}
+
+\begin{frame}{6.2. Quy trình tiền xử lý và số quan sát}
+    \centering
+    \begin{tikzpicture}[
+        node distance=3.2mm,
+        st/.style={draw=nhomblue, fill=blue!6, rounded corners=2pt, align=center,
+                   font=\scriptsize, text width=0.62\textwidth, inner sep=3pt},
+        nb/.style={font=\scriptsize\bfseries, text=nhomblue, anchor=west},
+        ar/.style={-latex, thick, draw=nhomblue}]
+        \node[st] (a) {12 tệp OHLC theo mã (1283 -- 4347 phiên/mã)};
+        \node[st, below=of a] (b) {Đồng bộ khung chung 21/05/2018 -- 30/06/2023 (VHM niêm yết muộn nhất)};
+        \node[st, below=of b] (c) {Tính lợi suất \(r_t = (P_t - P_{t-1})/P_{t-1}\)};
+        \node[st, below=of c] (d) {Kiểm tra biên độ \(\pm 7\%\): bỏ phiên lỗi HSG 14/09/2022};
+        \node[st, below=of d] (e) {Chuẩn hóa \(Z\); \(D^2\) Mahalanobis; độ nhạy (không bỏ thêm phiên nào)};
+        \node[st, below=of e, fill=blue!15] (f) {\texttt{data\_clean.csv}: \(1279 \times 12\) \(\to\) tính \(R\), KMO, EFA};
+        \foreach \u/\v in {a/b, b/c, c/d, d/e, e/f} \draw[ar] (\u) -- (\v);
+        \node[nb] at ([xshift=2mm]b.east) {1281 phiên giá};
+        \node[nb] at ([xshift=2mm]c.east) {1280 phiên};
+        \node[nb] at ([xshift=2mm]d.east) {1279 phiên};
+        \node[nb] at ([xshift=2mm]e.east) {1279 phiên};
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{6.2. Lỗi dữ liệu HSG 14/09/2022}
+    \begin{block}{Quy tắc kiểm tra: biên độ giá HOSE \(\pm 7\%\)}
+        Với giá đã điều chỉnh, mọi lợi suất ngày phải nằm trong \([-7\%,\, 7\%]\) (sai số làm tròn bước giá cho phép tới khoảng \(\pm 7{,}02\%\)).
+    \end{block}
+    \begin{block}{Phát hiện}
+        \centering
+        HSG ngày 14/09/2022: \(r_t = -13{,}81\%\) \quad (gần gấp đôi biên độ sàn)
+        \begin{itemize}
+            \item Mức giảm này vượt biên độ sàn nên không thể có trong giao dịch thực \(\Rightarrow\) lỗi điều chỉnh giá.
+            \item Kiểm tra lại: 14/09/2022 là ngày không hưởng quyền cổ tức 20\% bằng cổ phiếu của HSG (giá tham chiếu chia 1,2). Nguồn thứ hai trong bộ dữ liệu cho \(+3{,}43\%\); \(1{,}0343 / 0{,}8619 = 1{,}200\).
+            \item Bỏ phiên này ở cả 12 mã (listwise) để \(S\) được tính trên cùng một tập ngày.
+        \end{itemize}
+    \end{block}
+    \begin{alertblock}{Kết quả sau làm sạch}
+        \centering
+        \(n = 1279\) phiên \(\times\) \(p = 12\) biến lợi suất \quad (22/05/2018 -- 30/06/2023)
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{6.2. Thống kê mô tả lợi suất (\%)}
+    \centering
+    \tiny
+    \begin{tabular}{|l|r|r|r|r|r|r|r|}
+        \hline
+        Mã & TB & Độ lệch chuẩn & Min & Max & Bất đối xứng & Độ nhọn dư & \(p\)-value JB \\ \hline
+                VCB & 0,085 & 1,80 & \(-6{,}99\) & 6,90 & \(-0{,}10\) & 2,04 & 0,000 \\ \hline
+        BID & 0,076 & 2,35 & \(-6{,}99\) & 7,00 & \(-0{,}17\) & 1,46 & 0,000 \\ \hline
+        CTG & 0,053 & 2,32 & \(-6{,}99\) & 6,99 & \(-0{,}09\) & 1,56 & 0,000 \\ \hline
+        HPG & 0,079 & 2,31 & \(-7{,}00\) & 6,94 & 0,03 & 1,30 & 0,000 \\ \hline
+        HSG & 0,109 & 3,19 & \(-7{,}01\) & 7,01 & 0,06 & 0,18 & \textbf{0,305} \\ \hline
+        NKG & 0,090 & 3,10 & \(-7{,}01\) & 7,01 & 0,00 & 0,31 & \textbf{0,091} \\ \hline
+        VIC & \(-0{,}022\) & 1,82 & \(-7{,}00\) & 6,99 & 0,23 & \textbf{4,30} & 0,000 \\ \hline
+        VHM & 0,009 & 2,02 & \(-7{,}00\) & 7,00 & 0,16 & 2,82 & 0,000 \\ \hline
+        KDH & 0,057 & 2,04 & \(-7{,}00\) & 6,99 & \(-0{,}01\) & 2,83 & 0,000 \\ \hline
+        FPT & 0,110 & 1,73 & \(-6{,}99\) & 7,00 & \(-0{,}11\) & 3,29 & 0,000 \\ \hline
+        MWG & 0,063 & 2,19 & \(-7{,}00\) & 7,00 & \(-0{,}28\) & 2,29 & 0,000 \\ \hline
+        VNM & \(-0{,}008\) & 1,57 & \(-7{,}00\) & 6,97 & 0,24 & 3,55 & 0,000 \\ \hline
+        
+    \end{tabular}
+    \footnotesize
+    \begin{block}{Nhận xét}
+        \begin{itemize}
+            \item Trung bình và hệ số bất đối xứng gần 0, nhưng đuôi dày (độ nhọn dư \(> 0\)): Jarque--Bera bác bỏ chuẩn ở 10/12 mã (mức 5\%).
+            \item Độ lệch chuẩn khác nhau (HSG, NKG \(\approx 3{,}1\)--\(3{,}2\%\), VNM \(1{,}6\%\)) \(\Rightarrow\) phân tích trên \(R\).
+            \item Min/Max nằm trong \(\pm 7\%\) (sai số làm tròn bước giá \(\le 0{,}02\%\)) \(\Rightarrow\) lỗi HSG đã được loại.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{6.2. Chuẩn hóa biến}
+    \begin{block}{Biến chuẩn hóa (J\&W mục 9.3, tr.~489)}
+        \[
+            z_{jk} = \frac{x_{jk} - \bar{x}_k}{\sqrt{s_{kk}}}, \qquad
+            \mathbf{z}_j = \mathbf{V}^{-1/2}(\mathbf{x}_j - \bar{\mathbf{x}}),
+            \qquad \operatorname{Cov}(\mathbf{Z}) = \mathbf{R}.
+        \]
+    \end{block}
+    \begin{block}{Lý do}
+        \begin{itemize}
+            \item Cùng đơn vị \%, nhưng độ lệch chuẩn của HSG, NKG gấp đôi VNM (phương sai gấp 4): nếu dùng \(S\), hệ số tải sẽ bị hai mã này kéo theo chỉ vì phương sai lớn.
+            \item J\&W (tr.~489): chuẩn hóa để tránh biến có phương sai lớn ``chi phối quá mức'' việc xác định hệ số tải; và quy tắc Kaiser ``giữ \(\lambda > 1\)'' được phát biểu cho \(R\) (tr.~491).
+        \end{itemize}
+    \end{block}
+    \begin{alertblock}{Dữ liệu đầu vào cho phân tích nhân tố}
+        \texttt{data\_clean.csv}: 1279 phiên \(\times\) 12 cột \(Z\) (trung bình \(\approx 0\), độ lệch chuẩn \(= 1\), \(\operatorname{corr}(Z) = R\)) dùng để tính \(R\), KMO, Bartlett và trích nhân tố (EFA).
+    \end{alertblock}
+\end{frame}
+
+
+\subsection{Phát hiện ngoại lai Mahalanobis}
+
+\begin{frame}{6.3. Khoảng cách Mahalanobis \(D^2\)}
+    \begin{block}{Định nghĩa}
+        \[
+            D_j^2 = (\mathbf{x}_j - \bar{\mathbf{x}})^{\top}\, \mathbf{S}^{-1}\, (\mathbf{x}_j - \bar{\mathbf{x}}), \qquad j = 1, \dots, n.
+        \]
+        Đo phiên \(j\) cách tâm dữ liệu bao xa, có tính đến tương quan giữa các mã.
+    \end{block}
+    \begin{block}{Ngưỡng phát hiện}
+        Nếu \(\mathbf{X} \sim N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\) thì \(D_j^2 \approx \chi^2_p\). Với \(p = 12\):
+        \[
+            \chi^2_{12}(0{,}99) = 26{,}22, \qquad \chi^2_{12}(0{,}999) = 32{,}91.
+        \]
+        J\&W mục 4.6, (4-32) và biểu đồ \(\chi^2\) (tr.~184); mục 4.7, bước 4 (tr.~189); Ch.~9 Bước 1a, tr.~520.
+    \end{block}
+    \begin{block}{Kiểm tra tính toán}
+        \(\max_j |D_j^2(r) - D_j^2(Z)| = 1{,}1\times 10^{-13}\) (bất biến affine); \(\overline{D^2} = 11{,}9906 = p(n-1)/n\).
+    \end{block}
+\end{frame}
+
+\begin{frame}{6.3. Biểu đồ \(\chi^2\) Q--Q}
+    \begin{columns}[c]
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{D2_chisq_QQplot.png}
+        \end{column}
+        \begin{column}{0.52\textwidth}
+            \tiny
+            \begin{tabular}{|l|c|c|}
+                \hline
+                & \(\alpha = 0{,}01\) & \(\alpha = 0{,}001\) \\ \hline
+                                Ngưỡng \(\chi^2_{12}\) & 26,22 & 32,91 \\ \hline
+                Số phiên vượt & \textbf{105} (8,2\%) & \textbf{51} (4,0\%) \\ \hline
+                Kỳ vọng nếu chuẩn & 12,8 & 1,3 \\ \hline
+                
+            \end{tabular}
+            \footnotesize
+            \begin{block}{Đọc biểu đồ}
+                \begin{itemize}
+                    \item Không bám đường \(45^\circ\): đoạn đầu nằm dưới (nhiều phiên gần tâm hơn \(\chi^2\)), cắt đường ở khoảng 14 rồi phần đuôi tăng vọt; số phiên vượt gấp 8--40 lần kỳ vọng.
+                    \item Mardia \(b_{2,p} = 240{,}6\) so với \(p(p+2) = 168\).
+                    \item \(\Rightarrow\) \textbf{đuôi dày đa biến}, thường gặp ở lợi suất cổ phiếu.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{6.3. \(D^2\) theo thời gian}
+    \centering
+    \includegraphics[width=0.92\textwidth]{D2_timeseries.png}
+    \begin{block}{Nhận xét}
+        Các phiên vượt ngưỡng tập trung vào những giai đoạn cả thị trường biến động mạnh: \textbf{tháng 3--4/2020} (COVID-19), \textbf{cuối 1 -- đầu 2/2021} (VN-Index giảm sâu rồi hồi phục), \textbf{tháng 11/2022} (khủng hoảng trái phiếu doanh nghiệp, thanh khoản).
+    \end{block}
+\end{frame}
+
+
+\subsection{Phân tích độ nhạy}
+
+\begin{frame}{6.4. Độ nhạy: 6 kịch bản}
+    \centering
+    \tiny
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{|l|r|r|r|r|r|c|}
+        \hline
+        Kịch bản & \(n\) & \(\|\Delta R\|_F / \|R - I\|_F\) & \(\lambda_1\) & \(\lambda_2\) & \(\lambda_3\) & \(m\) (\(\lambda > 1\)) \\ \hline
+                S0: Giữ toàn bộ (gốc) & 1279 & 0 & 5,60 & 1,31 & \textbf{0,975} & \textbf{2} \\ \hline
+        Loại \(D^2 > \chi^2(0{,}99)\) [105] & 1174 & 11,9\% & 5,10 & 1,41 & 1,040 & \textbf{3} \\ \hline
+        Loại \(D^2 > \chi^2(0{,}999)\) [51] & 1228 & 2,9\% & 5,58 & 1,32 & 0,981 & 2 \\ \hline
+        Winsorize đơn biến 1\%--99\% & 1279 & 1,5\% & 5,56 & 1,31 & 0,981 & 2 \\ \hline
+        Winsorize đa biến (\(\chi^2(0{,}99)\)) & 1279 & 1,4\% & 5,57 & 1,32 & 0,978 & 2 \\ \hline
+        Tương quan vững MCD (\(h = 75\%\)) & 1279 & 31,0\% & 4,19 & 1,56 & 1,097 & 3 \\ \hline
+        
+    \end{tabular}
+    \footnotesize
+    \begin{block}{Nhận xét}
+        \begin{itemize}
+            \item Các xử lý nhẹ (\(\alpha = 0{,}001\), winsorize) đổi \(R\) dưới 3\% và vẫn cho \(m = 2\).
+            \item Loại mạnh (105 phiên) hoặc dùng MCD làm \(\lambda_3\) vượt 1 nên Kaiser cho \(m = 3\), do ở gốc \(\lambda_3 = 0{,}975\) đã sát ngưỡng 1.
+            \item Theo phân tích song song (ngưỡng 95\% cho \(\lambda_3 \approx 1{,}11\)--\(1{,}12\)), cả ba giá trị 0,975; 1,040 và 1,097 đều dưới ngưỡng nên vẫn \(m = 2\).
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{6.4. Quyết định xử lý ngoại lai}
+    \begin{alertblock}{Quyết định: GIỮ toàn bộ 1279 phiên}
+        Chỉ loại 1 phiên có lỗi dữ liệu thật (HSG 14/09/2022). Không loại phiên nào chỉ vì \(D^2\) lớn.
+    \end{alertblock}
+    \begin{block}{Lý do}
+        \begin{enumerate}
+            \item Ngoại lai là các cú sốc thị trường có thật (COVID, đầu 2021, 11/2022). J\&W (mục 4.7, tr.~187) cũng lưu ý ngoại lai chưa chắc là số sai và có thể giúp hiểu rõ hơn dữ liệu.
+            \item J\&W (mục 9.6, Bước 1a và Ví dụ 9.14, tr.~520--522) khuyên kiểm tra ngoại lai và so sánh lời giải khi có và không có chúng, không bắt buộc phải loại. Bảng độ nhạy ở trên là phần so sánh này.
+            \item Phương pháp thành phần chính (ước lượng \(\mathbf{L}\) từ \(R\)) không cần giả thiết chuẩn; MLE và kiểm định số nhân tố thì cần (tr.~495). Tuy vậy \(R\) mẫu vẫn nhạy với ngoại lai, nên mới cần bảng độ nhạy.
+            \item Kết quả ổn định: xử lý vừa phải vẫn cho \(m = 2\); chia đôi mẫu theo thời gian (J\&W Bước 5, tr.~520): nửa đầu (đến 02/12/2020) \(\lambda = 5{,}54;\ 1{,}17;\ 0{,}95\), nửa sau \(5{,}70;\ 1{,}48;\ 0{,}95\) \(\Rightarrow\) đều \(m = 2\).
+        \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}{6.4. Kết luận}
+    \begin{block}{Tóm tắt phần dữ liệu}
+        \begin{itemize}
+            \item Dữ liệu: 12 mã, 4 ngành, khung 22/05/2018 -- 30/06/2023, \(n = 1279\), \(p = 12\), không có giá khuyết.
+            \item Làm sạch: bỏ 1 phiên lỗi dữ liệu (HSG \(-13{,}8\%\)), giữ phiên \(r_t = 0\), chuẩn hóa thành \(Z\).
+            \item Lợi suất không chuẩn đa biến (đuôi dày): 105 phiên vượt \(\chi^2_{12}(0{,}99)\) so với 12,8 kỳ vọng.
+            \item Ngoại lai là các phiên thị trường biến động mạnh có thật nên giữ lại; với các xử lý vừa phải, kết quả vẫn là \(m = 2\).
+        \end{itemize}
+    \end{block}
+    \begin{alertblock}{Lưu ý cho các bước sau}
+        \begin{itemize}
+            \item Ma trận \(R\), KMO, Bartlett và EFA đều tính trên \texttt{data\_clean.csv} (1279 phiên).
+            \item \(\lambda_3 = 0{,}975\) sát ngưỡng Kaiser nhưng dưới ngưỡng phân tích song song (\(\approx 1{,}11\)) \(\Rightarrow\) \(m = 2\); nên đối chiếu thêm scree plot khi chốt số nhân tố.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+

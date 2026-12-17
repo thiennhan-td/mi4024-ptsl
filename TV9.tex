@@ -1,0 +1,224 @@
+\begingroup
+% Hình vẽ trực tiếp trong LaTeX. Mỗi dòng chứa các hệ số dưới đường chéo,
+% theo thứ tự VCB, BID, CTG, HPG, HSG, NKG, VIC, VHM, KDH, FPT, MWG, VNM.
+\definecolor{tuongquan}{RGB}{176,22,38}
+\providecommand{\hangtuongquan}[3]{%
+  \node[anchor=east,font=\scriptsize] at (.51,-#1) {#2};
+  \foreach \rval [count=\cot] in {#3}{%
+    \pgfmathtruncatemacro{\sacdo}{round(115*\rval)}
+    \fill[tuongquan!\sacdo!white]
+      (\cot-.49,-#1-.485) rectangle (\cot+.49,-#1+.485);
+    \ifdim\rval pt>.575pt\def\mauso{white}\else\def\mauso{black}\fi
+    \node[text=\mauso,font=\fontsize{7}{8}\selectfont,inner sep=0pt]
+      at (\cot,-#1) {\pgfmathprintnumber[fixed,precision=2,fixed zerofill,use comma]{\rval}};
+  }%
+}
+\providecommand{\matrantuongquan}{%
+  \begin{tikzpicture}[x=.66cm,y=.46cm]
+    \foreach \ma [count=\vitri] in {VCB,BID,CTG,HPG,HSG,NKG,VIC,VHM,KDH,FPT,MWG}{
+      \node[font=\fontsize{6.7}{7.5}\selectfont,inner sep=0pt] at (\vitri,0) {\ma};}
+    \hangtuongquan{1}{BID}{0.56}
+    \hangtuongquan{2}{CTG}{0.56,0.72}
+    \hangtuongquan{3}{HPG}{0.43,0.50,0.53}
+    \hangtuongquan{4}{HSG}{0.30,0.43,0.46,0.67}
+    \hangtuongquan{5}{NKG}{0.25,0.39,0.42,0.64,0.78}
+    \hangtuongquan{6}{VIC}{0.34,0.28,0.33,0.31,0.22,0.21}
+    \hangtuongquan{7}{VHM}{0.38,0.37,0.37,0.38,0.28,0.26,0.53}
+    \hangtuongquan{8}{KDH}{0.36,0.40,0.41,0.45,0.38,0.36,0.32,0.40}
+    \hangtuongquan{9}{FPT}{0.44,0.53,0.57,0.50,0.44,0.41,0.30,0.39,0.43}
+    \hangtuongquan{10}{MWG}{0.43,0.51,0.52,0.50,0.40,0.39,0.30,0.40,0.46,0.63}
+    \hangtuongquan{11}{VNM}{0.39,0.39,0.34,0.31,0.28,0.26,0.31,0.36,0.30,0.40,0.34}
+  \end{tikzpicture}%
+}
+
+% Các khối Python được chạy theo thứ tự với data_clean.csv.
+\definecolor{pygreen}{RGB}{0,106,57}
+\definecolor{pyblue}{RGB}{33,94,158}
+\lstset{
+  language=Python,
+  basicstyle=\fontsize{7.5}{9.0}\selectfont\ttfamily,
+  keywordstyle=\color{pygreen}\bfseries,
+  stringstyle=\color{pyblue},
+  commentstyle=\color{pygreen},
+  numbers=left,numberstyle=\tiny\color{black!50},numbersep=5pt,
+  frame=tb,rulecolor=\color{black!65},framerule=.35pt,
+  backgroundcolor=\color{black!5},framesep=3pt,
+  xleftmargin=14pt,xrightmargin=4pt,framexleftmargin=11pt,
+  aboveskip=6pt,belowskip=5pt,showstringspaces=false,
+  keepspaces=true,columns=fullflexible
+}
+\providecommand{\muccon}[1]{\par\smallskip{\usebeamercolor[fg]{structure}\bfseries #1}\par\smallskip}
+
+\subsection{Ma trận tương quan Pearson}
+
+\begin{frame}[fragile]{Kiểm tra điều kiện phân tích nhân tố}
+\footnotesize
+Dữ liệu gồm \textbf{1.279 phiên} từ 22/05/2018 đến 30/06/2023 của
+\textbf{12 biến cổ phiếu đã chuẩn hóa}, không có ô thiếu.
+Giải nén data\_clean.zip để lấy tệp CSV. Cột \textbf{Date} không tham gia mô hình.
+
+\medskip
+\muccon{Ma trận tương quan}
+Ta phân tích trên \textbf{ma trận tương quan R} cỡ $12\times12$, với hệ số Pearson sau đây.
+\[
+  r_{ij}=\frac{\operatorname{cov}(X_i,X_j)}{s_i\,s_j}
+\]
+\begin{lstlisting}
+import pandas as pd
+from phan_tich import heatmap
+df = pd.read_csv("data_clean.csv")
+X = df.drop(columns="Date")
+R = X.corr()
+heatmap(R, "heatmap_lower.png", lower=True)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Ma trận tương quan}
+\footnotesize
+\begin{columns}[c,onlytextwidth]
+  \begin{column}{.575\textwidth}
+    \centering
+    \IfFileExists{heatmap.png}{%
+      \includegraphics[width=\linewidth,height=.69\textheight,keepaspectratio]{heatmap.png}%
+    }{\resizebox{\linewidth}{!}{\matrantuongquan}}
+    \par\smallskip
+    {\scriptsize Hình 6.1: Ma trận tương quan giữa 12 biến cổ phiếu\par}
+  \end{column}
+  \begin{column}{.395\textwidth}
+    \begin{block}{Nhận xét:}
+      \raggedright
+      Các tương quan ngoài đường chéo đều dương, từ $0{,}2060$ đến $0{,}7831$.
+      Cặp HSG--NKG có tương quan cao nhất ($0{,}7831$).
+      VIC--NKG thấp nhất ($0{,}2060$).
+      Các biến có mối liên hệ đủ để tiếp tục kiểm tra KMO và Bartlett.
+    \end{block}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\subsection{Chỉ số KMO và kiểm định Bartlett}
+
+\begin{frame}[fragile]{Chỉ số KMO và kiểm định Bartlett}
+\footnotesize
+\structure{\textbf{\textbullet\ Chỉ số KMO}} so sánh tương quan quan sát $r_{ij}$
+với tương quan riêng phần $a_{ij}$ giữa các biến.
+\[
+  \mathrm{KMO}=
+  \frac{\sum_{i\ne j}r_{ij}^{2}}
+       {\sum_{i\ne j}r_{ij}^{2}+\sum_{i\ne j}a_{ij}^{2}}
+\]
+Ngưỡng KMO của nhóm là $0{,}8$. Chỉ số MSA giúp phát hiện từng biến ít phù hợp.
+\par\smallskip
+\begin{lstlisting}
+import numpy as np
+from phan_tich import chi2_even_logsf
+def calculate_kmo(R):
+    inv_R = np.linalg.inv(R)
+    d = np.sqrt(np.diag(inv_R))
+    partial = -inv_R / np.outer(d, d)
+    np.fill_diagonal(partial, 0)
+    corr = np.array(R, copy=True)
+    np.fill_diagonal(corr, 0)
+    r2, a2 = (corr**2).sum(axis=0), (partial**2).sum(axis=0)
+    return r2.sum() / (r2.sum() + a2.sum()), r2 / (r2 + a2)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Chỉ số KMO và kiểm định Bartlett}
+\footnotesize
+\structure{\textbf{\textbullet\ Kiểm định Bartlett}} kiểm tra giả thuyết $H_0$
+rằng ma trận tương quan tổng thể là ma trận đơn vị.
+Với $n$ phiên, $p$ biến và ma trận tương quan mẫu $R$, ta có
+\[
+  \chi^2=-\left[(n-1)-\frac{2p+5}{6}\right]\ln(\det R),
+  \qquad \mathrm{df}=\frac{p(p-1)}{2}
+\]
+\begin{lstlisting}[firstnumber=12]
+def bartlett_sphericity_test(R, n):
+    p = len(R)
+    sign, logdet = np.linalg.slogdet(R)
+    if sign <= 0:
+        raise ValueError("R must be positive definite")
+    stat = -(n - 1 - (2*p + 5)/6) * logdet
+    df = p*(p - 1)//2
+    log_p = chi2_even_logsf(stat, df)
+    return stat, df, log_p
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Chỉ số KMO và kiểm định Bartlett}
+\footnotesize
+\begin{center}
+  Bảng 6.1: Kết quả KMO và kiểm định Bartlett\par\medskip
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|p{5.55cm}|p{2.65cm}|}
+    \hline
+    \textbf{Chỉ tiêu} & \textbf{Giá trị}\\ \hline
+    KMO tổng & $0{,}9014$\\ \hline
+    KMO riêng nhỏ nhất & $0{,}8273$\\ \hline
+    KMO riêng lớn nhất & $0{,}9633$\\ \hline
+    Bartlett $\chi^2$ & $7.336{,}1896$\\ \hline
+    Bartlett df & $66$\\ \hline
+    Bartlett p-value & $<0{,}001$\\ \hline
+  \end{tabular}
+\end{center}
+\begin{block}{Kết luận:}
+  KMO $=0{,}9014$ vượt mục tiêu $0{,}8$. Bartlett có $p<0{,}001$ nên bác bỏ
+  $H_0$ theo xấp xỉ thông thường, hỗ trợ tiếp tục phân tích nhân tố.
+  Kết quả này không xác nhận trước số nhân tố cần giữ lại.
+\end{block}
+\end{frame}
+
+\subsection{Kiểm định độ tin cậy Cronbach’s Alpha}
+
+\begin{frame}[fragile]{Kiểm định độ tin cậy Cronbach’s Alpha}
+\footnotesize
+Sau khi xác định nhóm biến từ bảng tải sau xoay, ta tính mức độ gắn kết
+nội tại bằng hệ số Cronbach’s Alpha theo công thức sau.
+\[
+  \alpha=\frac{k}{k-1}
+      \left(1-\frac{\sum_{i=1}^{k}s_i^2}{s_T^2}\right)
+\]
+Trong đó $k$ là số biến, $s_i^2$ là phương sai mẫu của từng biến và
+$s_T^2$ là phương sai của tổng điểm. Với dữ liệu đã chuẩn hóa,
+Alpha đầu vào gần bằng Alpha chuẩn hóa.
+\par\smallskip
+\begin{lstlisting}[firstnumber=1]
+def cronbach_alpha(data):
+    k = data.shape[1]
+    if k < 2:
+        return None
+    item_var = data.var(axis=0, ddof=1)
+    total_var = data.sum(axis=1).var(ddof=1)
+    return k / (k - 1) * (1 - item_var.sum() / total_var)
+
+f1_vars = ["VCB", "BID", "CTG", "VIC", "VHM",
+           "KDH", "FPT", "MWG", "VNM"]
+f2_vars = ["HPG", "HSG", "NKG"]
+print(cronbach_alpha(X[f1_vars]))  # 0.865776...
+print(cronbach_alpha(X[f2_vars]))  # 0.873044...
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Kiểm định độ tin cậy Cronbach’s Alpha}
+\footnotesize
+\begin{center}
+  Bảng 6.2: Cronbach’s Alpha theo nhóm nhân tố tham khảo\par\medskip
+  \renewcommand{\arraystretch}{1.4}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{|l|p{5.0cm}|c|c|}
+    \hline
+    \textbf{Nhóm} & \textbf{Các biến} & \textbf{Số biến} &
+    \textbf{Cronbach’s $\boldsymbol{\alpha}$}\\ \hline
+    F1 & VCB, BID, CTG, VIC, VHM, KDH, FPT, MWG, VNM & 9 & \textbf{0,8658}\\ \hline
+    F2 & HPG, HSG, NKG & 3 & \textbf{0,8730}\\ \hline
+  \end{tabular}
+\end{center}
+\medskip
+\begin{block}{Nhận xét:}
+  Cả hai nhóm có Alpha $>0{,}8$, đạt mục tiêu của kế hoạch theo phương án
+  phân nhóm tham khảo. BID, CTG, KDH, FPT và MWG có khoảng cách giữa hai
+  tải dưới $0{,}20$
+\end{block}
+\end{frame}
+\endgroup

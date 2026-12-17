@@ -29,7 +29,7 @@ Các vectơ $\rv F$ và $\rv\varepsilon$ có phân phối chuẩn đồng thời
 \end{frame}
 
 \begin{frame}{Phân phối đồng thời}
-\begin{block}{Kết quả:}
+\begin{block}{Phân phối chuẩn đồng thời}
 Với các giả định trên,
 \[
 \begin{aligned}
@@ -133,11 +133,10 @@ Vậy $\rv X-\rv\mu\sim N_p(\rv 0,\rv\Sigma)$ và
 $\begin{bmatrix}\rv X-\rv\mu\\\rv F\end{bmatrix}
 \sim N_{p+m}(\rv 0,\rv\Sigma^*)$
 với $\rv\Sigma^*$ như \eqref{eq:rm52}
-\hfill$\square$
 \end{frame}
 
-\begin{frame}{Phân phối có điều kiện của các nhân tố}
-\begin{block}{Kết quả:}
+\begin{frame}{Phân phối có điều kiện của các nhân tố chung}
+\begin{block}{Kỳ vọng và ma trận hiệp phương sai của $\rv F\mid\rv X=\rv x$}
 Phân phối có điều kiện của $\rv F$ khi $\rv X=\rv x$ là phân phối chuẩn đa biến với vectơ kỳ vọng
 \begin{align}
 \rE(\rv F\mid\rv X=\rv x)
@@ -175,18 +174,17 @@ Chọn $\rv X_1=\rv F$, $\rv X_2=\rv X-\rv\mu$ và $\rv x_2=\rv x-\rv\mu$.
 &=I_m-\rv L^{\mathsf T}(\rv L\rv L^{\mathsf T}+\rv\Psi)^{-1}\rv L
 \end{aligned}
 \]
-Vậy ta thu được \eqref{eq:rm53} và \eqref{eq:rm54}\hfill$\square$
+Vậy ta thu được \eqref{eq:rm53} và \eqref{eq:rm54}
 \end{frame}
 
 \begin{frame}{Điểm nhân tố tính bằng phương pháp hồi quy}
 Các phần tử của $\rv L^{\mathsf T}(\rv L\rv L^{\mathsf T}+\rv\Psi)^{-1}$ trong \eqref{eq:rm53} là các hệ số hồi quy đa biến của các nhân tố theo các biến quan sát.
 
 \medskip
-Với quan sát thứ $j$, thay các tham số chưa biết bằng các ước lượng hợp lý cực đại tương ứng:
-\[
-\rv L\mapsto\rh L,\qquad \rv\Psi\mapsto\rh\Psi,
-\qquad \rv\mu\mapsto\bar{\rv x}
-\]
+Với quan sát thứ $j$, thay $\rv L$ và $\rv\Psi$
+bằng các ước lượng hợp lý cực đại tương ứng
+$\rh L$ và $\rh\Psi$, đồng thời thay $\rv\mu$
+bằng vectơ trung bình mẫu $\bar{\rv x}$.
 \begin{block}{Công thức ước lượng}
 \begin{align}
 \rh f_j&=\rh L^{\mathsf T}\rh\Sigma^{-1}(\rv x_j-\bar{\rv x})\notag\\
@@ -247,7 +245,7 @@ Tiếp tục nhân hai vế bên trái với $(I_m+A)^{-1}$:
 \[
 (I_m+A)^{-1}\rh L^{\mathsf T}\rh\Psi^{-1}=\rh L^{\mathsf T}\rh\Sigma^{-1}.
 \]
-Thay lại $A$ và $\rh\Sigma$, thu được \eqref{eq:rm56}. \hfill$\square$
+Thay lại $A$ và $\rh\Sigma$, thu được \eqref{eq:rm56}.
 \end{frame}
 
 \begin{frame}{Mối liên hệ với phương pháp bình phương tối thiểu}
@@ -315,23 +313,50 @@ Nếu các phần tử trên đường chéo của $\rh\Delta^{-1}$ đều gần
 %$\rv S$ hoặc $\rv R$ phải khả nghịch. Việc thay ma trận khớp bằng ma trận mẫu chỉ giảm sự phụ thuộc vào $m$ ở thành phần nghịch đảo; $\rh L$ vẫn phụ thuộc vào $m$.
 \end{frame}
 
-\begin{frame}{Ảnh hưởng của phép quay và so sánh điểm nhân tố}
-Nếu dùng ma trận hệ số tải sau phép quay trực giao $T$,
+\begin{frame}{Ảnh hưởng của phép quay nhân tố}
+
+\begin{block}{Điểm nhân tố sau phép quay}
+Nếu sử dụng ma trận hệ số tải sau phép quay trực giao
+$\rv T$,
 \[
-\rh L^*=\rh L T
+\rh L^*=\rh L\rv T,
 \]
-thì thay vào \eqref{eq:rm58} cho
+thì điểm nhân tố hồi quy tương ứng là
+\[
+\rh f_j^*=\rv T^{\mathsf T}\rh f_j,
+\qquad j=1,\ldots,n.
+\]
+\end{block}
+
+\textbf{Chứng minh.}
+Thay $\rh L^*=\rh L\rv T$ vào \eqref{eq:rm58}, ta có
 \[
 \begin{aligned}
-\rh f_j^*&=(\rh L T)^{\mathsf T}\rv S^{-1}(\rv x_j-\bar{\rv x})\\
-&=T^{\mathsf T}\rh L^{\mathsf T}\rv S^{-1}(\rv x_j-\bar{\rv x})\\
-&=T^{\mathsf T}\rh f_j,\qquad j=1,\ldots,n.
+\rh f_j^*
+&=(\rh L\rv T)^{\mathsf T}
+\rv S^{-1}(\rv x_j-\bar{\rv x})\\
+&=\rv T^{\mathsf T}\rh L^{\mathsf T}
+\rv S^{-1}(\rv x_j-\bar{\rv x})\\
+&=\rv T^{\mathsf T}\rh f_j.
 \end{aligned}
 \]
+
 Kết quả tương tự khi phân tích ma trận tương quan.
-\begin{block}{Nhận xét:}
-Mức độ tương đồng giữa các điểm nhân tố thu được từ hai phương pháp tính khác nhau có thể được đánh giá bằng hệ số tương quan mẫu giữa hai bộ điểm của cùng một nhân tố. Trong số các phương pháp đã trình bày, không có phương pháp nào vượt trội trong mọi trường hợp.
-\end{block}
+
+\end{frame}
+\begin{frame}{So sánh các phương pháp tính điểm nhân tố}
+
+\begin{itemize}
+    \item Mức độ tương đồng giữa các điểm nhân tố
+    thu được từ hai phương pháp khác nhau có thể
+    được đánh giá thông qua hệ số tương quan mẫu
+    giữa hai bộ điểm của cùng một nhân tố.
+
+    \item Trong các phương pháp đã trình bày,
+    không có phương pháp nào được xem là vượt trội
+    trong mọi trường hợp.
+\end{itemize}
+
 \end{frame}
 
 \begin{frame}{Ví dụ 9.12: Tính điểm nhân tố}
@@ -506,7 +531,7 @@ trên từng nhân tố.
 \textbf{Yêu cầu:} Xây dựng các điểm tổng hợp đơn giản từ hệ số tải trước và sau phép quay Varimax.
 
 \medskip
-Coi các tải được chọn (in đậm) có cùng độ lớn, giữ dấu và bỏ qua các tải còn lại. Các hệ số tải ở đây đều được chọn theo ngưỡng minh họa $0.40$.
+\textbf{Quy ước tính điểm:} Các biến có hệ số tải lớn hơn $0.40$ về giá trị tuyệt đối (in đậm) được lựa chọn để tính điểm nhân tố đơn giản. Các biến được chọn có trọng số bằng $+1$ hoặc $-1$ tùy theo dấu của hệ số tải; các biến còn lại được bỏ qua.
 \end{frame}
 
 \begin{frame}{Ví dụ 9.13: Xây dựng các tổ hợp tuyến tính}
@@ -557,7 +582,7 @@ $\displaystyle
 \tabularnewline
 
 \end{tabular}
-\medskip
+Trong thực hành, chúng ta sẽ chuẩn hóa các điểm nhân tố đơn giản thu được 
 \begin{block}{Nhận xét:}
 Sau phép quay, hai nhóm biến phân biệt rõ hơn. Việc lựa chọn hệ số tải có tính chủ quan; ưu tiên các tổ hợp tuyến tính có ý nghĩa trong lĩnh vực nghiên cứu.
 \end{block}
