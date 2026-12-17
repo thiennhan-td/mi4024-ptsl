@@ -147,6 +147,18 @@
 		\tableofcontents[currentsection, currentsubsection]
 	\end{frame}
 }
+
+% Slide mục lục khi chuyển sang subsection mới.
+% Bỏ qua subsection đầu tiên của mỗi section vì slide mục lục của section vừa hiện ngay trước đó.
+\AtBeginSubsection[] % Do nothing for \subsection*
+{
+	\ifnum\value{subsection}>1
+	\begin{frame}<beamer>
+		\frametitle{Nội dung}
+		\tableofcontents[currentsection, currentsubsection]
+	\end{frame}
+	\fi
+}
 %%%%%%%%%%%%%%%%%%%%%%%%
 \section{Giới thiệu}
 \input{gt.tex}
