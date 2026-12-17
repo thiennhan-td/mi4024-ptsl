@@ -19,6 +19,8 @@
 \usepackage{indentfirst}
 \usepackage{rotating}
 \usepackage{graphicx}
+\graphicspath{{TV10/}}
+\newcommand{\hinh}[2]{\includegraphics[#1]{#2}}
 \usepackage{amsbsy}
 \usepackage{epsfig}
 \usepackage{natbib}
@@ -71,6 +73,41 @@
 \setbeamerfont{footnote}{size=\footnotesize}
 \setbeamerfont{script}{size=\scriptsize}
 \setbeamerfont{tiny}{size=\tiny}
+
+% Định dạng mục lục (TOC) gọn gàng, nhất quán và không tràn trang
+\setbeamerfont{section in toc}{size=\small,series=\bfseries}
+\setbeamerfont{subsection in toc}{size=\footnotesize}
+\setbeamertemplate{section in toc shaded}[default][40]
+\setbeamertemplate{subsection in toc shaded}[default][40]
+\makeatletter
+\patchcmd{\beamer@sectionintoc}{\vskip1.5em}{\vskip0.85em}{}{}
+\makeatother
+
+\newcommand{\RenderTOC}[1]{%
+	\begingroup
+	\raggedright
+	\setlength{\parskip}{1.5pt}%
+	\ifnum\value{section}<6\relax
+		\begin{columns}[T,onlytextwidth]
+			\begin{column}{0.52\textwidth}
+				\tableofcontents[sections={1-3},#1]
+			\end{column}
+			\begin{column}{0.43\textwidth}
+				\tableofcontents[sections={4-6},#1]
+			\end{column}
+		\end{columns}
+	\else
+		\begin{columns}[T,onlytextwidth]
+			\begin{column}{0.40\textwidth}
+				\tableofcontents[sections={1-5},#1]
+			\end{column}
+			\begin{column}{0.57\textwidth}
+				\tableofcontents[sections={6-},#1]
+			\end{column}
+		\end{columns}
+	\fi
+	\endgroup
+}
 
 \providecommand{\R}{\mathbb{R}}
 \providecommand{\Mat}{\textsc{MatLab }}
@@ -143,13 +180,8 @@
 
 \AtBeginSection[] % Do nothing for \section*
 {
-	\begin{frame}<beamer>
-		\frametitle{Nội dung}
-		\tableofcontents[
-			currentsection, 
-			currentsubsection,
-			subsectionstyle = show/shaded/hide
-			]
+	\begin{frame}{Nội dung}
+		\RenderTOC{currentsection,subsectionstyle=show/show/hide}
 	\end{frame}
 }
 
@@ -158,12 +190,8 @@
 \AtBeginSubsection[] % Do nothing for \subsection*
 {
 	\ifnum\value{subsection}>1
-	\begin{frame}<beamer>
-		\frametitle{Nội dung}
-		\tableofcontents[
-			currentsection,
-		 	currentsubsection,
-			subsectionstyle = show/hide/hide]
+	\begin{frame}<beamer>{Nội dung}
+		\RenderTOC{currentsection,currentsubsection,subsectionstyle=show/shaded/hide}
 	\end{frame}
 	\fi
 }
@@ -183,9 +211,8 @@
 \input{Regression_Method.tex}
 \section{Dữ liệu thực tế}
 \input{tv8_slides.tex}
-
 \input{TV9.tex}
-
+\input{tv10.tex}
 \appendix
 \input{tv8_appendix.tex}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
