@@ -205,9 +205,6 @@ Vậy có thể tính tỷ số định thức ngay trên thang tương quan.
 0.103 & 0.246 & 0.146 & 0.683 & 1.000
 \end{bmatrix}.
 \]
-{\footnotesize Nguồn: Johnson \& Wichern, tr. 503. Các phần tử đã làm tròn,
-nên \(\mathbf{R}\) ở đây lệch chữ số thứ ba so với \(\mathbf{R}\) ở ví dụ phần MLE
-(\(0.510/0.511\), \(0.182/0.183\), \(0.154/0.155\)).}
 \end{frame}
 
 \begin{frame}{Ví dụ 9.7 -- Từ định thức đến thống kê Bartlett}
@@ -227,8 +224,6 @@ Lấy logarit tự nhiên của tỷ số, rồi nhân với hệ số Bartlett 
  T_B=\underbrace{\left(n-1-\frac{2p+4m+5}{6}\right)}
               _{\text{hệ số hiệu chỉnh}}\ln(1.0216).
 \]
-{\footnotesize Dùng các định thức sách báo cáo để tái hiện ví dụ.
-Tính lại từ các phần tử đã làm tròn có thể cho kết quả hơi khác.}
 \end{frame}
 
 \begin{frame}{Ví dụ 9.7 -- Tính toán và kết luận}
@@ -244,8 +239,6 @@ Tính lại từ các phần tử đã làm tròn có thể cho kết quả hơi
 
 Chưa đủ bằng chứng bác bỏ mô hình hai nhân tố ở mức \(5\%\).
 \end{block}
-{\footnotesize Phương sai đặc trưng của Royal Dutch Shell bằng \(0.00\) ở ví dụ phần MLE.
-Cần thận trọng với xấp xỉ chi bình phương khi nghiệm ở biên.}
 \end{frame}
 
 \begin{frame}{Mở rộng -- Vì sao số hạng chứa vết triệt tiêu?}
@@ -266,10 +259,4 @@ Vì \(\abs{c\hat{\boldsymbol{\Sigma}}_0}=c^p\abs{\hat{\boldsymbol{\Sigma}}_0}\),
  t=\operatorname{tr}\big(\hat{\boldsymbol{\Sigma}}_0^{-1}\mathbf{S}_n\big)=p.
 \end{align*}
 Hàm \(h\) đạt cực tiểu tại \(c=1\) vì \(\hat{\boldsymbol{\Sigma}}_0\) là nghiệm tối ưu.
-
-\medskip
-{\scriptsize Johnson \& Wichern, Chương 9, tr. 501--504 và Kết quả 9A.1;
-các công thức \eqref{eq:kd_LR}, \eqref{eq:kd_df}, \eqref{eq:kd_LR2}, \eqref{eq:kd_TB},
-\eqref{eq:kd_mbound}, \eqref{eq:kd_detratio} tương ứng (9-36)--(9-41) trong sách.
-Phép chứng minh theo \(c\) là phần bổ sung.}
 \end{frame}
