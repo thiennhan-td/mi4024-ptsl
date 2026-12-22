@@ -68,7 +68,7 @@
 \end{frame}
 
 % --- SLIDE 2 ---
-\begin{frame}{Cấu trúc đơn giản }
+\begin{frame}{Cấu trúc đơn giản}
     Phép xoay nhân tố hướng tới việc đưa ma trận tải \(\hat{L}^*\) về \textbf{cấu trúc đơn giản}:
     \begin{itemize}
         \item Mỗi biến quan sát chỉ có hệ số tải lớn trên \textbf{một nhân tố duy nhất}.
@@ -222,7 +222,7 @@
     \end{columns}
 \end{frame}
 % --- SLIDE 6 ---
-\begin{frame}{Ví dụ 1 (tiếp): Kết quả sau xoay}
+\begin{frame}{Ví dụ 1: Kết quả sau xoay}
     \centering
     \footnotesize
     \renewcommand{\arraystretch}{1.15}
@@ -386,9 +386,10 @@
     \end{block}
 \end{frame}
 
-% --- SLIDE 4: HÀM MỤC TIÊU VARIMAX VÀ NHẬN XÉT ---
+% --- SLIDE 4: HÀM MỤC TIÊU VARIMAX VÀ TÁCH HAI THÀNH PHẦN ---
 \begin{frame}{Tiêu chuẩn Varimax: Hàm mục tiêu \(V\)}
     \begin{block}{Hàm mục tiêu Varimax (tổng phương sai trên \(m\) cột)}
+        \vspace{-2pt}
         \[
             V = \sum_{j=1}^{m} v_j
             = \frac{1}{p} \sum_{j=1}^{m} \left[ \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^4 - \frac{1}{p} \left( \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2 \right)^2 \right]
@@ -396,23 +397,262 @@
     \end{block}
 
     \smallskip
-    \begin{block}{Nhận xét hàm mục tiêu \(V\)}
+    \begin{block}{Tách hai thành phần và định hướng tối ưu}
+        Đặt tổng bình phương cột \(C_j = \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2\):
+        \vspace{-2pt}
+        \[
+            V = \frac{1}{p}\underbrace{\sum_{j=1}^{m}\sum_{i=1}^{p} (\tilde{l}_{ij}^*)^4}_{\text{Thành phần (1)}}
+            \;-\; \frac{1}{p^2}\underbrace{\sum_{j=1}^{m} C_j^2}_{\text{Thành phần (2)}}
+        \]
+        Để \textbf{tối đa hóa \(V\)} (phân cực mạnh các tải bình phương trên từng cột về gần \(1\) hoặc \(0\)), Varimax tạo ra \textbf{hai lực kéo đồng thời}:
+        \begin{enumerate}
+            \item \textbf{Tăng Thành phần (1):} đơn giản hóa theo \textbf{hàng}.
+            \item \textbf{Giảm Thành phần (2):} phân bổ cân bằng theo \textbf{cột}.
+        \end{enumerate}
+    \end{block}
+\end{frame}
+
+% --- SLIDE 4.1: TĂNG THÀNH PHẦN (1) ---
+\begin{frame}{Tăng thành phần 1: Đơn giản hóa theo hàng}
+    \begin{block}{Biến đổi từ điều kiện chuẩn hóa Kaiser}
+        Đặt \(a_{ij} = (\tilde{l}_{ij}^*)^2\), ta có \(a_{ij} \ge 0\) và \(\sum_{j=1}^{m} a_{ij} = 1\) (\(\forall i\)), suy ra \(0 \le a_{ij} \le 1\). Do đó:
+        \[
+            a_{ij}(a_{ij} - 1) \le 0 \implies a_{ij}^2 \le a_{ij} \qquad (\forall i, j)
+        \]
+        Lấy tổng theo \(j = 1, \dots, m\) rồi lấy tổng theo \(i = 1, \dots, p\):
+        \[
+            \sum_{j=1}^{m} a_{ij}^2 \le \sum_{j=1}^{m} a_{ij} = 1
+            \implies \text{Thành phần (1)} = \sum_{i=1}^{p}\sum_{j=1}^{m} a_{ij}^2 \le p
+        \]
+    \end{block}
+
+    \smallskip
+    \begin{block}{Điều kiện đạt cực đại lý tưởng}
         \begin{itemize}
-            \item \textbf{Khác biệt mấu chốt với Quartimax:} Tổng bình phương theo cột \(C_j = \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2\) \textbf{thay đổi} khi xoay (chỉ có \(\sum_{j=1}^{m} C_j = p\) không đổi), nên số hạng thứ hai không bị triệt tiêu.
-            \item \textbf{Cơ chế phạt nhân tố chung tổng quát:} Nếu các biến có xu hướng tải đều nhau lên cùng một cột \(F_1^*\) (các \((\tilde{l}_{i1}^*)^2\) xấp xỉ nhau), phương sai cột nhỏ \(\Rightarrow V\) bị kéo về \(0\) — trái ngược với Quartimax.
-            \item \textbf{Hoàn tất phép xoay:} Tìm ma trận trực giao \(T\) tối đa hóa \(V\) (bằng thuật toán lặp đến khi \(\Delta V < \varepsilon\)), sau đó nhân trả \(\hat{h}_i\) để thu về hệ số tải cuối cùng \(\hat{l}_{ij}^* = \hat{h}_i \tilde{l}_{ij}^*\) phục vụ định danh nhân tố.
+            \item Dấu "\(=\)" xảy ra khi \(a_{ij}(a_{ij} - 1) = 0\;\forall i,j \iff a_{ij} \in \{0, 1\}\;\forall i,j\).
+            \item Kết hợp \(\sum_{j=1}^{m} a_{ij} = 1\): trên \textbf{mỗi hàng \(i\)}, có \textbf{đúng \(1\) phần tử bằng \(1\)} và toàn bộ \textbf{\(m - 1\) phần tử còn lại bằng \(0\)}.
+            \item \textbf{Ý nghĩa:} Mỗi biến quan sát chỉ tải hoàn toàn lên \textbf{một nhân tố duy nhất} (tương đương tiêu chuẩn Quartimax chuẩn hóa).
         \end{itemize}
     \end{block}
 \end{frame}
 
-% --- SLIDE 5: THUẬT TOÁN TỐI ƯU ---
-\begin{frame}{Thuật toán xoay Varimax trong thực hành}
-    \begin{block}{Quy trình lặp tối đa hóa \(V\)}
+% --- SLIDE 4.2: GIẢM THÀNH PHẦN (2) ---
+\begin{frame}{Giảm thành phần 2: Phân bổ cân bằng theo cột}
+    \begin{block}{Bước 1: Tổng các cột không đổi, nhưng từng \(C_j\) thay đổi theo \(T\)}
+        \vspace{-4pt}
+        \[
+            \sum_{j=1}^{m} C_j = \sum_{j=1}^{m}\sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2
+            = \sum_{i=1}^{p}\Bigl(\sum_{j=1}^{m} (\tilde{l}_{ij}^*)^2\Bigr) = \sum_{i=1}^{p} 1 = p = \text{const}
+        \]
+    \end{block}
+
+    \smallskip
+    \begin{block}{Bước 2: Áp dụng bất đẳng thức Cauchy--Schwarz}
+        \vspace{-4pt}
+        \[
+            \Bigl(\sum_{j=1}^{m} C_j \cdot 1\Bigr)^2
+            \le \Bigl(\sum_{j=1}^{m} C_j^2\Bigr)\Bigl(\sum_{j=1}^{m} 1^2\Bigr)
+            \implies \sum_{j=1}^{m} C_j^2 \ge \frac{1}{m}\Bigl(\sum_{j=1}^{m} C_j\Bigr)^2 = \frac{p^2}{m}
+        \]
+        \vspace{-2pt}
+        \begin{itemize}
+            \item \textbf{Cực tiểu:} Dấu "\(=\)" khi \(C_1 = \dots = C_m = \frac{p}{m}\) \(\Rightarrow\) phân bổ đều tải trên \(m\) nhân tố.
+            \item \textbf{Chặn của \(V\):} Kết hợp TP (1), (2) và \(v_j \ge 0\): \(\;\boxed{0 \le V \le 1 - \frac{1}{m}}\).
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% --- SLIDE 4.3: MINH HỌA CƠ CHẾ TỐI ƯU CỦA V ---
+\begin{frame}{Minh họa cơ chế tối ưu của \(V\)}
+    Xét ma trận bình phương tải chuẩn hóa \(A = (a_{ij})\) với \(p = 4,\; m = 2\) trên ba kịch bản lý tưởng (chặn tối đa \(1 - \frac{1}{2} = 0.5\)):
+
+    \smallskip
+    \begin{columns}[t]
+        \begin{column}{0.32\textwidth}
+            \begin{block}{\centering A. Dồn vào 1 cột}
+                \centering
+                {\scriptsize
+                \(A_A = \begin{pmatrix} 1 & 0 \\ 1 & 0 \\ 1 & 0 \\ 1 & 0 \end{pmatrix}\)
+                \par\smallskip
+                TP (1) \(= 4\) \textit{(max)}\\
+                \(C = (4, 0) \Rightarrow\) TP (2) \(= 16\)\\
+                \smallskip
+                \(\Rightarrow \boxed{V = 0}\)
+                }
+            \end{block}
+        \end{column}
+
+        \begin{column}{0.32\textwidth}
+            \begin{block}{\centering B. Đều cột, lẫn hàng}
+                \centering
+                {\scriptsize
+                \(A_B = \begin{pmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \\ 0.5 & 0.5 \\ 0.5 & 0.5 \end{pmatrix}\)
+                \par\smallskip
+                TP (1) \(= 2\) \textit{(thấp)}\\
+                \(C = (2, 2) \Rightarrow\) TP (2) \(= 8\)\\
+                \smallskip
+                \(\Rightarrow \boxed{V = 0}\)
+                }
+            \end{block}
+        \end{column}
+
+        \begin{column}{0.32\textwidth}
+            \begin{block}{\centering C. Tách đều 2 nhóm}
+                \centering
+                {\scriptsize
+                \(A_C = \begin{pmatrix} 1 & 0 \\ 1 & 0 \\ 0 & 1 \\ 0 & 1 \end{pmatrix}\)
+                \par\smallskip
+                TP (1) \(= 4\) \textit{(max)}\\
+                \(C = (2, 2) \Rightarrow\) TP (2) \(= 8\)\\
+                \smallskip
+                \(\Rightarrow \boxed{V = 0.5}\)
+                }
+            \end{block}
+        \end{column}
+    \end{columns}
+
+    \smallskip
+    \begin{itemize}
+        \item Chỉ đạt riêng TP (1) cực đại (A) hay riêng TP (2) cực tiểu (B) đều cho \(V = 0\); \(V\) chỉ lớn nhất khi \textbf{đồng thời} thỏa mãn cả hai (C).
+    \end{itemize}
+\end{frame}
+
+% --- SLIDE 4.4: HOÀN NGUYÊN TẢI SAU CHUẨN HÓA ---
+\begin{frame}{Hoàn nguyên tải sau chuẩn hóa}
+    Đặt ma trận đường chéo \(D_h = \operatorname{diag}(\hat{h}_1, \hat{h}_2, \dots, \hat{h}_p)\) với \(\hat{h}_i > 0\). Quy trình xoay Varimax chuẩn hóa Kaiser gồm ba bước đại số:
+
+    \smallskip
+    \begin{block}{Chứng minh tính tương đương xoay trực giao}
         \begin{enumerate}
-            \item Khởi tạo từ ma trận tải chuẩn hóa \(\tilde{L}\).
-            \item Lần lượt chọn từng cặp trục \((F_r, F_s)\) trong \(\binom{m}{2}\) cặp, tìm góc xoay phẳng \(\phi\) tối đa hóa \(V\) trên cặp đó.
-            \item Lặp lại toàn bộ các cặp cho đến khi độ tăng \(\Delta V\) nhỏ hơn ngưỡng hội tụ \(\varepsilon\); sau đó hoàn nguyên \(\hat{l}_{ij}^* = \hat{h}_i \tilde{l}_{ij}^*\).
+            \item \textbf{Chuẩn hóa}: \(\quad \tilde{L} = D_h^{-1}\hat{L} \;\; (\tilde{l}_{ij} = \hat{l}_{ij}/\hat{h}_i)\).
+            \item \textbf{Xoay trực giao}: \(\quad \tilde{L}^* = \tilde{L}T = D_h^{-1}\hat{L}T\).
+            \item \textbf{Hoàn nguyên}:
+            \[
+                \hat{L}^* = D_h \tilde{L}^* = D_h\bigl(D_h^{-1}\hat{L}T\bigr) = \bigl(D_h D_h^{-1}\bigr)\hat{L}T = \hat{L}T
+            \]
         \end{enumerate}
+    \end{block}
+
+    \smallskip
+    \begin{block}{Ý nghĩa toán học}
+        \begin{itemize}
+            \item Chuẩn hóa Kaiser chỉ giúp chọn ma trận trực giao \(T\) công bằng hơn; kết quả cuối \(\hat{L}^*\) vẫn \textbf{bảo toàn tuyệt đối} \(\hat{h}_i^2\), \(\hat{\psi}_i\), ma trận phần dư và \(\operatorname{Cov}(F^*) = I\).
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% --- SLIDE 5.1: THUẬT TOÁN VARIMAX - TƯ TƯỞNG VÀ KHỞI TẠO ---
+\begin{frame}{Thuật toán Varimax: Tư tưởng và khởi tạo}
+    \begin{block}{Tư tưởng tối ưu luân phiên từng cặp trục}
+        \begin{itemize}
+            \item Bài toán tối đa hóa hàm mục tiêu \(V\) trên tập ma trận trực giao \(T\) cỡ \(m \times m\) \textbf{không có công thức nghiệm đóng} khi \(m > 2\).
+            \item \textbf{Ý tưởng thuật toán:} Giữ cố định \(m - 2\) cột, chỉ xoay phẳng từng cặp cột \((r, s)\) sao cho \(V\) tăng nhiều nhất có thể, rồi lặp lại luân phiên đến khi \(V\) không còn tăng đáng kể.
+        \end{itemize}
+    \end{block}
+
+    \smallskip
+    \begin{block}{Bước 1: Khởi tạo}
+        \begin{enumerate}
+            \item Tính \(\hat{h}_i = \sqrt{\sum_{j=1}^{m} \hat{l}_{ij}^2}\) cho từng hàng (\(i = 1, \dots, p\)) và lập ma trận tải chuẩn hóa Kaiser \(\tilde{L} = D_h^{-1}\hat{L}\) (\(\tilde{l}_{ij} = \hat{l}_{ij}/\hat{h}_i\)).
+            \item Khởi tạo ma trận xoay tích lũy \(T = I_m\) \textit{(nếu cần lưu \(T\))} và tính giá trị mục tiêu ban đầu \(V^{(0)} = V(\tilde{L})\).
+        \end{enumerate}
+    \end{block}
+\end{frame}
+
+% --- SLIDE 5.2: THUẬT TOÁN VARIMAX - XOAY TỪNG CẶP CỘT ---
+\begin{frame}{Thuật toán Varimax: Xoay từng cặp cột}
+    \textbf{Bước 2:} Duyệt qua toàn bộ \(\binom{m}{2}\) cặp cột \((r, s)\) với \(1 \le r < s \le m\). Tại mỗi cặp \((r, s)\), đặt \(x_i = \tilde{l}_{ir}\) và \(y_i = \tilde{l}_{is}\) (\(i = 1, \dots, p\)).
+
+    \smallskip
+    \begin{block}{Xoay phẳng hai cột \((r, s)\) bằng ma trận trực giao \(T_{rs}\)}
+        \vspace{-3pt}
+        \[
+            \begin{pmatrix} \tilde{l}_{ir}^* & \tilde{l}_{is}^* \end{pmatrix}
+            = \begin{pmatrix} x_i & y_i \end{pmatrix}
+              \underbrace{\begin{pmatrix} \cos\phi & -\sin\phi \\ \sin\phi & \cos\phi \end{pmatrix}}_{T_{rs}}
+        \]
+        Khai triển tọa độ sau xoay cho từng biến \(i = 1, \dots, p\):
+        \vspace{-2pt}
+        \[
+            \tilde{l}_{ir}^* = x_i\cos\phi + y_i\sin\phi, \qquad
+            \tilde{l}_{is}^* = -x_i\sin\phi + y_i\cos\phi
+        \]
+    \end{block}
+
+    \smallskip
+    \begin{block}{Chọn góc xoay \(\phi^*\) tối ưu}
+        Vì \(m - 2\) cột còn lại giữ nguyên, bài toán tối đa hóa \(V\) trên cặp \((r, s)\) quy về tối đa hóa \(v_r + v_s\) — tương tự trường hợp \(m = 2\) \textit{(có công thức giải tích đóng chọn \(\phi^*\))}.
+    \end{block}
+\end{frame}
+
+% --- SLIDE 5.3: THUẬT TOÁN VARIMAX - CẬP NHẬT VÀ TÍCH LŨY T ---
+\begin{frame}{Thuật toán Varimax: Cập nhật và tích lũy \(T\)}
+    \begin{block}{Cập nhật ma trận tải \(\tilde{L}\)}
+        Thay trực tiếp hai cột \((r, s)\) của \(\tilde{L}\) bằng hai cột mới \((\tilde{l}_{ir}^*, \tilde{l}_{is}^*)\); giữ nguyên \(m - 2\) cột còn lại.
+    \end{block}
+
+    \smallskip
+    \begin{block}{Tích lũy ma trận xoay \(T\)}
+        \begin{columns}[c]
+            \begin{column}{0.46\textwidth}
+                \setlength{\abovedisplayskip}{4pt}
+                \setlength{\belowdisplayskip}{4pt}
+                \begin{itemize}
+                    \item Mở rộng \(T_{rs}\) lên cỡ \(m \times m\): giống \(I_m\), chỉ thay \(4\) phần tử tại giao hàng--cột \((r, s)\).
+                    \item Cập nhật bằng phép nhân phải:
+                    \[
+                        T \leftarrow T\,T_{rs}(\phi)
+                    \]
+                    \textit{(thực tế chỉ cập nhật \(2\) cột \(r, s\) của \(T\))}.
+                \end{itemize}
+            \end{column}
+            \begin{column}{0.52\textwidth}
+                \centering
+                {\scriptsize
+                \setlength{\abovedisplayskip}{2pt}
+                \setlength{\belowdisplayskip}{4pt}
+                \renewcommand{\arraystretch}{0.85}
+                \setlength{\arraycolsep}{1.5pt}
+                \[
+                T_{rs}(\phi) = \begin{pmatrix}
+                    1 & & & & & & \\
+                    & \ddots & & & & & \\
+                    & & \cos\phi & \cdots & -\sin\phi & & \\
+                    & & \vdots & \ddots & \vdots & & \\
+                    & & \sin\phi & \cdots & \cos\phi & & \\
+                    & & & & & \ddots & \\
+                    & & & & & & 1
+                \end{pmatrix}
+                \]
+                \textit{Thay \(4\) phần tử tại giao hàng--cột \(r, s\)}
+                }
+            \end{column}
+        \end{columns}
+    \end{block}
+
+    \smallskip
+    {\footnotesize Chuyển sang cặp \((r, s)\) kế tiếp; duyệt hết toàn bộ \(\binom{m}{2}\) cặp thì hoàn thành \textbf{1 vòng lặp} (\textit{sweep}).}
+\end{frame}
+
+% --- SLIDE 5.4: THUẬT TOÁN VARIMAX - HỘI TỤ VÀ HOÀN NGUYÊN ---
+\begin{frame}{Thuật toán Varimax: Hội tụ và hoàn nguyên}
+    \begin{block}{Bước 3: Lặp lại nhiều vòng cho đến khi hội tụ}
+        \begin{itemize}
+            \item \textbf{Vì sao cần lặp nhiều vòng?} Khi xoay cặp sau có chung trục với cặp trước (ví dụ xoay \((2,3)\) sau \((1,2)\)), cột \(2\) thay đổi làm cặp \((1,2)\) không còn tối ưu như cũ \(\Rightarrow\) cần duyệt lại nhiều vòng.
+            \item \textbf{Đảm bảo hội tụ:} Mỗi bước xoay cặp làm \(V\) không giảm và \(V\) bị chặn trên, nên dãy \(V^{(k)}\) chắc chắn hội tụ.
+            \item \textbf{Điều kiện dừng:} Kết thúc vòng lặp thứ \(k\), dừng khi độ tăng nhỏ hơn ngưỡng \(\varepsilon\):
+            \[
+                \Delta V = V^{(k)} - V^{(k-1)} < \varepsilon \qquad (\text{thường chọn } \varepsilon = 10^{-6})
+            \]
+        \end{itemize}
+    \end{block}
+
+    \smallskip
+    \begin{block}{Hoàn nguyên kết quả}
+        Nhân trả \(\hat{h}_i\) cho từng hàng của \(\tilde{L}^*\) (tương đương nhân trực tiếp ma trận xoay tích lũy \(T\)):
+        \[
+            \hat{L}^* = D_h \tilde{L}^* = \hat{L}T \qquad \bigl(\hat{l}_{ij}^* = \hat{h}_i \tilde{l}_{ij}^*\bigr)
+        \]
     \end{block}
 \end{frame}
 
@@ -422,7 +662,7 @@
     \centering
     \scriptsize
     \setlength{\tabcolsep}{4pt}
-    \renewcommand{\arraystretch}{1.3}
+    \renewcommand{\arraystretch}{1.25}
     \begin{tabular}{p{0.18\textwidth} p{0.34\textwidth} p{0.38\textwidth}}
         \hline
         \textbf{Tiêu chí} & \textbf{Quartimax} & \textbf{Varimax (Kaiser)} \\
@@ -441,22 +681,23 @@
         \raggedright\textbf{Phân bổ phương sai} &
         \raggedright Dễ dồn vào một nhân tố chung tổng quát (\(F_1^*\)) &
         \raggedright\arraybackslash Phân bổ cân bằng, tách bạch rõ các nhóm biến \\
-
-        \raggedright\textbf{Ứng dụng thực tế} &
-        \raggedright Phù hợp khi kỳ vọng tồn tại một nhân tố tổng quát &
-        \raggedright\arraybackslash \textbf{Phổ biến nhất} trong phân tích nhân tố khám phá (EFA) \\
         \hline
     \end{tabular}
 
-    \smallskip
+    \medskip
     \raggedright
     \begin{block}{Nhận xét}
         \footnotesize
-        Xét trên cùng hệ số tải đã chuẩn hóa Kaiser \(\tilde{l}_{ij}^*\) (tương tự cho dạng chưa chuẩn hóa \(\hat{l}_{ij}^*\)), cả hai đều thuộc họ phép xoay trực giao \textbf{Orthomax}:
+        \setlength{\abovedisplayskip}{4pt}
+        \setlength{\belowdisplayskip}{5pt}
+        Xét trên cùng tải chuẩn hóa Kaiser \(\tilde{l}_{ij}^*\) (với \(\tilde{Q} = \sum_{i,j}(\tilde{l}_{ij}^*)^4,\; C_j = \sum_{i=1}^p(\tilde{l}_{ij}^*)^2\)):
         \[
-            \max_{T}\; \frac{1}{p} \sum_{j=1}^{m} \left[ \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^4 - \frac{\gamma}{p} \left( \sum_{i=1}^{p} (\tilde{l}_{ij}^*)^2 \right)^2 \right]
+            \begin{alignedat}{2}
+                \tfrac{1}{p}\tilde{Q} &= \tfrac{1}{p}\textstyle\sum_{i=1}^{p}\sum_{j=1}^{m}(\tilde{l}_{ij}^*)^4 &&\;-\; 0 \cdot \tfrac{1}{p^2}\textstyle\sum_{j=1}^{m} C_j^2 \\[2pt]
+                V &= \tfrac{1}{p}\underbrace{\textstyle\sum_{i=1}^{p}\sum_{j=1}^{m}(\tilde{l}_{ij}^*)^4}_{\text{Thành phần (1)}} &&\;-\; 1 \cdot \tfrac{1}{p^2}\underbrace{\textstyle\sum_{j=1}^{m} C_j^2}_{\text{Thành phần (2)}}
+            \end{alignedat}
         \]
-        \centering\textit{với \(\gamma = 0\): Quartimax; \quad \(\gamma = 1\): Varimax (hệ số \(1/p\) không đổi nghiệm tối ưu).}
+        \(\Rightarrow\) Quartimax bỏ qua Thành phần (2) nên dễ dồn tải vào một nhân tố chung; Varimax trừ thêm Thành phần (2) để ép phương sai phân bổ cân bằng giữa các cột.
     \end{block}
 \end{frame}
 
@@ -504,7 +745,7 @@
 \end{frame}
 
 % --- SLIDE 13: VÍ DỤ 2 - SAU KHI XOAY VARIMAX ---
-\begin{frame}{Ví dụ 2 (tiếp): Kết quả xoay Varimax}
+\begin{frame}{Ví dụ 2: Kết quả xoay Varimax}
     Áp dụng phép xoay trực giao \textbf{Varimax} lên ma trận hệ số tải ban đầu thu được cấu trúc đơn giản rõ nét:
 
     \medskip
@@ -548,19 +789,16 @@
 \end{frame}
 
 % --- SLIDE 14: VÍ DỤ 2 - ĐỊNH DANH NHÂN TỐ ---
-\begin{frame}{Ví dụ 2 (tiếp): Định danh nhân tố}
+\begin{frame}{Ví dụ 2: Định danh nhân tố}
     \begin{block}{Ý nghĩa \(4\) nhân tố tiềm ẩn sau khi xoay Varimax}
         \small
         \begin{itemize}
-            \item \textbf{\(F_1^*\) -- Sức mạnh cơ bắp:} \textit{Ném đĩa} (\(0.832\)), \textit{Đẩy tạ} (\(0.819\)), \textit{Ném lao} (\(0.754\)) — sức mạnh bộc phát thượng thân.
+            \item \textbf{\(F_1^*\) -- Sức mạnh cơ bắp:} \textit{Ném đĩa} (\(0.832\)), \textit{Đẩy tạ} (\(0.819\)), \textit{Ném lao} (\(0.754\))
             \item \textbf{\(F_2^*\) -- Tốc độ và sức bật:} \textit{Chạy 100m} (\(0.885\)), \textit{Chạy 400m} (\(0.747\)), \textit{Nhảy xa} (\(0.664\)).
             \item \textbf{\(F_3^*\) -- Kỹ thuật và sự khéo léo:} \textit{110m vượt rào} (\(0.826\)), \textit{Nhảy cao} (\(0.683\)), \textit{Nhảy sào} (\(0.656\)).
             \item \textbf{\(F_4^*\) -- Sức bền:} \textit{Chạy 1500m} (\(0.921\)).
         \end{itemize}
     \end{block}
-
-    \smallskip
-    {\footnotesize\textit{Nhận xét thêm:} \textbf{Chạy 400m} tải đáng kể trên cả \(F_2^*\) (\(0.747\)) và \(F_4^*\) (\(0.507\)), phản ánh đúng thực tế cự ly này đòi hỏi kết hợp tốc độ nước rút và sức bền yếm khí.}
 
 \end{frame}
 
