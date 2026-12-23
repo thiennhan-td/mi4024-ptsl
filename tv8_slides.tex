@@ -1,14 +1,9 @@
 % =====================================================================
-% Mục 6 -- Dữ liệu, tiền xử lý và phát hiện ngoại lai Mahalanobis (phần chính, 11 slide)
+% Mục 6 -- Dữ liệu, tiền xử lý và phát hiện ngoại lai Mahalanobis (11 slide, không có phụ lục)
 % Cách ghép vào main.tex của nhóm:
 %   \section{Dữ liệu thực tế}
 %   \input{tv8_slides.tex}
-%   ... (các mục sau) ...
-%   % cuối bài, sau phần kết luận chung:
-%   \appendix
-%   \input{tv8_appendix.tex}      % 9 slide phụ lục 6A--6H (dùng khi trả lời câu hỏi)
-% Cần các ảnh D2_chisq_QQplot.png, D2_timeseries.png, sensitivity_heatmap.png,
-% D2_histogram.png cùng thư mục; preamble cần booktabs, tikz và \usetikzlibrary{positioning}.
+% Cần các ảnh D2_chisq_QQplot.png và D2_timeseries.png cùng thư mục; preamble cần booktabs, tikz và \usetikzlibrary{positioning}.
 % =====================================================================
 \providecolor{nhomblue}{rgb}{0.2,0.2,0.7} % màu sơ đồ quy trình; không đổi nếu main.tex đã có màu này
 
@@ -139,7 +134,7 @@
         \[
             D_j^2 = (\mathbf{x}_j - \bar{\mathbf{x}})^{\top}\, \mathbf{S}^{-1}\, (\mathbf{x}_j - \bar{\mathbf{x}}), \qquad j = 1, \dots, n.
         \]
-        Đo phiên \(j\) cách tâm dữ liệu bao xa, có tính đến tương quan giữa các mã.
+        Đo phiên \(j\) cách tâm dữ liệu bao xa, có tính đến tương quan giữa các mã. Chỉ xét từng mã (\(|z| > 3{,}5\), J\&W tr.~189) là không đủ: biên độ \(\pm 7\%\) khiến 8/12 mã không thể vượt 3,5.
     \end{block}
     \begin{block}{Ngưỡng phát hiện}
         Nếu \(\mathbf{X} \sim N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})\) thì \(D_j^2 \approx \chi^2_p\). Với \(p = 12\):
@@ -213,6 +208,7 @@
             \item Các xử lý nhẹ (\(\alpha = 0{,}001\), winsorize) đổi \(R\) dưới 3\% và vẫn cho \(m = 2\).
             \item Loại mạnh (105 phiên) hoặc dùng MCD làm \(\lambda_3\) vượt 1 nên Kaiser cho \(m = 3\), do ở gốc \(\lambda_3 = 0{,}975\) đã sát ngưỡng 1.
             \item Theo phân tích song song (ngưỡng 95\% cho \(\lambda_3 \approx 1{,}11\)--\(1{,}12\)), cả ba giá trị 0,975; 1,040 và 1,097 đều dưới ngưỡng nên vẫn \(m = 2\).
+            \item Bỏ 105 phiên làm mọi hệ số tương quan giảm: ngoại lai chiếm 8,2\% số phiên nhưng góp khoảng 37\% tổng tích chéo tạo nên \(R\).
         \end{itemize}
     \end{block}
 \end{frame}
