@@ -12,7 +12,7 @@
 
 \begin{frame}{Giả thiết phân phối chuẩn}
 	\begin{block}{Mô hình phân phối chuẩn}
-		Nếu các nhân tố chung $\mathbf{F}$ và các nhân tố đặc trưng $\boldsymbol{\varepsilon}$ được giả sử có phân phối chuẩn, ta có thể tìm được ước lượng hợp lý cực đại của các hệ số tải nhân tố (factor loadings) và các phương sai đặc trưng (specific variances).
+		Nếu các nhân tố chung $\mathbf{F}$ và các nhân tố đặc trưng $\boldsymbol{\varepsilon}$ được giả sử có phân phối chuẩn, ta có thể tìm được ước lượng hợp lý cực đại của các hệ số tải nhân tố và các phương sai đặc trưng.
 
 		\medskip
 		Khi $\mathbf{F}_j$ và $\boldsymbol{\varepsilon}_j$ có phân phối chuẩn đồng thời, các quan sát
@@ -23,25 +23,53 @@
 	\end{block}
 \end{frame}
 
-\begin{frame}{Hàm hợp lý và điều kiện duy nhất}
-	\begin{block}{Hàm hợp lý (với mẫu $n$ quan sát độc lập $\mathbf{x}_1, \dots, \mathbf{x}_n \sim N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$)}
+\begin{frame}{Hàm hợp lý}
+	Xét mẫu gồm $n$ quan sát độc lập $\mathbf{X}_1, \dots, \mathbf{X}_n \sim N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$.
+
+	\medskip
+	\begin{block}{Hàm hợp lý $L(\boldsymbol{\mu}, \boldsymbol{\Sigma})$}
 		\vspace{-0.4em}
+		{\scriptsize
 		\begin{equation}\label{eq:mle_likelihood}
-			L(\boldsymbol{\mu}, \boldsymbol{\Sigma} \mid \mathbf{x}_1, \dots, \mathbf{x}_n)
-			= \prod_{j=1}^{n} \frac{1}{(2\pi)^{p/2} |\boldsymbol{\Sigma}|^{1/2}}
-			\, e^{-\frac{1}{2}\left[(\mathbf{x}_j - \boldsymbol{\mu})'\boldsymbol{\Sigma}^{-1}(\mathbf{x}_j - \boldsymbol{\mu})\right]}
+			\begin{aligned}
+				L(\boldsymbol{\mu}, \boldsymbol{\Sigma})
+				&= (2\pi)^{-\frac{np}{2}} |\boldsymbol{\Sigma}|^{-\frac{n}{2}}
+				e^{-\frac{1}{2}\operatorname{tr}\left[\boldsymbol{\Sigma}^{-1}\left(\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})' + n(\bar{\mathbf{x}} - \boldsymbol{\mu})(\bar{\mathbf{x}} - \boldsymbol{\mu})'\right)\right]} \\[6pt]
+				&= (2\pi)^{-\frac{(n-1)p}{2}} |\boldsymbol{\Sigma}|^{-\frac{n-1}{2}}
+				e^{-\frac{1}{2}\operatorname{tr}\left[\boldsymbol{\Sigma}^{-1}\left(\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})'\right)\right]} \\[6pt]
+				&\quad \times (2\pi)^{-\frac{p}{2}} |\boldsymbol{\Sigma}|^{-\frac{1}{2}}
+				e^{-\frac{n}{2}(\bar{\mathbf{x}} - \boldsymbol{\mu})'\boldsymbol{\Sigma}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu})}
+			\end{aligned}
 		\end{equation}
+		}
 	\end{block}
 
 	\medskip
-	\begin{itemize}
-		\item Hàm hợp lý phụ thuộc vào $\mathbf{L}$ và $\boldsymbol{\Psi}$ thông qua $\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}' + \boldsymbol{\Psi}$.
-		\item Mô hình \textbf{chưa xác định duy nhất} (\textit{not well defined}) do có vô số cách chọn $\mathbf{L}$ qua các phép biến đổi trực giao.
-	\end{itemize}
+	\begin{exampleblock}{Ước lượng hợp lý cực đại của $\boldsymbol{\mu}$}
+		Cực đại hóa~\eqref{eq:mle_likelihood} theo $\boldsymbol{\mu}$ thu được trực tiếp ước lượng hợp lý cực đại:
+		\vspace{-0.4em}
+		\[
+			\hat{\boldsymbol{\mu}} = \bar{\mathbf{x}}.
+		\]
+	\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Tính xác định của mô hình và điều kiện duy nhất}
+	\begin{block}{Sự phụ thuộc tham số và tính không duy nhất}
+		\begin{itemize}
+			\item Hàm hợp lý phụ thuộc vào $\mathbf{L}$ và $\boldsymbol{\Psi}$ thông qua cấu trúc hiệp phương sai:
+			\vspace{-0.3em}
+			\[
+				\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}' + \boldsymbol{\Psi}.
+			\]
+			\vspace{-0.8em}
+			\item Mô hình \textbf{chưa xác định duy nhất} do có vô số cách chọn $\mathbf{L}$ thông qua các phép biến đổi trực giao.
+		\end{itemize}
+	\end{block}
 
 	\medskip
-	\begin{alertblock}{Điều kiện duy nhất (\textit{Uniqueness condition})}
-		Để xác định duy nhất $\mathbf{L}$ và thuận tiện tính toán, ta áp đặt điều kiện chuẩn hóa:
+	\begin{alertblock}{Điều kiện duy nhất}
+		Để xác định duy nhất $\mathbf{L}$ và thuận tiện cho tính toán, ta áp đặt điều kiện chuẩn hóa:
 		\vspace{-0.4em}
 		\begin{equation}\label{eq:mle_uniqueness}
 			\mathbf{L}'\boldsymbol{\Psi}^{-1}\mathbf{L} = \boldsymbol{\Delta}
@@ -53,7 +81,7 @@
 \begin{frame}{Cực đại hóa hàm hợp lý bằng phương pháp số}
 	\begin{block}{Tính toán các ước lượng $\hat{\mathbf{L}}$ và $\hat{\boldsymbol{\Psi}}$}
 		\begin{itemize}
-			\item Các ước lượng hợp lý cực đại $\hat{\mathbf{L}}$ và $\hat{\boldsymbol{\Psi}}$ phải được xác định thông qua \textbf{cực đại hóa bằng phương pháp số} (\textit{numerical maximization}) đối với hàm hợp lý~\eqref{eq:mle_likelihood}.
+			\item Các ước lượng hợp lý cực đại $\hat{\mathbf{L}}$ và $\hat{\boldsymbol{\Psi}}$ phải được xác định thông qua \textbf{cực đại hóa bằng phương pháp số} đối với hàm hợp lý~\eqref{eq:mle_likelihood}.
 			\item Hiện nay, các phần mềm thống kê chuyên dụng cho phép tính toán trực tiếp các ước lượng này một cách nhanh chóng và thuận tiện.
 			\item Sau đây, ta tóm tắt một số tính chất quan trọng của các ước lượng hợp lý cực đại và sử dụng công cụ máy tính cho các bước tính toán số.
 		\end{itemize}
@@ -66,7 +94,7 @@
 	\end{small}
 
 	\medskip
-	\begin{block}{Ước lượng phương sai chung (\textit{Communalities})}
+	\begin{block}{Ước lượng phương sai chung}
 		\begin{equation}\label{eq:mle_communalities}
 			\hat{h}_i^2 = \hat{\ell}_{i1}^2 + \hat{\ell}_{i2}^2 + \cdots + \hat{\ell}_{im}^2 \qquad (i = 1, 2, \dots, p)
 		\end{equation}
@@ -88,7 +116,7 @@
 
 \begin{frame}{Chứng minh tính chất}
 	\noindent{\usebeamercolor[fg]{structure}\textbf{Chứng minh.}}
-	Theo \textbf{tính chất bất biến} (\textit{invariance property}) của ước lượng hợp lý cực đại, mọi hàm $g(\mathbf{L}, \boldsymbol{\Psi})$ đều có ước lượng hợp lý cực đại là $g(\hat{\mathbf{L}}, \hat{\boldsymbol{\Psi}})$.
+	Theo \textbf{tính chất bất biến} của ước lượng hợp lý cực đại, mọi hàm $g(\mathbf{L}, \boldsymbol{\Psi})$ đều có ước lượng hợp lý cực đại là $g(\hat{\mathbf{L}}, \hat{\boldsymbol{\Psi}})$.
 
 	\bigskip
 	Đặc biệt, xét các phương sai chung ($i = 1, 2, \dots, p$):
@@ -146,7 +174,7 @@
 \begin{frame}{Phân tích MLE trên ma trận tương quan}
 	Từ phân tích~\eqref{eq:mle_rho_hat}, khi áp dụng ước lượng hợp lý cực đại cho \textbf{ma trận tương quan}:
 	\begin{itemize}
-		\item Ước lượng hợp lý cực đại của các \textbf{phương sai chung} (\textit{communalities}):
+		\item Ước lượng hợp lý cực đại của các \textbf{phương sai chung}:
 		\begin{equation}\label{eq:mle_corr_communalities}
 			\hat{h}_i^2 = \hat{\ell}_{i1}^2 + \hat{\ell}_{i2}^2 + \cdots + \hat{\ell}_{im}^2 \qquad (i = 1, 2, \dots, p)
 		\end{equation}
