@@ -23,48 +23,30 @@
 	\end{block}
 \end{frame}
 
-\begin{frame}{Hàm hợp lý}
-	Với mẫu gồm $n$ quan sát độc lập, hàm hợp lý $L(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ được biến đổi như sau:
-	{\footnotesize
-	\begin{equation}\label{eq:mle_likelihood}
-		\begin{aligned}
-			L(\boldsymbol{\mu}, \boldsymbol{\Sigma})
-			&= (2\pi)^{-\frac{np}{2}} \abs{\boldsymbol{\Sigma}}^{-\frac{n}{2}} \\
-			&\times \exp\Biggl\{ -\frac{1}{2}\operatorname{tr}\Biggl[\boldsymbol{\Sigma}^{-1}\Biggl(
-				\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})'
-				+ n(\bar{\mathbf{x}} - \boldsymbol{\mu})(\bar{\mathbf{x}} - \boldsymbol{\mu})'
-			\Biggr)\Biggr] \Biggr\} \\
-			&= (2\pi)^{-\frac{(n-1)p}{2}} \abs{\boldsymbol{\Sigma}}^{-\frac{n-1}{2}}
-			\exp\Biggl\{ -\frac{1}{2}\operatorname{tr}\Biggl[\boldsymbol{\Sigma}^{-1}\sum_{j=1}^{n}(\mathbf{x}_j - \bar{\mathbf{x}})(\mathbf{x}_j - \bar{\mathbf{x}})'\Biggr] \Biggr\} \\
-			&\quad \times (2\pi)^{-\frac{p}{2}} \abs{\boldsymbol{\Sigma}}^{-\frac{1}{2}}
-			\exp\Bigl\{ -\frac{n}{2}(\bar{\mathbf{x}} - \boldsymbol{\mu})'\boldsymbol{\Sigma}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}) \Bigr\}
-		\end{aligned}
-	\end{equation}
-	}
-\end{frame}
-
-\begin{frame}{Tính xác định của mô hình và điều kiện duy nhất}
-	\begin{block}{Sự phụ thuộc tham số và tính không duy nhất}
-		\small
-		\begin{itemize}
-			\item Hàm hợp lý phụ thuộc vào $\mathbf{L}$ và $\boldsymbol{\Psi}$ thông qua cấu trúc hiệp phương sai:
-			\vspace{-0.3em}
-			\[
-				\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}' + \boldsymbol{\Psi}.
-			\]
-			\vspace{-0.8em}
-			\item Mô hình vẫn \textbf{chưa được xác định duy nhất} (\textit{not well defined}) do có vô số cách chọn $\mathbf{L}$ thông qua các phép biến đổi trực giao.
-		\end{itemize}
+\begin{frame}{Hàm hợp lý và điều kiện duy nhất}
+	\begin{block}{Hàm hợp lý (với mẫu $n$ quan sát độc lập $\mathbf{x}_1, \dots, \mathbf{x}_n \sim N_p(\boldsymbol{\mu}, \boldsymbol{\Sigma})$)}
+		\vspace{-0.4em}
+		\begin{equation}\label{eq:mle_likelihood}
+			L(\boldsymbol{\mu}, \boldsymbol{\Sigma} \mid \mathbf{x}_1, \dots, \mathbf{x}_n)
+			= \prod_{j=1}^{n} \frac{1}{(2\pi)^{p/2} |\boldsymbol{\Sigma}|^{1/2}}
+			\, e^{-\frac{1}{2}\left[(\mathbf{x}_j - \boldsymbol{\mu})'\boldsymbol{\Sigma}^{-1}(\mathbf{x}_j - \boldsymbol{\mu})\right]}
+		\end{equation}
 	\end{block}
 
+	\medskip
+	\begin{itemize}
+		\item Hàm hợp lý phụ thuộc vào $\mathbf{L}$ và $\boldsymbol{\Psi}$ thông qua $\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}' + \boldsymbol{\Psi}$.
+		\item Mô hình \textbf{chưa xác định duy nhất} (\textit{not well defined}) do có vô số cách chọn $\mathbf{L}$ qua các phép biến đổi trực giao.
+	\end{itemize}
+
+	\medskip
 	\begin{alertblock}{Điều kiện duy nhất (\textit{Uniqueness condition})}
-		\small
-		Để $\mathbf{L}$ được xác định duy nhất và thuận tiện cho tính toán, ta áp đặt điều kiện chuẩn hóa:
-		\vspace{-0.3em}
+		Để xác định duy nhất $\mathbf{L}$ và thuận tiện tính toán, ta áp đặt điều kiện chuẩn hóa:
+		\vspace{-0.4em}
 		\begin{equation}\label{eq:mle_uniqueness}
-			\mathbf{L}'\boldsymbol{\Psi}^{-1}\mathbf{L} = \boldsymbol{\Delta},
+			\mathbf{L}'\boldsymbol{\Psi}^{-1}\mathbf{L} = \boldsymbol{\Delta}
+			\qquad (\boldsymbol{\Delta} \text{ là ma trận đường chéo}).
 		\end{equation}
-		trong đó $\boldsymbol{\Delta}$ là một ma trận đường chéo.
 	\end{alertblock}
 \end{frame}
 
@@ -229,28 +211,25 @@
 	\end{itemize}\par}
 \end{frame}
 
-\begin{frame}{Ví dụ áp dụng MLE: Đề bài}
-	\noindent{\usebeamercolor[fg]{structure}\textbf{1. Mô tả dữ liệu}}
-	{\footnotesize
-	\begin{itemize}
-		\item Xét tỷ suất sinh lợi tuần của \textbf{5 cổ phiếu} trên sàn NYSE (\textit{JP Morgan, Citibank, Wells Fargo, Royal Dutch Shell, ExxonMobil}) giai đoạn \textbf{01/2004 -- 12/2005} ($n = 103$ tuần liên tiếp).
-		\item Tỷ suất sinh lợi tuần (đã điều chỉnh chia tách cổ phiếu và cổ tức):
-		\[
-			\frac{\text{Giá đóng cửa tuần hiện tại} - \text{Giá đóng cửa tuần trước}}{\text{Giá đóng cửa tuần trước}}.
-		\]
-		\item Gọi $x_1, \dots, x_5$ là tỷ suất sinh lợi của 5 cổ phiếu (độc lập theo tuần, tương quan chéo giữa các cổ phiếu), với trung bình mẫu:
-		\[
-			\bar{\mathbf{x}}' = [0.0011,\; 0.0007,\; 0.0016,\; 0.0040,\; 0.0040].
-		\]
-	\end{itemize}\par}
+\begin{frame}{Ví dụ}
+	\begin{block}{1. Mô tả dữ liệu}
+		\begin{itemize}
+			\item Xét tỷ suất sinh lợi tuần của \textbf{5 cổ phiếu} trên sàn NYSE giai đoạn \textbf{01/2004 -- 12/2005} ($n = 103$ tuần liên tiếp): \textit{JP Morgan, Citibank, Wells Fargo, Royal Dutch Shell, ExxonMobil}.
+			\item Gọi $x_1, \dots, x_5$ là tỷ suất sinh lợi của 5 cổ phiếu (độc lập theo tuần, tương quan chéo giữa các cổ phiếu), với trung bình mẫu:
+			\vspace{-0.3em}
+			\[
+				\bar{\mathbf{x}}' = [0.0011,\; 0.0007,\; 0.0016,\; 0.0040,\; 0.0040].
+			\]
+		\end{itemize}
+	\end{block}
 
 	\medskip
-	\noindent{\usebeamercolor[fg]{structure}\textbf{2. Yêu cầu bài toán}}
-	{\footnotesize
-	\begin{itemize}
-		\item Áp dụng \textbf{phương pháp hợp lý cực đại (MLE)} cho mô hình \textbf{$m = 2$ nhân tố chung} để ước lượng ma trận tải nhân tố, phương sai chung, phương sai đặc trưng và tỷ lệ phương sai mẫu (chuẩn hóa) do từng nhân tố đóng góp.
-		\item Đối chiếu kết quả thu được với \textbf{phương pháp thành phần chính (PC)}.
-	\end{itemize}\par}
+	\begin{exampleblock}{2. Yêu cầu bài toán}
+		\begin{itemize}
+			\item Áp dụng \textbf{phương pháp hợp lý cực đại (MLE)} cho mô hình \textbf{$m = 2$ nhân tố chung} để ước lượng ma trận tải nhân tố, phương sai chung, phương sai đặc trưng và tỷ lệ phương sai mẫu (chuẩn hóa) do từng nhân tố đóng góp.
+			\item Đối chiếu kết quả thu được với \textbf{phương pháp thành phần chính (PC)}.
+		\end{itemize}
+	\end{exampleblock}
 \end{frame}
 
 \begin{frame}{Dữ liệu tỷ suất sinh lợi tuần của 5 cổ phiếu ($n = 103$)}
@@ -396,7 +375,7 @@
 	\noindent{\usebeamercolor[fg]{structure}\textbf{2. Tỷ lệ tích lũy phương sai mẫu giải thích}}
 	{\footnotesize
 	\begin{itemize}
-		\item Tỷ lệ tích lũy phương sai mẫu giải thích được của \textbf{PC lớn hơn MLE} ($76.9\%$ so với $64.7\%$).
+		\item Tỷ lệ tích lũy phương sai mẫu giải thích được của \textbf{PC lớn hơn MLE}.
 		\item Kết quả này không bất ngờ vì tiêu chí này vốn ưu ái PC: các hệ số tải của PC liên hệ trực tiếp với các thành phần chính, vốn được xây dựng theo tính chất tối ưu hóa phương sai.
 	\end{itemize}\par}
 \end{frame}
@@ -405,8 +384,8 @@
 	\noindent{\usebeamercolor[fg]{structure}\textbf{1. Diễn giải các nhân tố từ nghiệm MLE}}
 	{\footnotesize
 	\begin{itemize}
-		\item \textbf{Nhân tố $F_1$ (nhân tố thị trường -- \textit{market factor}):} tất cả các biến đều có hệ số tải dương trên $F_1$, tương tự như ở nghiệm PC.
-		\item \textbf{Nhân tố $F_2$ (nhân tố ngành / ngân hàng -- \textit{industry / banking factor}):} diễn giải chưa thật rõ nét như PC; các cổ phiếu ngân hàng có tải dương lớn, còn cổ phiếu dầu khí có tải không đáng kể trên $F_2$, giúp phân biệt nhóm ngân hàng với nhóm dầu khí.
+		\item \textbf{Nhân tố $F_1$ (nhân tố thị trường):} tất cả các biến đều có hệ số tải dương trên $F_1$.
+		\item \textbf{Nhân tố $F_2$ :} diễn giải chưa thật rõ nét; các cổ phiếu ngân hàng có tải dương lớn, còn cổ phiếu dầu khí có tải không đáng kể trên $F_2$, giúp phân biệt nhóm ngân hàng với nhóm dầu khí.
 	\end{itemize}\par}
 
 	\medskip
