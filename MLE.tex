@@ -305,7 +305,7 @@
 	\end{tabular}\par}
 \end{frame}
 
-\begin{frame}{Chuẩn hóa dữ liệu và ma trận tương quan mẫu $\mathbf{R}$}
+\begin{frame}{Chuẩn hóa dữ liệu}
 	\noindent{\usebeamercolor[fg]{structure}\textbf{1. Chuẩn hóa các quan sát}}
 	{\small
 	\[
@@ -366,29 +366,43 @@
 	\end{tabular}\par}
 \end{frame}
 
-\begin{frame}{Ma trận phần dư của phương pháp MLE}
-	\noindent{\usebeamercolor[fg]{structure}\textbf{1. Kết quả ma trận phần dư ($m = 2$ nhân tố)}}
-	{\small
-	\setlength{\arraycolsep}{6pt}
-	\renewcommand{\arraystretch}{1.12}
-	\[
-		\mathbf{R} - \hat{\mathbf{L}}\hat{\mathbf{L}}' - \hat{\boldsymbol{\Psi}}
-		= \left[\begin{array}{rrrrr}
-			0      & 0.001  & -0.002 & 0.000 & 0.052  \\
-			0.001  & 0      & 0.002  & 0.000 & -0.033 \\
-			-0.002 & 0.002  & 0      & 0.000 & 0.001  \\
-			0.000  & 0.000  & 0.000  & 0     & 0.000  \\
-			0.052  & -0.033 & 0.001  & 0.000 & 0
-		\end{array}\right].
-	\]\par}
+\begin{frame}{Ma trận phần dư}
+	\begin{block}{Hợp lý cực đại (MLE)}
+		\vspace{-0.4em}
+		{\footnotesize
+		\setlength{\arraycolsep}{7pt}
+		\renewcommand{\arraystretch}{1.12}
+		\[
+			\mathbf{R} - \hat{\mathbf{L}}\hat{\mathbf{L}}' - \hat{\boldsymbol{\Psi}}
+			= \left[\begin{array}{rrrrr}
+				0      & 0.001  & -0.002 & 0.000 & 0.052  \\
+				0.001  & 0      & 0.002  & 0.000 & -0.033 \\
+				-0.002 & 0.002  & 0      & 0.000 & 0.001  \\
+				0.000  & 0.000  & 0.000  & 0     & 0.000  \\
+				0.052  & -0.033 & 0.001  & 0.000 & 0
+			\end{array}\right]
+		\]
+		}
+	\end{block}
 
 	\medskip
-	\noindent{\usebeamercolor[fg]{structure}\textbf{2. Đánh giá độ phù hợp}}
-	{\footnotesize
-	\begin{itemize}
-		\item Các phần tử trên đường chéo chính bằng $0$ do $\hat{\psi}_i = 1 - \hat{h}_i^2$.
-		\item Các phần tử ngoài đường chéo đều rất nhỏ (hầu hết xấp xỉ $0$, lớn nhất chỉ là $0.052$), cho thấy mô hình $m = 2$ nhân tố tái tạo tốt cấu trúc tương quan mẫu.
-	\end{itemize}\par}
+	\begin{exampleblock}{Thành phần chính (PC)}
+		\vspace{-0.4em}
+		{\footnotesize
+		\setlength{\arraycolsep}{7pt}
+		\renewcommand{\arraystretch}{1.12}
+		\[
+			\mathbf{R} - \widetilde{\mathbf{L}}\widetilde{\mathbf{L}}' - \widetilde{\boldsymbol{\Psi}}
+			= \left[\begin{array}{rrrrr}
+				0      & -0.099 & -0.185 & -0.025 & 0.056  \\
+				-0.099 & 0      & -0.134 & 0.014  & -0.054 \\
+				-0.185 & -0.134 & 0      & 0.003  & 0.006  \\
+				-0.025 & 0.014  & 0.003  & 0      & -0.156 \\
+				0.056  & -0.054 & 0.006  & -0.156 & 0
+			\end{array}\right]
+		\]
+		}
+	\end{exampleblock}
 \end{frame}
 
 \begin{frame}{So sánh kết quả giữa MLE và PC}
