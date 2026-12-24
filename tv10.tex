@@ -1,3 +1,20 @@
+\begingroup
+\definecolor{pygreen}{RGB}{0,106,57}
+\definecolor{pyblue}{RGB}{33,94,158}
+\lstset{
+  language=Python,
+  basicstyle=\fontsize{7.5}{9.0}\selectfont\ttfamily,
+  keywordstyle=\color{pygreen}\bfseries,
+  stringstyle=\color{pyblue},
+  commentstyle=\color{pygreen},
+  numbers=left,numberstyle=\tiny\color{black!50},numbersep=5pt,
+  frame=tb,rulecolor=\color{black!65},framerule=.35pt,
+  backgroundcolor=\color{black!5},framesep=3pt,
+  xleftmargin=14pt,xrightmargin=4pt,framexleftmargin=11pt,
+  aboveskip=6pt,belowskip=5pt,showstringspaces=false,
+  keepspaces=true,columns=fullflexible
+}
+
 \subsection{Trích nhân tố và chọn số nhân tố}
 
 \begin{frame}[fragile]{Trích nhân tố bằng thành phần chính}
@@ -109,13 +126,21 @@ VNM & $0{,}5505$ & $0{,}2825$ & $0{,}3829$ & $0{,}6171$ \\
 %==================================================================
 \subsection{Xoay Varimax}
 
-\begin{frame}[fragile]{Xoay trực giao Varimax}
+\begin{frame}{Xoay trực giao Varimax}
 \footnotesize
 Phép xoay $\hat L^*=\hat L\,T$ với $T^{\mathsf T}T=TT^{\mathsf T}=I$ (Mục 4). Tiêu chí Varimax chuẩn hóa Kaiser,
 với $\tilde l_{ij}^*=\hat l_{ij}^*/\hat h_i$:
 \[
   V=\frac1p\sum_{j=1}^{m}\Bigl[\sum_{i=1}^{p}(\tilde l_{ij}^*)^4-\frac1p\Bigl(\sum_{i=1}^{p}(\tilde l_{ij}^*)^2\Bigr)^2\Bigr]
 \]
+Ma trận xoay thu được: $T=\begin{pmatrix}0{,}7417 & 0{,}6707 \\ 0{,}6707 & -0{,}7417\end{pmatrix}$, tương ứng góc xoay khoảng $42{,}1^\circ$
+(kèm đổi dấu $F_2^*$ nên $\det T=-1$ nhưng $T$ vẫn trực giao).
+\end{frame}
+
+\begin{frame}[fragile]{Xoay trực giao Varimax}
+\footnotesize
+\structure{\textbf{\textbullet\ Cài đặt thuật toán}} Varimax chuẩn hóa Kaiser bằng phân tích SVD.
+\par\smallskip
 \begin{lstlisting}
 def varimax(Phi, gamma=1.0, q=1000, tol=1e-10):
     p_, k = Phi.shape
@@ -131,17 +156,15 @@ def varimax(Phi, gamma=1.0, q=1000, tol=1e-10):
         d_old = s.sum()
     return (A @ T) * h, T                         # L* = L T
 \end{lstlisting}
-Ma trận xoay thu được: $T=\begin{pmatrix}0{,}7417 & 0{,}6707 \\ 0{,}6707 & -0{,}7417\end{pmatrix}$, tương ứng góc xoay khoảng $42{,}1^\circ$
-(kèm đổi dấu $F_2^*$ nên $\det T=-1$ nhưng $T$ vẫn trực giao).
 \end{frame}
 
 \begin{frame}{Ma trận hệ số tải sau Varimax $\hat L^*$}
 \footnotesize
 \begin{columns}[c,onlytextwidth]
-  \begin{column}{.60\textwidth}
+  \begin{column}{.55\textwidth}
     \centering
     Bảng 6.5: Hệ số tải sau Varimax (in đậm: tải chính)\par\smallskip
-    \scriptsize\setlength{\tabcolsep}{3pt}
+    \scriptsize\setlength{\tabcolsep}{2.5pt}
     \renewcommand{\arraystretch}{1.05}
     \begin{tabular}{lcccc}
       \toprule
@@ -162,10 +185,11 @@ VNM & $\mathbf{0{,}5978}$ & $0{,}1597$ & $0{,}3829$ & $0{,}6171$ \\
       \bottomrule
     \end{tabular}
   \end{column}
-  \begin{column}{.36\textwidth}
+  \begin{column}{.43\textwidth}
     \centering
     \scriptsize
     Bảng 6.6: Tổng bình phương tải\par\smallskip
+    \setlength{\tabcolsep}{2.5pt}
     \begin{tabular}{lcc}
       \toprule
       Nhân tố & Trước xoay & Sau xoay \\
@@ -203,7 +227,7 @@ Tổng & $6{,}9136$ & $6{,}9136$ \\
   Bảng 6.7: Nhóm biến theo hệ số tải chính ($|\hat l^*_{ij}|$ lớn nhất)\par\medskip
   \renewcommand{\arraystretch}{1.4}
   \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{|l|p{4.6cm}|p{4.6cm}|}
+  \begin{tabular}{|l|p{4.2cm}|p{4.2cm}|}
     \hline
     \textbf{Nhân tố} & \textbf{Nhóm biến} & \textbf{Tên/ý nghĩa đề xuất}\\ \hline
     $F_1^*$ & VCB, BID, CTG, VIC, VHM, KDH, FPT, MWG, VNM &
@@ -377,3 +401,4 @@ VNM & $0{,}3829$ & $0{,}2604$ \\
   \end{column}
 \end{columns}
 \end{frame}
+\endgroup
