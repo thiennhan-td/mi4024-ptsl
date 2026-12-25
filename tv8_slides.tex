@@ -13,7 +13,7 @@
     \begin{block}{Nguồn và biến}
         \begin{itemize}
             \item Nguồn: Kaggle \emph{Vietnam Stock Market OHLC Price Data} (giá đóng cửa ngày).
-            \item \(p = 12\) mã, chọn theo 4 ngành để xem EFA có tách ra được các nhóm ngành hay không:
+            \item \(p = 12\) mã, chọn theo 4 ngành để xem phân tích nhân tố có tách ra được các nhóm ngành hay không:
         \end{itemize}
         \centering\scriptsize
         \begin{tabular}{|l|l|}
@@ -49,7 +49,7 @@
         \node[st, below=of b] (c) {Tính lợi suất \(r_t = (P_t - P_{t-1})/P_{t-1}\)};
         \node[st, below=of c] (d) {Kiểm tra biên độ \(\pm 7\%\): bỏ phiên lỗi HSG 14/09/2022};
         \node[st, below=of d] (e) {Chuẩn hóa \(Z\); \(D^2\) Mahalanobis; độ nhạy (không bỏ thêm phiên nào)};
-        \node[st, below=of e, fill=blue!15] (f) {\texttt{data\_clean.csv}: \(1279 \times 12\) \(\to\) tính \(R\), KMO, EFA};
+        \node[st, below=of e, fill=blue!15] (f) {\texttt{data\_clean.csv}: \(1279 \times 12\) \(\to\) tính \(R\), KMO, phân tích nhân tố};
         \foreach \u/\v in {a/b, b/c, c/d, d/e, e/f} \draw[ar] (\u) -- (\v);
         \node[nb] at ([xshift=2mm]b.east) {1281 phiên giá};
         \node[nb] at ([xshift=2mm]c.east) {1280 phiên};
@@ -122,7 +122,7 @@
         \end{itemize}
     \end{block}
     \begin{alertblock}{Dữ liệu đầu vào cho phân tích nhân tố}
-        \texttt{data\_clean.csv}: 1279 phiên \(\times\) 12 cột \(Z\) (trung bình \(\approx 0\), độ lệch chuẩn \(= 1\), \(\operatorname{corr}(Z) = R\)) dùng để tính \(R\), KMO, Bartlett và trích nhân tố (EFA).
+        \texttt{data\_clean.csv}: 1279 phiên \(\times\) 12 cột \(Z\) (trung bình \(\approx 0\), độ lệch chuẩn \(= 1\), \(\operatorname{corr}(Z) = R\)) dùng để tính \(R\), KMO, Bartlett và trích nhân tố.
     \end{alertblock}
 \end{frame}
 
@@ -238,7 +238,7 @@
     \end{block}
     \begin{alertblock}{Lưu ý cho các bước sau}
         \begin{itemize}
-            \item Ma trận \(R\), KMO, Bartlett và EFA đều tính trên \texttt{data\_clean.csv} (1279 phiên).
+            \item Ma trận \(R\), KMO, Bartlett và phân tích nhân tố đều tính trên \texttt{data\_clean.csv} (1279 phiên).
             \item \(\lambda_3 = 0{,}975\) sát ngưỡng Kaiser nhưng dưới ngưỡng phân tích song song (\(\approx 1{,}11\)) \(\Rightarrow\) \(m = 2\); nên đối chiếu thêm scree plot khi chốt số nhân tố.
         \end{itemize}
     \end{alertblock}
